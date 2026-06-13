@@ -1,0 +1,122 @@
+{
+  "page": {
+    "id": "physical-shares",
+    "lang": "kn",
+    "urlSlug": "/kn/services/physical-share-dematerialisation/",
+    "template": "Service",
+    "breadcrumb": ["ಮುಖಪುಟ", "ಸೇವೆಗಳು", "ಭೌತಿಕ ಷೇರುಗಳ ಸೇವೆಗಳು"],
+    "source": "6_Services_Physical_Share_Dematerialisation_CORRECTED.docx",
+    "complianceNote": "The “transfer between living persons via physical form” service has been corrected – since SEBI's 2019 rule, transfers can only happen in demat form (transmission and transposition are exempt). Wrong merger examples and the term “lock-up notice” removed. Recovery timelines made honest."
+  },
+  "seo": {
+    "title": "Convert Physical Shares to Demat | Old Share Help | MECHWEALTH",
+    "metaDescription": "Found old share certificates? Get step-by-step help to convert physical shares to demat, transfer shares of a deceased family member, or replace lost certificates.",
+    "targetKeyword": "convert physical shares to demat"
+  },
+  "hero": {
+    "headline": "Old Paper Share Certificates? They May Be Worth Real Money",
+    "intro": [
+      "Found old share certificates in a family cupboard? Many families hold paper share certificates bought 20 or 30 years ago – by parents or grandparents. These shares can still be valuable, but they must be converted to electronic (demat) form before they can be sold. The paperwork confuses most people. That is exactly where I help.",
+      "I guide you through the entire process step by step – the forms, the documents, the follow-up with the company's registrar – so your family's old investments are not lost."
+    ]
+  },
+  "sections": [
+    {
+      "id": "services-table",
+      "type": "table",
+      "heading": "Services I Help With",
+      "columns": ["Situation", "Service", "Typical time"],
+      "rows": [
+        [
+          "You hold paper certificates in your own name",
+          "Dematerialisation – converting paper shares into your demat account",
+          "About 15–30 days after submission"
+        ],
+        [
+          "The shareholder has passed away",
+          "Transmission – moving the shares to the nominee or legal heir",
+          "About 1–3 months, depending on documents"
+        ],
+        [
+          "The company changed its name or merged",
+          "Updating certificates to the current company name before demat",
+          "About 1–2 months"
+        ],
+        [
+          "The certificate is lost or damaged",
+          "Duplicate certificate process – police complaint, affidavit, public notice, and reissue",
+          "Often 2–3 months or more"
+        ],
+        [
+          "You are not sure the shares are worth anything",
+          "Verification – checking if the company exists, the shares are valid, and whether they moved to IEPF",
+          "About 1–2 weeks"
+        ]
+      ],
+      "outro": "Important rule change you should know: since April 2019, SEBI does not allow transfer of shares in physical form between living persons. To gift or sell shares, they must first be dematerialised. (Transmission to heirs is different and is still allowed.)"
+    },
+    {
+      "id": "how-demat-works",
+      "type": "steps",
+      "heading": "How Dematerialisation Works – 5 Steps",
+      "items": [
+        "Open a demat account (I help you open one with IIFL if you don't have one).",
+        "Fill the Dematerialisation Request Form (DRF) – I review it with you so there are no errors that cause rejection.",
+        "Submit the DRF and original certificates through your broker to the company's Registrar and Transfer Agent (RTA).",
+        "The RTA verifies the certificates against company records.",
+        "Shares are credited to your demat account, ready to hold or sell."
+      ]
+    },
+    {
+      "id": "documents",
+      "type": "bulletList",
+      "heading": "Documents You Will Generally Need",
+      "items": [
+        "Original share certificates",
+        "PAN card and Aadhaar card",
+        "Demat account details (client master report)",
+        "Bank proof (for dividend credit)",
+        "For transmission cases: death certificate, and nomination proof or legal heir/succession documents"
+      ],
+      "outro": "Exact requirements vary by company and registrar – I confirm the list for your specific case before anything is sent, so nothing bounces back."
+    },
+    {
+      "id": "what-it-costs",
+      "type": "richText",
+      "heading": "What This Costs",
+      "paragraphs": [
+        "Official charges (demat account fees, RTA processing fees, stamp/affidavit/notice costs in lost-certificate cases) are paid to the respective institutions and vary case by case. My initial consultation is free. For complex cases requiring extended follow-up (such as transmission or lost-certificate work), I charge a service fee that I will quote clearly in writing before we begin – no hidden charges, ever."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can I sell my paper shares directly?",
+      "answer": "No. They must first be converted to demat form. Selling is only possible from a demat account."
+    },
+    {
+      "question": "What if the shares were moved to IEPF?",
+      "answer": "If dividends went unclaimed for 7 years, the shares may have been transferred to the government's IEPF. They can still be claimed back – see our IEPF Claims page."
+    },
+    {
+      "question": "My father passed away without a nomination. Can we still get his shares?",
+      "answer": "Yes, through the transmission process using legal heir documents. It takes longer and needs more paperwork, but it is absolutely doable – I will guide you through it."
+    },
+    {
+      "question": "How do I know if an old company still exists?",
+      "answer": "Companies merge, rename, or delist over the decades. I check the company's current status with exchange and registrar records as part of the verification service."
+    }
+  ],
+  "disclosures": {
+    "heading": "Important Disclosures",
+    "type": "notice",
+    "text": "I am NOT a Registrar and Transfer Agent (RTA), depository, or company official. I provide guidance and documentation assistance; all processing decisions rest with the company, its RTA, and the depositories. Timelines are typical estimates and depend on document completeness and the company's processing. I cannot guarantee the outcome of any application. I am NOT a SEBI-registered Investment Advisor.",
+    "disclaimerLink": "/legal/disclaimer/"
+  },
+  "cta": {
+    "primary": { "label": "Get Free Guidance", "action": "tel:8660765416" },
+    "secondary": { "label": "WhatsApp", "action": "https://wa.me/918660765416" },
+    "tertiary": { "label": "IEPF Claims page", "action": "/kn/services/iepf-claim-assistance/" },
+    "whatsappPrefill": "Hi, I found old share certificates and want help converting them to demat."
+  }
+}

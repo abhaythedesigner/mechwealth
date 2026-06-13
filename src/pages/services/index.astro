@@ -1,0 +1,38 @@
+---
+/**
+ * Services Hub Page — EN (Phase 8C).
+ * Reuses the BaseLayout shell and the ServiceCards component.
+ * Sourced from home.json to maintain a single source of truth for the services list.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ServiceCards from '../../components/sections/ServiceCards.astro';
+import Container from '../../components/primitives/Container.astro';
+import Heading from '../../components/primitives/Heading.astro';
+import { getPage } from '../../lib/content';
+
+const homeContent = await getPage('en', 'home');
+const serviceCardsSection = homeContent.sections.find((sec: any) => sec.id === 'service-cards');
+
+const seo = {
+  title: 'Our Services | MECHWEALTH',
+  metaDescription: 'Explore the financial services offered by MECHWEALTH in Vijayapura. Mutual funds distribution, Demat accounts, life & health insurance, and stock market training.',
+  pathname: '/services/',
+};
+---
+
+<BaseLayout seo={seo}>
+  <div style="padding-block: var(--space-12) var(--space-4); background-color: var(--bg-page);">
+    <Container>
+      <Heading level={1} style="margin-block-end: var(--space-2); color: var(--text-heading);">Our Services</Heading>
+      <p style="font-size: var(--text-body-lg); color: var(--text-secondary); max-width: var(--max-prose); margin: 0;">
+        I bring an engineer's systematic, process-driven approach to your money. Select a service below to learn about my suitability discussions and process.
+      </p>
+    </Container>
+  </div>
+  <ServiceCards 
+    heading="" 
+    intro="" 
+    cards={serviceCardsSection?.cards || []} 
+    locale="en" 
+  />
+</BaseLayout>

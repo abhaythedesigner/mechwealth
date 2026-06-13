@@ -1,0 +1,4 @@
+{
+  "_comment": "Rule-based chatbot decision tree — STUB (Phase 6, Frontend Arch §12). ~30–40 nodes of {id, message, options[{label, next}]}; every leaf terminates in a WhatsApp/tel/Calendly/page action (no dead ends); includes the compliance branch ('I can't recommend specific funds or stocks — that needs a one-to-one suitability discussion. Want to set one up?').",
+  "nodes": []
+}

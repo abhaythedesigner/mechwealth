@@ -1,0 +1,72 @@
+---
+/**
+ * Icon — inline-SVG icon primitive (Token Spec §11).
+ *
+ * Lucide-style line icons vendored as path data below — only icons actually used
+ * ship (tree-shaking happens by simply not referencing a name). No icon font, no
+ * runtime requests. Stroke 1.75px, rounded caps/joins; 24×24 design grid.
+ *
+ * Variants (via `size`, per spec): 20 inline · 24 cards · 32 feature rows.
+ *
+ * Props:
+ *   name   keyof ICONS (typo = build-time TS error)
+ *   size   20 | 24 | 32   (default 24)
+ *   label  string — ONLY for meaningful icons; renders role="img" + aria-label.
+ *          Omit for decorative icons → aria-hidden="true" (the default and the norm).
+ *
+ * Color: single-color via currentColor — inherits text color (navy on light,
+ * inverse on dark, amber only for active states — Token Spec §11). Never multicolor.
+ *
+ * Usage: tone rule is literal-over-abstract; an icon never appears without an
+ * adjacent text label except inside components that provide their own label.
+ */
+import '../../styles/components/icon.css';
+
+const ICONS = {
+  phone:
+    'M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z',
+  mail: 'M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z M22 7l-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7',
+  chat: 'M7.9 20A9 9 0 1 0 4 16.1L2 22z',
+  'chevron-down': 'm6 9 6 6 6-6',
+  'chevron-right': 'm9 18 6-6-6-6',
+  check: 'M20 6 9 17l-5-5',
+  document:
+    'M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z M15 2v5h5 M10 13h4 M10 17h4 M8 9h1',
+  shield:
+    'M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z',
+  chart: 'M16 7h6v6 M22 7l-8.5 8.5-5-5L2 17',
+  download: 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4 M7 10l5 5 5-5 M12 15V3',
+  'map-pin': 'M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z M12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+  clock: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z M12 6v6l4 2',
+  calendar: 'M8 2v4 M16 2v4 M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z M3 10h18',
+  'arrow-right': 'M5 12h14 M12 5l7 7-7 7',
+  rupee: 'M6 3h12 M6 8h12 M6 13l8.5 8 M6 8a6 6 0 0 0 6 5H6',
+} as const;
+
+export type IconName = keyof typeof ICONS;
+
+interface Props {
+  name: IconName;
+  size?: 20 | 24 | 32;
+  label?: string;
+}
+
+const { name, size = 24, label } = Astro.props;
+---
+
+<svg
+  class="c-icon"
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+>
+  {ICONS[name].split(' M').map((d, i) => <path d={i === 0 ? d : `M${d}`} />)}
+</svg>

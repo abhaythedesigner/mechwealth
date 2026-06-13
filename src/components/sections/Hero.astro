@@ -1,0 +1,152 @@
+---
+/**
+ * Hero — page hero section component (IA §8, §10, Frontend Arch §5).
+ * Composes Button, LinkText, Container, and Heading primitives.
+ * Implements the motif.grid (6% opacity Blueprint Navy grid) for visual accent.
+ *
+ * Props:
+ *   headline  string (required)
+ *   intro     string[] (optional) — intro paragraphs
+ *   variant   'home' | 'interior' (default 'interior')
+ *   cta       { primary: { label: string; action: string }; secondary?: { label: string; action: string }; tertiary?: { label: string; action: string } } (optional)
+ *   image     string (optional) — image URL path
+ */
+import Button from '../primitives/Button.astro';
+import LinkText from '../primitives/LinkText.astro';
+import Container from '../primitives/Container.astro';
+import Heading from '../primitives/Heading.astro';
+import Notice from '../primitives/Notice.astro';
+import '../../styles/components/hero-section.css';
+
+interface CtaItem {
+  label: string;
+  action: string;
+}
+
+interface Props {
+  headline: string;
+  intro?: string[];
+  variant?: 'home' | 'interior';
+  cta?: {
+    primary: CtaItem;
+    secondary?: CtaItem;
+    tertiary?: CtaItem;
+  };
+  image?: string;
+  noticeFirst?: {
+    type: string;
+    text: string;
+  };
+}
+
+const { headline, intro = [], variant = 'interior', cta, image, noticeFirst } = Astro.props;
+
+// Determine if the secondary CTA is a WhatsApp link
+const isWhatsApp = (item: CtaItem) => {
+  return item.action.includes('wa.me') || item.action.includes('whatsapp') || item.label.toLowerCase().includes('whatsapp');
+};
+---
+
+<section class={`c-hero c-hero--${variant} ${image ? 'c-hero--has-image' : ''}`}>
+  <!-- Blueprint Grid Motif Background -->
+  <div class="c-hero__grid-motif" aria-hidden="true"></div>
+
+  <Container>
+    <div class="c-hero__content-wrapper">
+      <div class="c-hero__text-col">
+        <!-- Overline for home page engineering precision tag -->
+        {variant === 'home' && <span class="c-hero__overline">Kirankumar K · MECHWEALTH</span>}
+
+        <Heading level={1} class="c-hero__headline">
+          {headline}
+        </Heading>
+
+        {
+          noticeFirst && (
+            <div class="c-hero__notice-first">
+              <Notice>
+                {noticeFirst.text}
+              </Notice>
+            </div>
+          )
+        }
+
+        {
+          intro.length > 0 && (
+            <div class="c-hero__intro">
+              {intro.map((para) => (
+                <p>{para}</p>
+              ))}
+            </div>
+          )
+        }
+
+        <!-- CTA row (enforces maximum one amber action per screen) -->
+        {
+          cta && (
+            <div class="c-hero__ctas">
+              {cta.primary && (
+                <Button variant="primary" href={cta.primary.action}>
+                  {cta.primary.label}
+                </Button>
+              )}
+              
+              {cta.secondary && (
+                <Button
+                  variant={isWhatsApp(cta.secondary) ? 'whatsapp' : 'secondary'}
+                  href={cta.secondary.action}
+                >
+                  {isWhatsApp(cta.secondary) && (
+                    <span slot="icon">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z" />
+                      </svg>
+                    </span>
+                  )}
+                  {cta.secondary.label}
+                </Button>
+              )}
+
+              {cta.tertiary && (
+                <span class="c-hero__tertiary-wrap">
+                  <LinkText href={cta.tertiary.action} class="c-hero__tertiary">
+                    {cta.tertiary.label}
+                  </LinkText>
+                </span>
+              )}
+            </div>
+          )
+        }
+      </div>
+
+      <!-- Hero Visual Column -->
+      {
+        (image || variant === 'home') && (
+          <div class="c-hero__visual-col">
+            {image ? (
+              <div class="c-hero__image-frame">
+                <img src={image} alt={headline} class="c-hero__image" loading="eager" />
+              </div>
+            ) : (
+              // Blueprint drafting compass/gears SVG illustration for Home
+              <div class="c-hero__illustration" aria-hidden="true">
+                <svg viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <circle cx="200" cy="200" r="140" stroke-dasharray="4 8" />
+                  <circle cx="200" cy="200" r="100" />
+                  <circle cx="200" cy="200" r="60" />
+                  <line x1="200" y1="30" x2="200" y2="370" />
+                  <line x1="30" y1="200" x2="370" y2="200" />
+                  <path d="M90 90 L310 310" stroke-dasharray="2 4" />
+                  <path d="M310 90 L90 310" stroke-dasharray="2 4" />
+                  <!-- Amber center accent -->
+                  <circle cx="200" cy="200" r="8" fill="var(--color-amber-500)" stroke="none" />
+                </svg>
+              </div>
+            )
+          }
+          </div>
+        )
+      }
+    </div>
+  </Container>
+</section>

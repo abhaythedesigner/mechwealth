@@ -1,0 +1,155 @@
+---
+/**
+ * SiteFooter — 4-column footer component (IA §11, Frontend Arch §5).
+ * Composes Notice and Icon primitives.
+ * Loads shared metadata dynamically from site.json (NAP and credentials).
+ *
+ * Props:
+ *   locale   'en' | 'kn' (default 'en')
+ */
+import site from '../../content/shared/site.json';
+import Icon from '../primitives/Icon.astro';
+import LinkText from '../primitives/LinkText.astro';
+import '../../styles/components/site-footer.css';
+
+interface Props {
+  locale?: 'en' | 'kn';
+}
+
+const { locale = 'en' } = Astro.props;
+
+// Localized UI strings for Footer headings
+const footerStrings = {
+  en: {
+    address: 'Office',
+    hours: 'Hours',
+    servicesHeading: 'Services',
+    companyHeading: 'Resources & Company',
+    legalHeading: 'Legal & Compliance',
+    demat: 'Demat & Trading Account',
+    mutualFunds: 'Mutual Funds & SIP',
+    insurance: 'Life & Health Insurance',
+    physicalShares: 'Physical Share Services',
+    iepf: 'IEPF Claim Assistance',
+    training: 'Trading Course',
+    about: 'About Me',
+    articles: 'Articles / Blog',
+    contact: 'Contact',
+    sitemap: 'Sitemap',
+    downloads: 'Free Downloads',
+    allRightsReserved: 'All rights reserved.',
+  },
+  kn: {
+    address: 'ಕಚೇರಿ',
+    hours: 'ಸಮಯ',
+    servicesHeading: 'ಸೇವೆಗಳು',
+    companyHeading: 'ಸಂಪನ್ಮೂಲಗಳು ಮತ್ತು ಸಂಸ್ಥೆ',
+    legalHeading: 'ಕಾನೂನು ಮತ್ತು ನಿಯಮಗಳು',
+    demat: 'ಡಿಮ್ಯಾಟ್ ಮತ್ತು ಟ್ರೇಡಿಂಗ್ ಖಾತೆ',
+    mutualFunds: 'ಮ್ಯೂಚುವಲ್ ಫಂಡ್‌ಗಳು ಮತ್ತು SIP',
+    insurance: 'ಲೈಫ್ ಮತ್ತು ಹೆಲ್ತ್ ಇನ್ಶೂರೆನ್ಸ್',
+    physicalShares: 'ಫಿಸಿಕಲ್ ಶೇರು ಸೇವೆಗಳು',
+    iepf: 'ಐಇಪಿಎಫ್ ಕ್ಲೈಮ್ ಸಹಾಯ',
+    training: 'ಟ್ರೇಡಿಂಗ್ ಕೋರ್ಸ್',
+    about: 'ನಮ್ಮ ಬಗ್ಗೆ',
+    articles: 'ಲೇಖನಗಳು / ಬ್ಲಾಗ್',
+    contact: 'ಸಂಪರ್ಕಿಸಿ',
+    sitemap: 'ಸೈಟ್‌ಮ್ಯಾಪ್',
+    downloads: 'ಉಚಿತ ಡೌನ್‌ಲೋಡ್‌ಗಳು',
+    allRightsReserved: 'ಎಲ್ಲಾ ಹಕ್ಕುಗಳನ್ನು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ.',
+  },
+};
+
+const labels = footerStrings[locale];
+
+// Define localized paths helper
+const getPath = (path: string) => {
+  if (locale === 'kn') {
+    return path === '/' ? '/kn/' : `/kn${path}`;
+  }
+  return path;
+};
+---
+
+<footer class="c-footer" aria-label="Site Footer">
+  <div class="c-footer__grid">
+    <!-- Column 1: Brand & NAP -->
+    <div class="c-footer__col c-footer__col--brand">
+      <span class="c-footer__logo">{site.name}</span>
+      <p class="c-footer__tagline">{site.tagline}</p>
+      
+      <address class="c-footer__address">
+        <strong>{labels.address}:</strong><br />
+        {site.address.street},<br />
+        {site.address.city}, {site.address.state} - {site.address.pin}
+      </address>
+
+      <p class="c-footer__contact-info">
+        <Icon name="phone" size={16} />
+        <a href={`tel:${site.phone}`} class="c-footer__link-highlight">{site.phone}</a>
+      </p>
+      
+      <p class="c-footer__contact-info">
+        <Icon name="mail" size={16} />
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+      </p>
+
+      <p class="c-footer__hours">
+        <strong>{labels.hours}:</strong><br />
+        {site.hours}
+      </p>
+    </div>
+
+    <!-- Column 2: Services -->
+    <div class="c-footer__col">
+      <h2 class="c-footer__heading">{labels.servicesHeading}</h2>
+      <ul class="c-footer__list" role="list">
+        <li><a class="c-footer__link" href={getPath('/services/demat-trading-account/')}>{labels.demat}</a></li>
+        <li><a class="c-footer__link" href={getPath('/services/mutual-fund-distributor/')}>{labels.mutualFunds}</a></li>
+        <li><a class="c-footer__link" href={getPath('/services/life-health-insurance/')}>{labels.insurance}</a></li>
+        <li><a class="c-footer__link" href={getPath('/services/physical-share-dematerialisation/')}>{labels.physicalShares}</a></li>
+        <li><a class="c-footer__link" href={getPath('/services/iepf-claim-assistance/')}>{labels.iepf}</a></li>
+        <li><a class="c-footer__link" href={getPath('/training/technical-analysis-course/')}>{labels.training}</a></li>
+      </ul>
+    </div>
+
+    <!-- Column 3: Resources & Company -->
+    <div class="c-footer__col">
+      <h2 class="c-footer__heading">{labels.companyHeading}</h2>
+      <ul class="c-footer__list" role="list">
+        <li><a class="c-footer__link" href={getPath('/about/')}>{labels.about}</a></li>
+        <li><a class="c-footer__link" href={getPath('/resources/')}>{labels.articles}</a></li>
+        <li><a class="c-footer__link" href={getPath('/resources/')}>{labels.downloads}</a></li>
+        <li><a class="c-footer__link" href={getPath('/contact/')}>{labels.contact}</a></li>
+        <li><a class="c-footer__link" href={getPath('/sitemap.xml')}>XML {labels.sitemap}</a></li>
+      </ul>
+    </div>
+
+    <!-- Column 4: Legal & Compliance -->
+    <div class="c-footer__col">
+      <h2 class="c-footer__heading">{labels.legalHeading}</h2>
+      <ul class="c-footer__list" role="list">
+        <li><a class="c-footer__link" href={getPath('/legal/disclaimer/')}>Disclaimer</a></li>
+        <li><a class="c-footer__link" href={getPath('/legal/privacy-policy/')}>Privacy Policy</a></li>
+        <li><a class="c-footer__link" href={getPath('/legal/terms-of-use/')}>Terms of Use</a></li>
+        <li><a class="c-footer__link" href={getPath('/legal/refund-cancellation-policy/')}>Refund & Cancellation Policy</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Credentials Strip & Regulatory disclosures (Non-removable) -->
+  <div class="c-footer__compliance">
+    <div class="c-footer__credentials">
+      {site.credentialsStrip}
+    </div>
+    <p class="c-footer__disclaimer">
+      {site.riskLine}
+    </p>
+    <p class="c-footer__solicitation">
+      {site.solicitationLine}
+    </p>
+    <p class="c-footer__copyright">
+      &copy; {new Date().getFullYear()} {site.name}. {labels.allRightsReserved}
+    </p>
+  </div>
+</footer>

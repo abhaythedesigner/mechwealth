@@ -1,0 +1,24 @@
+/* c-section — full-bleed band (Token Spec §6 section spacing, §2 band colors) */
+.c-section {
+  padding-block: var(--space-12);
+}
+
+@media (min-width: 1024px) {
+  .c-section {
+    padding-block: var(--space-16);
+  }
+}
+
+.c-section--band {
+  background-color: var(--bg-band);
+}
+
+.c-section--inverse {
+  background-color: var(--bg-inverse);
+  color: var(--text-inverse);
+}
+
+/* Inverse bands flip heading/link colors via the same tokens (AAA on navy.900). */
+.c-section--inverse :where(h1, h2, h3, h4, a) {
+  color: var(--text-inverse);
+}

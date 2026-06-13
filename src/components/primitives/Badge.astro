@@ -1,0 +1,27 @@
+---
+/**
+ * Badge — metadata tag primitive.
+ * Used for credentials, registration tags, and verified states (Token Spec §1, §7).
+ *
+ * Variants:
+ *   default  — Slate Blue tint fill, soft ink text.
+ *   verified — Steady Green border and text, green tint fill.
+ *
+ * Props:
+ *   variant  'default' | 'verified'   (default 'default')
+ *
+ * Slots: default (label text — uppercase/letter-spacing applied in CSS).
+ */
+import '../../styles/components/badge.css';
+
+interface Props {
+  variant?: 'default' | 'verified';
+}
+
+const { variant = 'default' } = Astro.props;
+const classes = ['c-badge', `c-badge--${variant}`].join(' ');
+---
+
+<span class={classes}>
+  <slot />
+</span>

@@ -1,0 +1,35 @@
+---
+/**
+ * Heading — semantic/visual heading primitive.
+ *
+ * Decouples document outline (the `level` that screen readers and SEO see) from
+ * visual prominence (`size`), so heading ORDER stays correct (WCAG 1.3.1, heading-order
+ * lint per Frontend Arch §16) even when design wants a smaller/larger look.
+ *
+ * Props:
+ *   level  1 | 2 | 3 | 4            — required; the real <hN> element. One h1 per page.
+ *   size   'display'|'h2'|'h3'|'h4' — optional visual override; defaults to matching level
+ *   id     string                    — optional anchor target (e.g. tertiary CTAs like "#book")
+ *
+ * Slots: default (heading text).
+ *
+ * Accessibility: never skip levels; FAQ questions are h3 by content convention.
+ * Color/weight come from base.css heading rules; size classes only override scale.
+ */
+import '../../styles/components/heading.css';
+
+interface Props {
+  level: 1 | 2 | 3 | 4;
+  size?: 'display' | 'h2' | 'h3' | 'h4';
+  id?: string;
+}
+
+const { level, size, id } = Astro.props;
+const Tag = `h${level}` as 'h1' | 'h2' | 'h3' | 'h4';
+const defaultSize = level === 1 ? 'display' : (`h${level}` as 'h2' | 'h3' | 'h4');
+const visual = size ?? defaultSize;
+---
+
+<Tag class={`c-heading c-heading--${visual}`} id={id}>
+  <slot />
+</Tag>

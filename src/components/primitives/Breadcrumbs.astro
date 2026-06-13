@@ -1,0 +1,115 @@
+---
+/**
+ * Breadcrumbs — navigation trail primitive (IA §3, §15).
+ * Renders a semantic navigation path (e.g. Home › Services › IEPF Claims).
+ *
+ * Props:
+ *   crumbs   string[] (optional) — list of page titles from the content JSON
+ *   items    { label: string; href?: string }[] (optional) — manual override
+ *   locale   'en' | 'kn' (default 'en')
+ *
+ * Accessibility:
+ *   - Wrapped in `<nav aria-label="Breadcrumb">`
+ *   - Semantic `<ol>` list structure.
+ *   - Current page item has `aria-current="page"`.
+ *   - Dividers are hidden from screen readers (`aria-hidden="true"`).
+ */
+import '../../styles/components/breadcrumbs.css';
+
+interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  crumbs?: string[];
+  items?: BreadcrumbItem[];
+  locale?: 'en' | 'kn';
+}
+
+const { crumbs, items, locale = 'en' } = Astro.props;
+
+// English and Kannada label to path mapper
+const labelToPath: Record<string, string> = {
+  // English
+  'home': '/',
+  'services': '/services/',
+  'demat & trading account': '/services/demat-trading-account/',
+  'iepf claims': '/services/iepf-claim-assistance/',
+  'mutual funds': '/services/mutual-fund-distributor/',
+  'life & health insurance': '/services/life-health-insurance/',
+  'physical share services': '/services/physical-share-dematerialisation/',
+  'training': '/training/technical-analysis-course/',
+  'resources': '/resources/',
+  'about': '/about/',
+  'contact': '/contact/',
+
+  // Kannada
+  'ಮುಖಪುಟ': '/',
+  'ಸೇವೆಗಳು': '/services/',
+  'ಡಿಮ್ಯಾಟ್ ಮತ್ತು ಟ್ರೇಡಿಂಗ್ ಖಾತೆ': '/services/demat-trading-account/',
+  'ಐಇಪಿಎಫ್ ಕ್ಲೈಮ್ಸ್': '/services/iepf-claim-assistance/',
+  'ಮ್ಯೂಚುವಲ್ ಫಂಡ್‌ಗಳು': '/services/mutual-fund-distributor/',
+  'ಲೈಫ್ ಮತ್ತು ಹೆಲ್ತ್ ಇನ್ಶೂರೆನ್ಸ್': '/services/life-health-insurance/',
+  'ಫಿಸಿಕಲ್ ಶೇರ್ ಸೇವೆಗಳು': '/services/physical-share-dematerialisation/',
+  'ತರಬೇತಿ': '/training/technical-analysis-course/',
+  'ಸಂಪನ್ಮೂಲಗಳು': '/resources/',
+  'ನಮ್ಮ ಬಗ್ಗೆ': '/about/',
+  'ಸಂಪರ್ಕಿಸಿ': '/contact/',
+};
+
+// Generate list of items to render
+let listItems: BreadcrumbItem[] = [];
+
+if (items) {
+  listItems = items;
+} else if (crumbs) {
+  listItems = crumbs.map((crumb, index) => {
+    const isLast = index === crumbs.length - 1;
+    const key = crumb.toLowerCase().trim();
+    let href = labelToPath[key];
+
+    // Localize paths for Kannada
+    if (href && locale === 'kn' && href !== '/') {
+      href = `/kn${href}`;
+    } else if (href === '/' && locale === 'kn') {
+      href = '/kn/';
+    }
+
+    return {
+      label: crumb,
+      href: isLast ? undefined : href,
+    };
+  });
+}
+---
+
+{
+  listItems.length > 0 && (
+    <nav class="c-breadcrumbs" aria-label="Breadcrumb">
+      <ol class="c-breadcrumbs__list" role="list">
+        {listItems.map((item, index) => {
+          const isLast = index === listItems.length - 1;
+          return (
+            <li class="c-breadcrumbs__item">
+              {item.href && !isLast ? (
+                <a class="c-breadcrumbs__link" href={item.href}>
+                  {item.label}
+                </a>
+              ) : (
+                <span class="c-breadcrumbs__current" aria-current="page">
+                  {item.label}
+                </span>
+              )}
+              {!isLast && (
+                <span class="c-breadcrumbs__separator" aria-hidden="true">
+                  ›
+                </span>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
+  )
+}

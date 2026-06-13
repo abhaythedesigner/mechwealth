@@ -1,0 +1,39 @@
+/* c-heading — visual scale classes (semantic element set by the component).
+ * Values mirror base.css; these exist so visual size can diverge from outline level. */
+.c-heading--display {
+  font-size: var(--text-display);
+  line-height: var(--line-height-display);
+  letter-spacing: var(--letter-spacing-display);
+  font-weight: var(--font-weight-bold);
+}
+
+.c-heading--h2 {
+  font-size: var(--text-h2);
+  line-height: var(--line-height-h2);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: normal;
+}
+
+.c-heading--h3 {
+  font-size: var(--text-h3);
+  line-height: var(--line-height-h3);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: normal;
+}
+
+.c-heading--h4 {
+  font-size: var(--text-h4);
+  line-height: var(--line-height-h4);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: normal;
+}
+
+/* Kannada: taller leading, never tightened tracking (Token Spec §4–5). */
+.c-heading--display:lang(kn) {
+  line-height: 1.35;
+  letter-spacing: normal;
+}
+
+.c-heading--h2:lang(kn) {
+  line-height: 1.4;
+}

@@ -1,0 +1,24 @@
+/* c-faq-section — FAQSection component (Token Spec §5–10) */
+.c-faq-section {
+  padding: var(--space-12) 0;
+  background-color: var(--bg-page);
+  border-bottom: 1px solid var(--color-line-300);
+}
+
+.c-faq-section__heading {
+  text-align: center;
+  margin-block-end: var(--space-8);
+}
+
+.c-faq-section__list {
+  display: flex;
+  flex-direction: column;
+  max-width: var(--max-prose);
+  margin: 0 auto;
+}
+
+@media (min-width: 1024px) {
+  .c-faq-section {
+    padding: var(--space-16) 0;
+  }
+}

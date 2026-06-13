@@ -1,0 +1,13 @@
+---
+/**
+ * Homepage — EN (Phase 5B).
+ * Loads content from src/content/en/home.json and renders via ServiceLayout.
+ * Schema: LocalBusiness + WebSite (IA §15).
+ */
+import { getPage } from '../lib/content';
+import ServiceLayout from '../layouts/ServiceLayout.astro';
+
+const content = await getPage('en', 'home');
+---
+
+<ServiceLayout content={content} />

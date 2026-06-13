@@ -1,0 +1,84 @@
+---
+/**
+ * ResponsiveImage — responsive image primitive (Frontend Arch §8, Token Spec §13).
+ * Renders an optimized responsive image using Astro's built-in Picture component.
+ * Prevents Cumulative Layout Shift (CLS) by requiring explicit width and height.
+ *
+ * Props:
+ *   src            any (required) — imported local image metadata or string URL path
+ *   alt            string (required) — descriptive fallback text (use empty "" only for decorative)
+ *   width          number (required) — original width for aspect-ratio matching
+ *   height         number (required) — original height for aspect-ratio matching
+ *   widths         number[] (optional) — responsive widths (default: [480, 768, 1200])
+ *   sizes          string (optional) — slot matching sizes query
+ *   loading        'lazy' | 'eager' (default: 'lazy')
+ *   fetchpriority  'high' | 'low' | 'auto' (default: 'auto')
+ *   class          string (optional) — CSS class applied to img element
+ *
+ * Accessibility:
+ *   - Alt text is mandatory. If decorative, set alt="".
+ *   - Fallback image supports browsers that don't support modern AVIF/WebP formats.
+ */
+import { Picture } from 'astro:assets';
+import '../../styles/components/responsive-image.css';
+
+interface Props {
+  src: any;
+  alt: string;
+  width: number;
+  height: number;
+  widths?: number[];
+  sizes?: string;
+  loading?: 'lazy' | 'eager';
+  fetchpriority?: 'high' | 'low' | 'auto';
+  class?: string;
+}
+
+const {
+  src,
+  alt,
+  width,
+  height,
+  widths = [480, 768, 1200],
+  sizes = '(max-width: 480px) 100vw, (max-width: 768px) 768px, 1200px',
+  loading = 'lazy',
+  fetchpriority = 'auto',
+  class: className,
+} = Astro.props;
+
+// Determine if src is a string path or imported object
+const isStringSrc = typeof src === 'string';
+---
+
+{
+  isStringSrc ? (
+    // Fallback standard picture tag for public string assets
+    <picture class="c-responsive-image-wrapper">
+      <img
+        src={src}
+        alt={alt}
+        width={width}
+        height={height}
+        loading={loading}
+        fetchpriority={fetchpriority !== 'auto' ? fetchpriority : undefined}
+        class={`c-responsive-image ${className || ''}`}
+      />
+    </picture>
+  ) : (
+    // Astro asset optimization pipeline for imported assets
+    <Picture
+      src={src}
+      alt={alt}
+      widths={widths}
+      sizes={sizes}
+      formats={['avif', 'webp']}
+      fallbackFormat="jpeg"
+      width={width}
+      height={height}
+      loading={loading}
+      class={`c-responsive-image ${className || ''}`}
+      pictureAttributes={{ class: 'c-responsive-image-wrapper' }}
+      {...fetchpriority !== 'auto' ? { fetchpriority } : {}}
+    />
+  )
+}

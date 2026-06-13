@@ -1,0 +1,67 @@
+---
+/**
+ * Select — labeled dropdown primitive (same field pattern as Input).
+ *
+ * Native <select> only: free keyboard/screen-reader/mobile behavior, zero JS —
+ * custom dropdowns are explicitly out (Frontend Arch exclusions).
+ *
+ * Props:
+ *   label       string (required) — visible above the field
+ *   name        string (required) — also the field id
+ *   options     { value: string; label: string }[] — labels come translated from
+ *               content files (multilingual rule: components never hardcode language)
+ *   placeholder string — disabled first option ("Select a service…")
+ *   required    boolean
+ *   hint        string
+ *   error       string — error.600 + text, aria-invalid, aria-describedby
+ *   value       string — pre-selected option value
+ *
+ * Accessibility: explicit label; chevron is CSS-only (decorative); selected state
+ * is native. The placeholder option is disabled so it can't be submitted as a value.
+ */
+import '../../styles/components/field.css';
+
+interface Props {
+  label: string;
+  name: string;
+  options: { value: string; label: string }[];
+  placeholder?: string;
+  required?: boolean;
+  hint?: string;
+  error?: string;
+  value?: string;
+}
+
+const { label, name, options, placeholder, required = false, hint, error, value } = Astro.props;
+const hintId = hint ? `${name}-hint` : undefined;
+const errorId = error ? `${name}-error` : undefined;
+const describedBy = [hintId, errorId].filter(Boolean).join(' ') || undefined;
+---
+
+<div class="c-field">
+  <label class="c-field__label" for={name}>
+    {label}
+    {required && <span class="c-field__required" aria-hidden="true">*</span>}
+  </label>
+  {hint && <p class="c-field__hint" id={hintId}>{hint}</p>}
+  <select
+    class="c-field__control c-field__control--select"
+    id={name}
+    name={name}
+    required={required}
+    aria-invalid={error ? 'true' : undefined}
+    aria-describedby={describedBy}
+  >
+    {placeholder && (
+      <option value="" disabled selected={!value}>
+        {placeholder}
+      </option>
+    )}
+    {options.map((opt) => (
+      <option value={opt.value} selected={opt.value === value}>
+        {opt.label}
+      </option>
+    ))}
+  </select>
+  <p class="c-field__error" id={errorId} aria-live="polite">{error}</p>
+</div>

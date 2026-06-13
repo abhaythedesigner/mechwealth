@@ -1,0 +1,53 @@
+/* c-breadcrumbs — Breadcrumbs component (Token Spec §1–2, §5, §14) */
+.c-breadcrumbs {
+  display: block;
+  margin-block-start: var(--space-4);
+  margin-block-end: var(--space-4);
+}
+
+.c-breadcrumbs__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-small);
+  line-height: 1.4;
+}
+
+.c-breadcrumbs__item {
+  display: inline-flex;
+  align-items: center;
+  color: var(--text-secondary);
+}
+
+.c-breadcrumbs__link {
+  color: var(--text-link);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  transition: color 120ms ease;
+}
+
+.c-breadcrumbs__link:hover {
+  color: var(--color-navy-500);
+}
+
+.c-breadcrumbs__link:focus-visible {
+  outline: var(--state-focus-outline);
+  outline-offset: var(--state-focus-offset);
+  border-radius: var(--radius-sm);
+}
+
+.c-breadcrumbs__current {
+  color: var(--text-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+.c-breadcrumbs__separator {
+  margin-inline-start: var(--space-2);
+  color: var(--color-line-300);
+  font-size: 1.1em;
+  user-select: none;
+}

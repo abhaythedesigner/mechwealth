@@ -1,0 +1,100 @@
+---
+/**
+ * BaseLayout — the site shell (Frontend Arch §6).
+ * Manages standard head metadata, hreflang alternates, JSON-LD schema blocks,
+ * and page scaffolding (Header -> Content -> Footer -> FAB).
+ *
+ * Props:
+ *   seo      SeoInput (page metadata + pathname)
+ *   schemas  Record<string, unknown>[] (JSON-LD schemas to render in head)
+ */
+// ITCSS-lite order (Frontend Arch §18): tokens → base → components (per-component) → utilities.
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/utilities.css';
+
+import { buildHead, type SeoInput } from '../lib/seo';
+import SiteHeader from '../components/sections/SiteHeader.astro';
+import SiteFooter from '../components/sections/SiteFooter.astro';
+import WhatsAppFAB from '../components/sections/WhatsAppFAB.astro';
+
+interface Props {
+  seo: SeoInput;
+  schemas?: Record<string, unknown>[];
+}
+
+const { seo, schemas = [] } = Astro.props;
+const siteOrigin = Astro.site?.origin ?? 'https://www.mechwealth.in';
+const head = buildHead(seo, siteOrigin);
+const locale = head.lang;
+---
+
+<!doctype html>
+<html lang={head.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{head.title}</title>
+    <meta name="description" content={head.description} />
+    <link rel="canonical" href={head.canonical} />
+    {head.alternates.map((alt) => <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />)}
+    {head.noindex && <meta name="robots" content="noindex" />}
+    
+    <!-- Render JSON-LD schema structures (IA §15) -->
+    {
+      schemas.map((schema) => (
+        <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+      ))
+    }
+
+    <!-- Analytics Integration Scaffolding (GA4 / Plausible) — Gated by Consent -->
+    <script is:inline>
+      // Scaffolding for production analytics. IDs are not populated at this phase.
+      window.initAnalytics = function(id) {
+        if (!id) return;
+        // Scaffolding code for GA4
+        const script = document.createElement('script');
+        script.async = true;
+        script.src = `https://www.googletagmanager.com/gtag/js?id=${id}`;
+        document.head.appendChild(script);
+        
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){window.dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', id, { 'anonymize_ip': true });
+      };
+      // To activate, call window.initAnalytics('YOUR-GA4-MEASUREMENT-ID') after user consent.
+    </script>
+
+    <!-- OpenGraph Tags -->
+    <meta property="og:title" content={head.og.title} />
+    <meta property="og:description" content={head.og.description} />
+    <meta property="og:image" content={new URL(head.og.image, siteOrigin).href} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={head.canonical} />
+
+    <!-- Twitter Tags -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={head.og.title} />
+    <meta name="twitter:description" content={head.og.description} />
+    <meta name="twitter:image" content={new URL(head.og.image, siteOrigin).href} />
+  </head>
+  <body>
+    <!-- Skip to content link for accessibility (WCAG 2.4.1) -->
+    <a href="#content" class="skip-link">Skip to content</a>
+
+    <!-- Sticky Site Header -->
+    <SiteHeader locale={locale} pathname={seo.pathname} />
+
+    <!-- Main Content Area -->
+    <main id="content">
+      <slot />
+    </main>
+
+    <!-- Site Footer with Credentials Strip -->
+    <SiteFooter locale={locale} />
+
+    <!-- Floating WhatsApp/Chat Trigger (FAB) -->
+    <WhatsAppFAB locale={locale} />
+  </body>
+</html>

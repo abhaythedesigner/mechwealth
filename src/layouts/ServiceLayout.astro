@@ -1,0 +1,509 @@
+---
+/**
+ * ServiceLayout — dynamic page assembler layout component (Frontend Arch §5, §6).
+ *
+ * Imports BaseLayout shell and dispatches sections dynamically by type.
+ * Enforces correct rendering order (hero -> sections -> disclosures -> FAQ).
+ *
+ * Props:
+ *   content  any (Zod validated page collection entry `.data` object)
+ */
+import BaseLayout from './BaseLayout.astro';
+import Hero from '../components/sections/Hero.astro';
+import FAQSection from '../components/sections/FAQSection.astro';
+import Notice from '../components/primitives/Notice.astro';
+import Container from '../components/primitives/Container.astro';
+import Heading from '../components/primitives/Heading.astro';
+import Section from '../components/primitives/Section.astro';
+
+// Import all section components
+import ProcessSteps from '../components/sections/ProcessSteps.astro';
+import ComparisonTable from '../components/sections/ComparisonTable.astro';
+import LeadForm from '../components/sections/LeadForm.astro';
+import ContactBlock from '../components/sections/ContactBlock.astro';
+import ServiceCards from '../components/sections/ServiceCards.astro';
+
+import Button from '../components/primitives/Button.astro';
+import Icon from '../components/primitives/Icon.astro';
+import Card from '../components/primitives/Card.astro';
+import site from '../content/shared/site.json';
+import '../styles/components/contact-page.css';
+
+import { localBusiness, person, service, faqPage, breadcrumbList, courses, webSite } from '../lib/schema';
+
+interface Props {
+  content: any;
+}
+
+const { content } = Astro.props;
+const { page, seo, hero, sections = [], faqs = [], disclosures } = content;
+const locale = page.lang;
+
+// Build JSON-LD schemas dynamically matching the page template and content
+const schemas = [localBusiness(locale)];
+
+if (page.breadcrumb && page.breadcrumb.length > 0) {
+  schemas.push(breadcrumbList(locale, page.breadcrumb, page.urlSlug));
+}
+
+if (page.template === 'Home' || page.id === 'home') {
+  schemas.push(webSite(locale));
+} else if (page.template === 'About' || page.id === 'about') {
+  schemas.push(person(locale));
+} else if (page.template === 'Training' || page.id === 'training') {
+  courses(locale).forEach((c) => schemas.push(c));
+} else if (page.template === 'Service' || ['demat', 'mutual-funds', 'insurance', 'physical-shares', 'iepf'].includes(page.id)) {
+  schemas.push(service(locale, page.id));
+}
+
+if (faqs && faqs.length > 0) {
+  schemas.push(faqPage(locale, faqs));
+}
+
+// Adapt Hero properties for varying content schemas (home uses subtext, contact uses subheading/promiseLine)
+const heroIntro = hero.intro || [hero.subtext, hero.subheading, hero.promiseLine].filter(Boolean);
+const heroCta = hero.cta || content.cta;
+---
+
+<BaseLayout seo={{ ...seo, pathname: page.urlSlug }} schemas={schemas}>
+  <!-- 1. Hero Section -->
+  <Hero
+    headline={hero.headline}
+    intro={heroIntro}
+    cta={heroCta}
+    variant={page.template === 'Home' ? 'home' : 'interior'}
+    noticeFirst={hero.noticeFirst}
+  />
+
+  <!-- 2. Dynamic Content Dispatcher -->
+  {
+    sections.map((sec: any) => {
+      switch (sec.type) {
+        case 'steps':
+          return <ProcessSteps heading={sec.heading} items={sec.items} />;
+
+        case 'table':
+          return (
+            <ComparisonTable
+              heading={sec.heading}
+              columns={sec.columns}
+              rows={sec.rows}
+              outro={sec.outro}
+            />
+          );
+
+        case 'leadForm':
+          return <LeadForm locale={locale} heading={sec.heading} />;
+
+        case 'contactCards':
+          return <ContactBlock locale={locale} heading={sec.heading} cards={sec.cards} />;
+
+        case 'serviceCards':
+          return <ServiceCards locale={locale} heading={sec.heading} cards={sec.cards} />;
+
+        case 'commitments':
+          return (
+            <Section id={sec.id}>
+              <Container>
+                {sec.heading && <Heading level={2} class="u-heading-section">{sec.heading}</Heading>}
+                {sec.subheading && <p class="u-subheading-section">{sec.subheading}</p>}
+                <div class="c-commitments-grid">
+                  {sec.items.map((item: any, idx: number) => (
+                    <Card variant="default" class="c-commitment-card">
+                      <div class="c-commitment-card__number" aria-hidden="true">0{idx + 1}</div>
+                      <Heading level={3} class="c-commitment-card__title">{item.title}</Heading>
+                      <p class="c-commitment-card__text">{item.text}</p>
+                    </Card>
+                  ))}
+                </div>
+              </Container>
+            </Section>
+          );
+
+        case 'routingList':
+          return (
+            <Section id={sec.id}>
+              <Container>
+                {sec.heading && <Heading level={2} class="u-heading-section">{sec.heading}</Heading>}
+                {sec.subheading && <p class="u-subheading-section">{sec.subheading}</p>}
+                <div class="c-routing-grid">
+                  {sec.items.map((item: any) => (
+                    <Card variant="default" class="c-routing-card">
+                      <div class="c-routing-card__situation">
+                        <strong>{item.situation}</strong>
+                      </div>
+                      <div class="c-routing-card__arrow" aria-hidden="true">↓</div>
+                      <p class="c-routing-card__response">{item.response}</p>
+                    </Card>
+                  ))}
+                </div>
+                {sec.cta && (
+                  <div class="c-routing-cta">
+                    <Button variant="secondary" href={sec.cta.action}>
+                      {sec.cta.label}
+                    </Button>
+                  </div>
+                )}
+              </Container>
+            </Section>
+          );
+
+        case 'appointmentBooking':
+          return (
+            <Section id={sec.id} class="c-booking-section">
+              <Container>
+                <div class="c-booking-wrapper">
+                  <div class="c-booking-header">
+                    {sec.heading && <Heading level={2} class="c-booking-title">{sec.heading}</Heading>}
+                    {sec.subheading && <p class="c-booking-subheading">{sec.subheading}</p>}
+                    {sec.text && <p class="c-booking-text">{sec.text}</p>}
+                  </div>
+                  
+                  <div class="c-calendly-container" id="calendly-embed-area">
+                    <div class="c-calendly-placeholder">
+                      <Button variant="primary" data-action="load-calendly">
+                        {sec.cta?.label || 'Show Available Times'}
+                      </Button>
+                    </div>
+                  </div>
+
+                  <div class="c-booking-fallbacks">
+                    <p class="c-booking-fallbacks__title">Or contact me directly:</p>
+                    <div class="c-booking-fallbacks__links">
+                      <a href={`tel:${site.phone}`} class="c-booking-fallback-link">
+                        <Icon name="phone" size={18} />
+                        <span>Call: {site.phone}</span>
+                      </a>
+                      <a href={`https://wa.me/${site.whatsapp}`} class="c-booking-fallback-link" target="_blank" rel="noopener">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:middle; margin-right:4px;">
+                          <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z" />
+                        </svg>
+                        <span>WhatsApp Chat</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </Container>
+
+              <script is:inline>
+                document.addEventListener('DOMContentLoaded', () => {
+                  const btn = document.querySelector('[data-action="load-calendly"]');
+                  const container = document.getElementById('calendly-embed-area');
+                  if (btn && container) {
+                    btn.addEventListener('click', () => {
+                      container.innerHTML = '<div class="calendly-inline-widget" data-url="https://calendly.com/mechwealth26/15min" style="min-width:320px;height:700px;width:100%;"></div>';
+                      const script = document.createElement('script');
+                      script.type = 'text/javascript';
+                      script.src = 'https://assets.calendly.com/assets/external/widget.js';
+                      script.async = true;
+                      container.appendChild(script);
+                    });
+                  }
+                });
+              </script>
+            </Section>
+          );
+
+        case 'whatsappContact':
+          return (
+            <Section id={sec.id} class="c-whatsapp-contact-section">
+              <Container>
+                <Card variant="default" class="c-whatsapp-contact-card">
+                  <div class="c-whatsapp-contact-card__icon" aria-hidden="true">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z" />
+                    </svg>
+                  </div>
+                  <div class="c-whatsapp-contact-card__body">
+                    {sec.heading && <Heading level={2} class="c-whatsapp-contact-card__title">{sec.heading}</Heading>}
+                    {sec.subheading && <p class="c-whatsapp-contact-card__subheading">{sec.subheading}</p>}
+                    {sec.text && <p class="c-whatsapp-contact-card__text">{sec.text}</p>}
+                    
+                    <div class="c-whatsapp-contact-card__action-block">
+                      <Button variant="whatsapp" href={sec.cta.action} target="_blank" rel="noopener">
+                        {sec.cta.label}
+                      </Button>
+                      {sec.cta.numberBeneath && (
+                        <span class="c-whatsapp-contact-card__number-label">
+                          +91 {sec.cta.numberBeneath}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                </Card>
+              </Container>
+            </Section>
+          );
+
+        case 'officeInfo':
+          return (
+            <Section id={sec.id} class="c-office-section">
+              <Container>
+                <div class="c-office-layout-grid">
+                  <div class="c-office-details">
+                    {sec.heading && <Heading level={2} class="c-office-details__title">{sec.heading}</Heading>}
+                    {sec.subheading && <p class="c-office-details__subheading">{sec.subheading}</p>}
+                    
+                    <div class="c-office-info-item">
+                      <strong>Office Address:</strong>
+                      <address>{site.address.street.includes('launch blocker') ? sec.office : `${site.address.street}, ${site.address.city}, ${site.address.state} - ${site.address.pin}`}</address>
+                    </div>
+
+                    <div class="c-office-info-item">
+                      <strong>Hours:</strong>
+                      <p>{site.hours.includes('hours') ? sec.hours : site.hours}</p>
+                    </div>
+
+                    {sec.walkIns && (
+                      <div class="c-office-info-item c-office-info-item--highlight">
+                        <p>{sec.walkIns}</p>
+                      </div>
+                    )}
+
+                    {sec.remote && (
+                      <div class="c-office-info-item">
+                        <p>{sec.remote}</p>
+                      </div>
+                    )}
+                  </div>
+
+                  <div class="c-office-map">
+                    <a href="https://maps.google.com/?q=MECHWEALTH+Vijayapura+Karnataka" target="_blank" rel="noopener" aria-label="Open office location in Google Maps">
+                      <div class="c-office-map__wrapper">
+                        <img 
+                          src="/images/brand/map-static.png" 
+                          alt="Static Map showing MECHWEALTH Office in Vijayapura, Karnataka"
+                          class="c-office-map__img"
+                          loading="lazy"
+                          width="600"
+                          height="400"
+                        />
+                        <div class="c-office-map__overlay">
+                          <Button variant="primary" as="span">
+                            {sec.cta?.label || 'Get Directions'}
+                          </Button>
+                        </div>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+              </Container>
+            </Section>
+          );
+
+        case 'founderContactCard':
+          return (
+            <Section id={sec.id} class="c-founder-card-section">
+              <Container>
+                <Card variant="default" class="c-founder-detail-card">
+                  <div class="c-founder-detail-card__grid">
+                    <div class="c-founder-detail-card__visual">
+                      <div class="c-founder-detail-card__avatar-placeholder">
+                        <Icon name="phone" size={48} />
+                        <span class="c-founder-detail-card__avatar-initials">KK</span>
+                      </div>
+                    </div>
+
+                    <div class="c-founder-detail-card__info">
+                      {sec.heading && <Heading level={3} class="c-founder-detail-card__name">{sec.heading}</Heading>}
+                      {sec.roleLine && <p class="c-founder-detail-card__role">{sec.roleLine}</p>}
+                      {sec.credentials && <p class="c-founder-detail-card__credentials">{sec.credentials}</p>}
+                      
+                      {sec.personalLine && (
+                        <blockquote class="c-founder-detail-card__quote">
+                          <p>“{sec.personalLine}”</p>
+                        </blockquote>
+                      )}
+
+                      <div class="c-founder-detail-card__contacts">
+                        <a href={`tel:${sec.phone}`} class="c-founder-detail-card__contact-link">
+                          <Icon name="phone" size={16} />
+                          <span>+91 {sec.phone}</span>
+                        </a>
+                        <a href={`mailto:${site.email.includes('DECISION REQUIRED') ? sec.email : site.email}`} class="c-founder-detail-card__contact-link">
+                          <Icon name="mail" size={16} />
+                          <span>{site.email.includes('DECISION REQUIRED') ? sec.email : site.email}</span>
+                        </a>
+                      </div>
+
+                      {sec.cta && (
+                        <div class="c-founder-detail-card__action">
+                          <Button variant="secondary" href={sec.cta.action}>
+                            <span slot="icon">
+                              <Icon name="document" size={18} />
+                            </span>
+                            {sec.cta.label}
+                          </Button>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </Card>
+              </Container>
+            </Section>
+          );
+
+        case 'richText':
+          return (
+            <Section id={sec.id}>
+              <Container>
+                {sec.heading && <Heading level={2} class="u-heading-section">{sec.heading}</Heading>}
+                <div class="c-rich-text">
+                  {sec.paragraphs.map((para: string) => (
+                    <p class="c-rich-text__paragraph">{para}</p>
+                  ))}
+                  {sec.link && (
+                    <p class="c-rich-text__link">
+                      <a href={sec.link.action} class="c-link-text">{sec.link.label} →</a>
+                    </p>
+                  )}
+                </div>
+              </Container>
+            </Section>
+          );
+
+        case 'subSections':
+          return (
+            <Section id={sec.id}>
+              <Container>
+                {sec.heading && <Heading level={2} class="u-heading-section">{sec.heading}</Heading>}
+                {sec.subheading && <p class="u-subheading-section">{sec.subheading}</p>}
+                <div class="c-subsections-grid">
+                  {sec.subSections.map((sub: any) => (
+                    <Card variant="default" class="c-subsection-card">
+                      <Heading level={3} class="c-subsection-card__title">{sub.heading}</Heading>
+                      <p class="c-subsection-card__text">{sub.text}</p>
+                    </Card>
+                  ))}
+                </div>
+              </Container>
+            </Section>
+          );
+
+        case 'bulletList':
+          return (
+            <Section id={sec.id}>
+              <Container>
+                {sec.heading && <Heading level={2} class="u-heading-section">{sec.heading}</Heading>}
+                {sec.intro && <p class="u-intro-text">{sec.intro}</p>}
+                <ul class="u-bullet-list" role="list">
+                  {sec.items.map((item: string) => (
+                    <li class="u-bullet-list__item">{item}</li>
+                  ))}
+                </ul>
+                {sec.outro && <p class="u-outro-text">{sec.outro}</p>}
+              </Container>
+            </Section>
+          );
+
+        default:
+          return null;
+      }
+    })
+  }
+
+  <!-- 3. Compliance Disclosures (Notice primitive) -->
+  {
+    disclosures && (
+      <Section id="disclosures">
+        <Container>
+          <Notice heading={disclosures.heading} headingLevel={3}>
+            {disclosures.text || [disclosures.credentialsStrip, disclosures.riskLine, disclosures.solicitationLine].filter(Boolean).join(' ')}
+          </Notice>
+        </Container>
+      </Section>
+    )
+  }
+
+  <!-- 4. FAQ Section -->
+  {
+    faqs.length > 0 && (
+      <FAQSection faqs={faqs} />
+    )
+  }
+</BaseLayout>
+
+<style>
+  /* Service-layout specific typography spacing overrides */
+  .u-heading-section {
+    margin-block-end: var(--space-6);
+  }
+
+  .c-rich-text {
+    max-width: var(--max-prose);
+  }
+
+  .c-rich-text__paragraph {
+    font-size: var(--text-body);
+    line-height: var(--line-height-body);
+    color: var(--text-primary);
+    margin-block-end: var(--space-4);
+  }
+
+  .c-rich-text__paragraph:last-child {
+    margin-block-end: 0;
+  }
+
+  .u-bullet-list {
+    max-width: var(--max-prose);
+    padding-inline-start: var(--space-6);
+    margin-block-end: var(--space-4);
+    list-style-type: disc;
+  }
+
+  .u-bullet-list__item {
+    font-size: var(--text-body);
+    line-height: var(--line-height-body);
+    color: var(--text-primary);
+    margin-block-end: var(--space-2);
+  }
+
+  .u-bullet-list__item:last-child {
+    margin-block-end: 0;
+  }
+
+  .u-intro-text,
+  .u-outro-text {
+    max-width: var(--max-prose);
+    font-size: var(--text-body);
+    line-height: var(--line-height-body);
+    color: var(--text-primary);
+    margin-block-end: var(--space-4);
+  }
+
+  .u-outro-text {
+    margin-block-start: var(--space-4);
+    margin-block-end: 0;
+  }
+
+  /* subSections (Syllabus grid) styles */
+  .c-subsections-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    margin-block-start: var(--space-6);
+  }
+
+  .c-subsection-card {
+    padding: var(--space-6);
+  }
+
+  .c-subsection-card__title {
+    font-size: var(--text-h4);
+    color: var(--text-heading);
+    margin-block-end: var(--space-2);
+  }
+
+  .c-subsection-card__text {
+    font-size: var(--text-body);
+    color: var(--text-secondary);
+    line-height: var(--line-height-body);
+    margin: 0;
+  }
+
+  @media (min-width: 768px) {
+    .c-subsections-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

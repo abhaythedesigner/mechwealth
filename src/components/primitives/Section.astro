@@ -1,0 +1,46 @@
+---
+/**
+ * Section — full-bleed page band primitive (Token Spec §9: "section bands run
+ * full-bleed; content snaps to the grid inside").
+ *
+ * Variants (via `tone`):
+ *   default — page background (Warm Paper)
+ *   band    — Blueprint Tint band (alternating sections)
+ *   inverse — Ink Navy band with inverse text (footer-adjacent, hero variants)
+ *
+ * Props:
+ *   tone           'default' | 'band' | 'inverse'
+ *   as             'section' | 'div'   (default 'section')
+ *   id             string — anchor target (e.g. #book)
+ *   labelledby     string — id of the section's heading (aria-labelledby); give every
+ *                  <section> an accessible name or it's just a div to AT users
+ *   width          'content' | 'prose' — passed to the inner Container
+ *
+ * Slots: default (rendered inside the Container).
+ *
+ * Accessibility: landmark-friendly — <section> + aria-labelledby produces a named
+ * region; omit labelledby and it renders as a plain region without landmark noise.
+ * Inverse tone flips text color via tokens (text.inverse on navy.900 ≈ 13:1, AAA).
+ *
+ * Spacing: section padding space-12 mobile → space-16 desktop (Token Spec §6).
+ */
+import '../../styles/components/section.css';
+import Container from './Container.astro';
+
+interface Props {
+  tone?: 'default' | 'band' | 'inverse';
+  as?: 'section' | 'div';
+  id?: string;
+  labelledby?: string;
+  width?: 'content' | 'prose';
+}
+
+const { tone = 'default', as: Tag = 'section', id, labelledby, width = 'content' } = Astro.props;
+const classes = ['c-section', tone !== 'default' && `c-section--${tone}`].filter(Boolean).join(' ');
+---
+
+<Tag class={classes} id={id} aria-labelledby={labelledby}>
+  <Container width={width}>
+    <slot />
+  </Container>
+</Tag>

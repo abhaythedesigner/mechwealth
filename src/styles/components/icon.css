@@ -1,0 +1,6 @@
+/* c-icon — inline SVG icon (Token Spec §11). Color always via currentColor. */
+.c-icon {
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}

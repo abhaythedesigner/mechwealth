@@ -1,0 +1,14 @@
+/* c-responsive-image — ResponsiveImage component (Token Spec §8, §13) */
+.c-responsive-image-wrapper {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.c-responsive-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  border-radius: inherit; /* inherit from containing Card/Notice wrapper */
+}

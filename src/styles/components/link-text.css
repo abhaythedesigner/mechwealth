@@ -1,0 +1,30 @@
+/* c-link-text — LinkText component (Token Spec §2 text.link, §14) */
+.c-link-text {
+  color: var(--text-link);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  transition: color 120ms ease;
+}
+
+.c-link-text:hover {
+  color: var(--color-navy-500);
+}
+
+.c-link-text:focus-visible {
+  outline: var(--state-focus-outline);
+  outline-offset: var(--state-focus-offset);
+  border-radius: var(--radius-sm);
+}
+
+/* Screen reader utility helper */
+.u-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

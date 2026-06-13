@@ -1,0 +1,70 @@
+/* MECHWEALTH — utilities.css
+ * Phase 1 · ITCSS-lite final layer (Frontend Arch §18). Tiny by design:
+ * visually-hidden, container, prose, flow spacing, and two responsive helpers.
+ * If a utility is tempting beyond these, it probably belongs in a component.
+ */
+
+/* Screen-reader-only content (e.g. icon button labels, table captions). */
+.u-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Container system (Token Spec §9): content snaps to the grid inside full-bleed
+ * section bands. Max 1200px, page margins 16/32/auto-centered. */
+.u-container {
+  width: 100%;
+  max-width: var(--max-content);
+  margin-inline: auto;
+  padding-inline: var(--page-margin);
+}
+
+/* Prose measure capped at 720px (≈70ch) — readability + Kannada line lengths. */
+.u-prose {
+  max-width: var(--max-prose);
+}
+
+/* Flow spacing: consistent vertical rhythm between siblings without per-element
+ * margins. Default one space-4 step; sections use the larger steps. */
+.u-flow > * + * {
+  margin-block-start: var(--flow-space, var(--space-4));
+}
+
+.u-flow-lg > * + * {
+  margin-block-start: var(--flow-space, var(--space-6));
+}
+
+/* Tracked uppercase for Latin overlines/labels ONLY — never applied to Kannada
+ * (Token Spec §4); the :lang guard makes misuse inert rather than harmful. */
+.u-uppercase-latin:not(:lang(kn)) {
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-label);
+}
+
+/* Responsive helpers (md = 768px boundary). Used sparingly — e.g. header phone
+ * number visibility (IA §10: number on mobile, full link on desktop). */
+.u-hide-from-md {
+  display: initial;
+}
+
+.u-show-from-md {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .u-hide-from-md {
+    display: none;
+  }
+
+  .u-show-from-md {
+    display: initial;
+  }
+}

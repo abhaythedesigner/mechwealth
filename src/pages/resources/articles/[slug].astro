@@ -1,0 +1,33 @@
+---
+/**
+ * Dynamic Article Route — EN (Phase 7A).
+ * Generates static paths from src/content/en/articles/ content collection.
+ * Renders prose content inside ArticleLayout shell.
+ */
+import { getCollection, render } from 'astro:content';
+import ArticleLayout from '../../../layouts/ArticleLayout.astro';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles-en');
+  return articles.map((article) => ({
+    params: { slug: article.id },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props;
+const { Content } = await render(article);
+const { data } = article;
+---
+
+<ArticleLayout
+  title={data.title}
+  description={data.description}
+  publishDate={data.publishDate}
+  modifiedDate={data.updatedDate}
+  pathname={`/resources/articles/${article.id}/`}
+  locale="en"
+  cta={data.cta}
+>
+  <Content />
+</ArticleLayout>

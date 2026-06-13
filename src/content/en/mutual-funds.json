@@ -1,0 +1,121 @@
+{
+  "page": {
+    "id": "mutual-funds",
+    "lang": "en",
+    "urlSlug": "/services/mutual-fund-distributor/",
+    "template": "Service",
+    "breadcrumb": ["Home", "Services", "Mutual Funds"],
+    "source": "4_Services_Mutual_Fund_CORRECTED.docx",
+    "complianceNote": "This page deliberately contains no scheme names, no return figures, no buy buttons. Scheme selection happens one-to-one after a suitability discussion, and transactions go through official MFD platforms. This keeps the page fully within AMFI/SEBI rules for distributors."
+  },
+  "seo": {
+    "title": "Mutual Fund Distributor in Vijayapura | SIP Help | MECHWEALTH",
+    "metaDescription": "Start SIPs and invest in mutual funds with an AMFI-registered distributor (ARN-195327) in Vijayapura. Free guidance, simple process, support in Kannada and English.",
+    "targetKeyword": "mutual fund distributor Vijayapura"
+  },
+  "hero": {
+    "headline": "Mutual Fund Investing Made Simple – With a Registered Distributor by Your Side",
+    "intro": [
+      "What is a mutual fund? Many people pool their money together, and a professional fund manager invests it in shares, bonds, or both. You can start with as little as ₹500 a month through a SIP (Systematic Investment Plan) – a fixed amount invested automatically every month, like a recurring deposit that invests in the market.",
+      "I am Kirankumar K, an AMFI-registered Mutual Fund Distributor (ARN-195327). My job is to understand your goal, explain suitable fund categories in plain language, help you complete the investment, and stay with you for reviews and paperwork afterwards."
+    ]
+  },
+  "sections": [
+    {
+      "id": "five-step-process",
+      "type": "steps",
+      "heading": "How I Help You – The 5-Step Process",
+      "items": [
+        "Understand your goal. Retirement? Child's education? A house? Each goal has a time horizon, and that decides everything else.",
+        "Know your risk comfort. A simple risk-profiling discussion – how would you feel if your investment value dropped temporarily? Be honest; there is no wrong answer.",
+        "Match a fund category. Based on your goal and risk profile, I explain which categories suit you – for example, equity funds for long-term goals, debt funds for short-term safety, hybrid funds for the middle path. I explain the risk of each in plain words.",
+        "Complete the investment. KYC and transactions are done through official, regulated platforms. You can start a SIP or invest a lump sum.",
+        "Review regularly. I check in on your portfolio periodically and help with every service need – changing bank details, updating nominees, redeeming when you need the money."
+      ]
+    },
+    {
+      "id": "fund-types",
+      "type": "table",
+      "heading": "Types of Mutual Funds, Explained Simply",
+      "columns": ["Category", "In simple words", "Generally suited for"],
+      "rows": [
+        [
+          "Equity funds",
+          "Invest mainly in company shares. Value moves up and down; higher growth potential with higher risk.",
+          "Long-term goals (5+ years)"
+        ],
+        [
+          "Debt funds",
+          "Invest mainly in bonds and fixed-income instruments. Steadier, lower risk, lower growth potential.",
+          "Short-term goals and emergency money"
+        ],
+        [
+          "Hybrid funds",
+          "A mix of shares and bonds in one fund.",
+          "Medium-term goals, moderate risk takers"
+        ],
+        [
+          "Index funds",
+          "Simply follow a market index like the Nifty 50, at low cost.",
+          "Long-term, hands-off investors"
+        ],
+        [
+          "ELSS (tax-saving)",
+          "Equity funds with income-tax benefit under Section 80C (old regime) and a 3-year lock-in.",
+          "Tax saving plus long-term growth"
+        ]
+      ],
+      "outro": "Which specific scheme fits you is something we decide together, one-to-one, after the suitability discussion – not from a website list. That is both the right way and the rule for distributors."
+    },
+    {
+      "id": "what-it-costs",
+      "type": "richText",
+      "heading": "What This Costs You",
+      "paragraphs": [
+        "Nothing extra. As a distributor I am paid commission by the fund companies out of the scheme's regular-plan expense ratio, as per SEBI regulations. I will always disclose that I earn commission. You get a human being who explains, executes, and supports – at the same price as investing without one."
+      ]
+    },
+    {
+      "id": "start-today",
+      "type": "richText",
+      "heading": "Start Today",
+      "paragraphs": [
+        "Call or WhatsApp 8660765416, or fill the short form below. We will set up a free 15-minute call. Bring your goal; I will bring the process."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How much money do I need to start?",
+      "answer": "Most SIPs start at ₹500 per month. You can increase, pause, or stop anytime."
+    },
+    {
+      "question": "Is my money safe?",
+      "answer": "Mutual funds are regulated by SEBI and your money is held by the fund house, not by me. However, the value of your investment moves with the market – it is not a fixed deposit, and returns are not guaranteed."
+    },
+    {
+      "question": "Why don't you list the best funds on this page?",
+      "answer": "Because the “best” fund depends on your goal, time horizon, and risk comfort – and because SEBI/AMFI rules rightly require distributors to recommend schemes only after assessing suitability, not through public lists. A fund that is right for your neighbour may be wrong for you."
+    },
+    {
+      "question": "Can I do this fully online?",
+      "answer": "Yes. KYC, SIP setup, and all transactions can be completed online from anywhere in India."
+    },
+    {
+      "question": "What is the lock-in period?",
+      "answer": "Most funds have no lock-in – you can withdraw anytime (exit loads may apply in the first year for some schemes). ELSS tax-saving funds have a 3-year lock-in."
+    }
+  ],
+  "disclosures": {
+    "heading": "Important Disclosures",
+    "type": "notice",
+    "text": "I am an AMFI-registered Mutual Fund Distributor (ARN-195327), NOT a SEBI-registered Investment Advisor. I provide incidental guidance to help you choose suitable schemes and execute transactions; I do not provide investment advice or financial planning. I earn commission from asset management companies as per regulations. Mutual fund investments are subject to market risks. Read all scheme-related documents carefully before investing. Past performance is not indicative of future results. No returns are assured or guaranteed.",
+    "disclaimerLink": "/legal/disclaimer/"
+  },
+  "cta": {
+    "primary": { "label": "Start with a Free 15-min Call", "action": "tel:8660765416" },
+    "secondary": { "label": "WhatsApp", "action": "https://wa.me/918660765416" },
+    "tertiary": { "label": "How I work", "action": "#five-step-process" },
+    "whatsappPrefill": "Hi, I want help with mutual funds and SIP."
+  }
+}

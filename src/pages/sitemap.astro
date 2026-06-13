@@ -1,0 +1,88 @@
+---
+/**
+ * HTML Sitemap Page — EN (Phase 8C).
+ * Lists all pages, services, articles, and legal documents.
+ * Queries articles dynamically to maintain parity when new articles are added.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/primitives/Container.astro';
+import Heading from '../components/primitives/Heading.astro';
+import { getCollection } from 'astro:content';
+
+const articles = await getCollection('articles-en');
+
+const seo = {
+  title: 'Sitemap | MECHWEALTH',
+  metaDescription: 'HTML sitemap listing all pages, services, articles, and legal documents of the MECHWEALTH website.',
+  pathname: '/sitemap/',
+};
+---
+
+<BaseLayout seo={seo}>
+  <section style="padding-block: var(--space-12) var(--space-20); background-color: var(--bg-page);">
+    <Container>
+      <div style="max-width: 800px; margin: 0 auto;">
+        <Heading level={1} style="color: var(--text-heading); margin-block-end: var(--space-8);">Website Sitemap</Heading>
+        
+        <div style="display: grid; grid-template-columns: 1fr; gap: var(--space-8); md:grid-template-columns: 1fr 1fr;">
+          <!-- Core Pages -->
+          <div>
+            <Heading level={2} style="font-size: var(--text-h3); margin-block-end: var(--space-4); color: var(--text-heading);">Core Pages</Heading>
+            <ul style="list-style: disc; padding-inline-start: var(--space-6); display: flex; flex-direction: column; gap: var(--space-2);">
+              <li><a href="/">Home</a></li>
+              <li><a href="/about/">About Kirankumar</a></li>
+              <li><a href="/contact/">Contact Details & Call Booking</a></li>
+              <li><a href="/thank-you/">Thank You (Confirmation)</a></li>
+              <li><a href="/404/">404 Error Page</a></li>
+            </ul>
+          </div>
+
+          <!-- Services Pages -->
+          <div>
+            <Heading level={2} style="font-size: var(--text-h3); margin-block-end: var(--space-4); color: var(--text-heading);">Services</Heading>
+            <ul style="list-style: disc; padding-inline-start: var(--space-6); display: flex; flex-direction: column; gap: var(--space-2);">
+              <li><a href="/services/">Services Overview Hub</a></li>
+              <li><a href="/services/demat-trading-account/">Demat & Trading Account</a></li>
+              <li><a href="/services/mutual-fund-distributor/">Mutual Fund Distribution</a></li>
+              <li><a href="/services/life-health-insurance/">Life & Health Insurance</a></li>
+              <li><a href="/services/physical-share-dematerialisation/">Physical Share Dematerialisation</a></li>
+              <li><a href="/services/iepf-claim-assistance/">IEPF Claim Assistance</a></li>
+            </ul>
+          </div>
+
+          <!-- Education Section -->
+          <div>
+            <Heading level={2} style="font-size: var(--text-h3); margin-block-end: var(--space-4); color: var(--text-heading);">Stock Market Education</Heading>
+            <ul style="list-style: disc; padding-inline-start: var(--space-6); display: flex; flex-direction: column; gap: var(--space-2);">
+              <li><a href="/training/technical-analysis-course/">Technical Analysis Training Course</a></li>
+            </ul>
+          </div>
+
+          <!-- Resources & Articles -->
+          <div>
+            <Heading level={2} style="font-size: var(--text-h3); margin-block-end: var(--space-4); color: var(--text-heading);">Resources & Articles</Heading>
+            <ul style="list-style: disc; padding-inline-start: var(--space-6); display: flex; flex-direction: column; gap: var(--space-2);">
+              <li><a href="/resources/">Resources Hub</a></li>
+              {articles.map((art) => (
+                <li>
+                  <a href={`/resources/articles/${art.id}/`}>{art.data.title}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <!-- Regulatory & Legal -->
+          <div>
+            <Heading level={2} style="font-size: var(--text-h3); margin-block-end: var(--space-4); color: var(--text-heading);">Regulatory & Legal</Heading>
+            <ul style="list-style: disc; padding-inline-start: var(--space-6); display: flex; flex-direction: column; gap: var(--space-2);">
+              <li><a href="/legal/disclaimer/">Disclaimer & Registrations</a></li>
+              <li><a href="/legal/privacy-policy/">Privacy Policy (DPDP Act 2023)</a></li>
+              <li><a href="/legal/terms-of-use/">Terms of Use</a></li>
+              <li><a href="/legal/refund-cancellation-policy/">Refund & Cancellation Policy</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </Container>
+  </section>
+</BaseLayout>

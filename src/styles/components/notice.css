@@ -1,0 +1,26 @@
+/* c-notice — canonical disclaimer panel (Token Spec §2 bg.notice, §16.2) */
+.c-notice {
+  background-color: var(--bg-notice);
+  border-left: 3px solid var(--color-amber-600);
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-5);
+}
+
+.c-notice__heading {
+  /* Fixed visual size regardless of semantic level — the panel never shouts. */
+  font-size: var(--text-h4);
+  line-height: var(--line-height-h4);
+  color: var(--text-heading);
+  margin-block-end: var(--space-2);
+}
+
+.c-notice__body {
+  /* ink.900 on amber.100 ≈ 12.7:1 — AAA (Token Spec §14). */
+  font-size: var(--text-small);
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+.c-notice__body > * + * {
+  margin-block-start: var(--space-2);
+}

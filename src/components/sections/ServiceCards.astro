@@ -1,0 +1,88 @@
+---
+/**
+ * ServiceCards — section component displaying 5 core services (Frontend Arch §5).
+ * Composes Card, Icon, and Button primitives.
+ * Maps service categories to corresponding design system icons.
+ *
+ * Props:
+ *   heading   string (optional)
+ *   intro     string (optional)
+ *   cards     { title: string; description: string; url: string }[] (optional)
+ *   locale    'en' | 'kn' (default 'en')
+ */
+import Card from '../primitives/Card.astro';
+import Icon from '../primitives/Icon.astro';
+import Button from '../primitives/Button.astro';
+import Container from '../primitives/Container.astro';
+import Heading from '../primitives/Heading.astro';
+import '../../styles/components/service-cards.css';
+
+interface ServiceCardData {
+  title: string;
+  description: string;
+  url: string;
+  icon?: string;
+}
+
+interface Props {
+  heading?: string;
+  intro?: string;
+  cards?: ServiceCardData[];
+  locale?: 'en' | 'kn';
+}
+
+const { heading = 'Our Services', intro, cards = [], locale = 'en' } = Astro.props;
+
+// Localized fallback CTA labels
+const ctaLabels = {
+  en: 'Learn More',
+  kn: 'ಹೆಚ್ಚು ತಿಳಿಯಿರಿ',
+};
+
+const ctaLabel = ctaLabels[locale];
+
+// Helper to determine the path
+const getPath = (path: string) => {
+  if (locale === 'kn') {
+    return path === '/' ? '/kn/' : `/kn${path}`;
+  }
+  return path;
+};
+---
+
+<section class="c-services-section" id="service-cards">
+  <Container>
+    {heading && <Heading level={2} class="c-services-section__heading">{heading}</Heading>}
+    {intro && <p class="c-services-section__intro">{intro}</p>}
+
+    <div class="c-services-section__grid">
+      {
+        cards.map((card) => (
+          <Card variant="interactive" as="article" class="c-services-card">
+            <div class="c-services-card__header">
+              <span class="c-services-card__icon-wrap" aria-hidden="true">
+                <Icon name={(card.icon as any) || 'document'} size={24} />
+              </span>
+              <Heading level={3} class="c-services-card__title">
+                {card.title}
+              </Heading>
+            </div>
+            
+            <p class="c-services-card__description">
+              {card.description}
+            </p>
+
+            <div class="c-services-card__footer">
+              <Button variant="secondary" href={getPath(card.url)} fullWidth>
+                {ctaLabel}
+                <span slot="icon">
+                  <Icon name="chevron-right" size={20} />
+                </span>
+              </Button>
+            </div>
+          </Card>
+        ))
+      }
+    </div>
+  </Container>
+</section>

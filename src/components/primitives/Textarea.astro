@@ -1,0 +1,51 @@
+---
+/**
+ * Textarea — labeled multi-line field primitive (same field pattern as Input).
+ *
+ * Used for optional free-text ("Anything you'd like to add?"). Optional by default —
+ * forms stay short and forgiving (Token Spec §16.5, max 4–5 fields).
+ *
+ * Props:
+ *   label     string (required)
+ *   name      string (required) — also the field id
+ *   rows      number (default 4)
+ *   required  boolean (default false)
+ *   hint      string
+ *   error     string — error.600 + text, aria-invalid, aria-describedby
+ *
+ * Accessibility: explicit label; vertical resize only (horizontal resize breaks
+ * mobile layouts); min-height keeps the target comfortable.
+ */
+import '../../styles/components/field.css';
+
+interface Props {
+  label: string;
+  name: string;
+  rows?: number;
+  required?: boolean;
+  hint?: string;
+  error?: string;
+}
+
+const { label, name, rows = 4, required = false, hint, error } = Astro.props;
+const hintId = hint ? `${name}-hint` : undefined;
+const errorId = error ? `${name}-error` : undefined;
+const describedBy = [hintId, errorId].filter(Boolean).join(' ') || undefined;
+---
+
+<div class="c-field">
+  <label class="c-field__label" for={name}>
+    {label}
+    {required && <span class="c-field__required" aria-hidden="true">*</span>}
+  </label>
+  {hint && <p class="c-field__hint" id={hintId}>{hint}</p>}
+  <textarea
+    class="c-field__control c-field__control--textarea"
+    id={name}
+    name={name}
+    rows={rows}
+    required={required}
+    aria-invalid={error ? 'true' : undefined}
+    aria-describedby={describedBy}></textarea>
+  <p class="c-field__error" id={errorId} aria-live="polite">{error}</p>
+</div>

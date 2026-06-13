@@ -1,0 +1,47 @@
+---
+/**
+ * Thank You Page — KN (Phase 8C).
+ * Renders confirmation message after successful lead submission.
+ * Standard BaseLayout shell and premium WCAG contrast compliance styling.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Container from '../../components/primitives/Container.astro';
+import Heading from '../../components/primitives/Heading.astro';
+import Button from '../../components/primitives/Button.astro';
+import Icon from '../../components/primitives/Icon.astro';
+
+const seo = {
+  title: 'ಧನ್ಯವಾದಗಳು | MECHWEALTH',
+  metaDescription: 'MECHWEALTH ಅನ್ನು ಸಂಪರ್ಕಿಸಿದ್ದಕ್ಕಾಗಿ ಧನ್ಯವಾದಗಳು. ನಿಮ್ಮ ವಿನಂತಿ ನಮಗೆ ತಲುಪಿದೆ.',
+  pathname: '/kn/thank-you/',
+  noindex: true,
+};
+---
+
+<BaseLayout seo={seo}>
+  <section style="padding-block: var(--space-20); text-align: center; background-color: var(--bg-page);">
+    <Container>
+      <div style="max-width: 600px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: var(--space-6);">
+        <!-- Icon Badge (Steady Green) -->
+        <div style="width: 64px; height: 64px; border-radius: var(--radius-pill); background-color: var(--color-green-600); display: flex; align-items: center; justify-content: center; color: white; margin-block-end: var(--space-2);">
+          <Icon name="check" size={32} />
+        </div>
+        
+        <Heading level={1} style="color: var(--text-heading); margin: 0;">ವಿನಂತಿ ಸ್ವೀಕರಿಸಲಾಗಿದೆ</Heading>
+        
+        <p style="font-size: var(--text-body-lg); color: var(--text-secondary); margin: 0; line-height: var(--line-height-body);">
+          ಸಂಪರ್ಕಿಸಿದ್ದಕ್ಕಾಗಿ ಧನ್ಯವಾದಗಳು. ನಿಮ್ಮ ವಿವರಗಳು ನನಗೆ ತಲುಪಿವೆ. ನಮ್ಮ ಸಮಾಲೋಚನೆಗಾಗಿ ಒಂದು ಕೆಲಸದ ದಿನದೊಳಗೆ ನಾನು ನಿಮಗೆ ವೈಯಕ್ತಿಕವಾಗಿ ಫೋನ್ ಮೂಲಕ ಕರೆ ಮಾಡುತ್ತೇನೆ.
+        </p>
+        
+        <div style="margin-block-start: var(--space-4);">
+          <Button variant="secondary" href="/kn/">
+            ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ
+            <span slot="icon">
+              <Icon name="chevron-right" size={20} />
+            </span>
+          </Button>
+        </div>
+      </div>
+    </Container>
+  </section>
+</BaseLayout>

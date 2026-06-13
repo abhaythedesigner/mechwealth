@@ -1,0 +1,87 @@
+---
+/**
+ * HTML Sitemap Page — KN (Phase 8C).
+ * Lists all pages, services, articles, and legal documents.
+ * Queries articles dynamically to maintain parity when new articles are added.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Container from '../../components/primitives/Container.astro';
+import Heading from '../../components/primitives/Heading.astro';
+import { getCollection } from 'astro:content';
+
+const articles = await getCollection('articles-kn');
+
+const seo = {
+  title: 'ಸೈಟ್‌ಮ್ಯಾಪ್ | MECHWEALTH',
+  metaDescription: 'MECHWEALTH ವೆಬ್‌ಸೈಟ್‌ನ ಎಲ್ಲಾ ಪುಟಗಳು, ಸೇವೆಗಳು, ಲೇಖನಗಳು ಮತ್ತು ಕಾನೂನು ದಾಖಲೆಗಳನ್ನು ಪಟ್ಟಿ ಮಾಡುವ HTML ಸೈಟ್‌ಮ್ಯಾಪ್.',
+  pathname: '/kn/sitemap/',
+};
+---
+
+<BaseLayout seo={seo}>
+  <section style="padding-block: var(--space-12) var(--space-20); background-color: var(--bg-page);">
+    <Container>
+      <div style="max-width: 800px; margin: 0 auto;">
+        <Heading level={1} style="color: var(--text-heading); margin-block-end: var(--space-8);">ವೆಬ್‌ಸೈಟ್ ಸೈಟ್‌ಮ್ಯಾಪ್</Heading>
+        
+        <div style="display: grid; grid-template-columns: 1fr; gap: var(--space-8); md:grid-template-columns: 1fr 1fr;">
+          <!-- Core Pages -->
+          <div>
+            <Heading level={2} style="font-size: var(--text-h3); margin-block-end: var(--space-4); color: var(--text-heading);">ಮುಖ್ಯ ಪುಟಗಳು</Heading>
+            <ul style="list-style: disc; padding-inline-start: var(--space-6); display: flex; flex-direction: column; gap: var(--space-2);">
+              <li><a href="/kn/">ಮುಖಪುಟ (Home)</a></li>
+              <li><a href="/kn/about/">ನಮ್ಮ ಬಗ್ಗೆ (About)</a></li>
+              <li><a href="/kn/contact/">ಸಂಪರ್ಕ ಮತ್ತು ಕರೆ ಬುಕಿಂಗ್</a></li>
+              <li><a href="/kn/thank-you/">ಧನ್ಯವಾದ ಪುಟ</a></li>
+            </ul>
+          </div>
+
+          <!-- Services Pages -->
+          <div>
+            <Heading level={2} style="font-size: var(--text-h3); margin-block-end: var(--space-4); color: var(--text-heading);">ಸೇವೆಗಳು</Heading>
+            <ul style="list-style: disc; padding-inline-start: var(--space-6); display: flex; flex-direction: column; gap: var(--space-2);">
+              <li><a href="/kn/services/">ಸೇವೆಗಳ ಅವಲೋಕನ</a></li>
+              <li><a href="/kn/services/demat-trading-account/">ಡಿಮ್ಯಾಟ್ ಮತ್ತು ಟ್ರೇಡಿಂಗ್ ಖಾತೆ</a></li>
+              <li><a href="/kn/services/mutual-fund-distributor/">ಮ್ಯೂಚುವಲ್ ಫಂಡ್ ವಿತರಣೆ</a></li>
+              <li><a href="/kn/services/life-health-insurance/">ಜೀವ ಮತ್ತು ಆರೋಗ್ಯ ವಿಮೆ</a></li>
+              <li><a href="/kn/services/physical-share-dematerialisation/">ಫಿಸಿಕಲ್ ಶೇರುಗಳ ಡಿಮ್ಯಾಟಿರಿಯಲೈಸೇಶನ್</a></li>
+              <li><a href="/kn/services/iepf-claim-assistance/">IEPF ಕ್ಲೈಮ್ ಸಹಾಯ</a></li>
+            </ul>
+          </div>
+
+          <!-- Education Section -->
+          <div>
+            <Heading level={2} style="font-size: var(--text-h3); margin-block-end: var(--space-4); color: var(--text-heading);">ಷೇರು ಮಾರುಕಟ್ಟೆ ಶಿಕ್ಷಣ</Heading>
+            <ul style="list-style: disc; padding-inline-start: var(--space-6); display: flex; flex-direction: column; gap: var(--space-2);">
+              <li><a href="/kn/training/technical-analysis-course/">ಕೋರ್ಸ್‌ಗಳು (ತರಬೇತಿ)</a></li>
+            </ul>
+          </div>
+
+          <!-- Resources & Articles -->
+          <div>
+            <Heading level={2} style="font-size: var(--text-h3); margin-block-end: var(--space-4); color: var(--text-heading);">ಸಂಪನ್ಮೂಲಗಳು ಮತ್ತು ಲೇಖನಗಳು</Heading>
+            <ul style="list-style: disc; padding-inline-start: var(--space-6); display: flex; flex-direction: column; gap: var(--space-2);">
+              <li><a href="/kn/resources/">ಸಂಪನ್ಮೂಲಗಳು</a></li>
+              {articles.map((art) => (
+                <li>
+                  <a href={`/kn/resources/articles/${art.id}/`}>{art.data.title}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <!-- Regulatory & Legal -->
+          <div>
+            <Heading level={2} style="font-size: var(--text-h3); margin-block-end: var(--space-4); color: var(--text-heading);">ಕಾನೂನು ಮತ್ತು ಬಹಿರಂಗಗಳು</Heading>
+            <ul style="list-style: disc; padding-inline-start: var(--space-6); display: flex; flex-direction: column; gap: var(--space-2);">
+              <li><a href="/kn/legal/disclaimer/">ಹಕ್ಕುತ್ಯಾಗ (Disclaimer)</a></li>
+              <li><a href="/kn/legal/privacy-policy/">ಖಾಸಗೀತನ ನೀತಿ (Privacy Policy)</a></li>
+              <li><a href="/kn/legal/terms-of-use/">ಬಳಕೆಯ ನಿಯಮಗಳು (Terms)</a></li>
+              <li><a href="/kn/legal/refund-cancellation-policy/">ಮರುಪಾವತಿ ನೀತಿ (Refund Policy)</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </Container>
+  </section>
+</BaseLayout>

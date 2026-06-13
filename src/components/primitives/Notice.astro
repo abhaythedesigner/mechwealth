@@ -1,0 +1,41 @@
+---
+/**
+ * Notice — THE canonical disclaimer/compliance panel (Token Spec §16.2:
+ * "Disclaimer is a first-class component… honesty with a consistent face").
+ *
+ * Single visual identity sitewide, no exceptions: Sand background, 3px Deep Amber
+ * left border, text.small. Every `disclosures` block in the content repository
+ * renders through this component.
+ *
+ * Variants: none by design — visual consistency IS the feature. (The contact-page
+ * "amber.100" styling in the spec is this exact treatment.)
+ *
+ * Props:
+ *   heading       string — optional panel heading (e.g. "Important Disclosures")
+ *   headingLevel  2 | 3 | 4 (default 3) — fits the page's heading order; purely semantic,
+ *                 visual size is fixed by the component
+ *
+ * Slots: default (the disclosure text — may contain links, e.g. to /legal/disclaimer/).
+ *
+ * Accessibility: role="note" announces it as supplementary; aria-labelledby ties the
+ * region to its heading when present. Text floor is text.small — never caption
+ * (Token Spec §5). Error red is prohibited here: disclaimers are calm, not alarming.
+ */
+import '../../styles/components/notice.css';
+
+interface Props {
+  heading?: string;
+  headingLevel?: 2 | 3 | 4;
+}
+
+const { heading, headingLevel = 3 } = Astro.props;
+const HeadingTag = `h${headingLevel}` as 'h2' | 'h3' | 'h4';
+const headingId = heading ? `notice-${heading.toLowerCase().replace(/[^a-z0-9]+/g, '-')}` : undefined;
+---
+
+<div class="c-notice" role="note" aria-labelledby={headingId}>
+  {heading && <HeadingTag class="c-notice__heading" id={headingId}>{heading}</HeadingTag>}
+  <div class="c-notice__body">
+    <slot />
+  </div>
+</div>

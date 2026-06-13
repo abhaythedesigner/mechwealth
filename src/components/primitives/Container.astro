@@ -1,0 +1,34 @@
+---
+/**
+ * Container — grid-width wrapper primitive (Token Spec §9).
+ *
+ * Centers content at max 1200px with token page margins (16px mobile / 32px tablet /
+ * auto-centered desktop — the margin token itself is responsive via base.css).
+ *
+ * Variants (via `width`):
+ *   content — 1200px max (default)
+ *   prose   — 720px max (≈70ch) for running text; critical for Kannada line lengths
+ *
+ * Props:
+ *   width  'content' | 'prose'   (default 'content')
+ *   as     'div' | 'article'     (default 'div')
+ *
+ * Slots: default.
+ *
+ * Accessibility: purely structural; no role, no focus behavior.
+ * Usage: Section composes Container; pages rarely use it directly. Prose width inside
+ * a content-width parent is normal (nested) — never nest content inside prose.
+ */
+import '../../styles/components/container.css';
+
+interface Props {
+  width?: 'content' | 'prose';
+  as?: 'div' | 'article';
+}
+
+const { width = 'content', as: Tag = 'div' } = Astro.props;
+---
+
+<Tag class={`c-container c-container--${width}`}>
+  <slot />
+</Tag>

@@ -1,0 +1,158 @@
+/* c-hero — Hero section component (Token Spec §1–2, §5–10, §16) */
+.c-hero {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-page);
+  padding: var(--space-12) 0;
+  border-bottom: 1px solid var(--color-line-300);
+}
+
+.c-hero--home {
+  padding: var(--space-16) 0;
+}
+
+/* Blueprint Grid Background */
+.c-hero__grid-motif {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-size: var(--motif-grid-size) var(--motif-grid-size);
+  background-image: linear-gradient(to right, var(--motif-grid-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--motif-grid-color) 1px, transparent 1px);
+}
+
+.c-hero__content-wrapper {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.c-hero__text-col {
+  display: flex;
+  flex-direction: column;
+  max-width: var(--max-prose);
+}
+
+.c-hero__overline {
+  font-size: var(--text-small);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-navy-500);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-label);
+  margin-block-end: var(--space-3);
+}
+
+.c-hero__headline {
+  margin-block-end: var(--space-4);
+}
+
+.c-hero__notice-first {
+  margin-block-end: var(--space-4);
+  max-width: var(--max-prose);
+}
+
+.c-hero__intro {
+  font-size: var(--text-body-lg);
+  line-height: var(--line-height-body);
+  color: var(--text-primary);
+}
+
+.c-hero__intro p + p {
+  margin-block-start: var(--space-3);
+}
+
+/* CTA Buttons Layout */
+.c-hero__ctas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-block-start: var(--space-6);
+  width: 100%;
+}
+
+.c-hero__tertiary-wrap {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target-min);
+  padding-inline-start: var(--space-1);
+}
+
+.c-hero__tertiary {
+  font-size: var(--text-small);
+}
+
+/* Visual illustrations column */
+.c-hero__visual-col {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: 300px;
+  margin: 0 auto;
+}
+
+.c-hero__illustration {
+  color: var(--color-navy-700);
+  width: 100%;
+  max-width: 240px;
+  opacity: 0.8;
+}
+
+.c-hero__image-frame {
+  border: 1px dashed var(--color-line-300);
+  border-radius: var(--radius-lg);
+  padding: var(--space-2);
+  background-color: var(--bg-surface);
+  box-shadow: var(--shadow-1);
+}
+
+.c-hero__image {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+}
+
+/* Desktop styles */
+@media (min-width: 1024px) {
+  .c-hero {
+    padding: var(--space-20) 0;
+  }
+
+  .c-hero--home {
+    padding: var(--space-24) 0;
+  }
+
+  .c-hero__content-wrapper {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-12);
+  }
+
+  .c-hero__text-col {
+    flex: 1 1 0%;
+  }
+
+  .c-hero__visual-col {
+    flex: 0 0 auto;
+    max-width: 360px;
+    margin: 0;
+  }
+
+  .c-hero__illustration {
+    max-width: 320px;
+  }
+
+  .c-hero__ctas {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-4);
+  }
+}

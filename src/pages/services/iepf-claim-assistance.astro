@@ -1,0 +1,13 @@
+---
+/**
+ * IEPF Claim Assistance Service Page — EN (Phase 5C).
+ * Loads content from src/content/en/iepf.json and renders via ServiceLayout.
+ * Schema: LocalBusiness + BreadcrumbList + Service + FAQPage (IA §15).
+ */
+import { getPage } from '../../lib/content';
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+
+const content = await getPage('en', 'iepf');
+---
+
+<ServiceLayout content={content} />

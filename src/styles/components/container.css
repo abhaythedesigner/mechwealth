@@ -1,0 +1,19 @@
+/* c-container — grid-width wrapper (Token Spec §9) */
+.c-container {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: var(--page-margin);
+}
+
+.c-container--content {
+  max-width: var(--max-content);
+}
+
+.c-container--prose {
+  max-width: var(--max-prose);
+}
+
+/* Nested containers don't double the page margin. */
+.c-container .c-container {
+  padding-inline: 0;
+}

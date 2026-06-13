@@ -1,0 +1,243 @@
+---
+/**
+ * ArticleLayout — layouts shell for articles (Phase 4, with article content).
+ * Prose measure capped at 720px (Token Spec §9); Article + Person schema;
+ * exactly one contextual end-of-article service CTA (IA §7 S4).
+ * Wraps BaseLayout.
+ */
+import BaseLayout from './BaseLayout.astro';
+import Container from '../components/primitives/Container.astro';
+import Heading from '../components/primitives/Heading.astro';
+import Card from '../components/primitives/Card.astro';
+import Button from '../components/primitives/Button.astro';
+import Icon from '../components/primitives/Icon.astro';
+import { localBusiness, person, breadcrumbList } from '../lib/schema';
+
+interface Props {
+  title: string;
+  description: string;
+  publishDate: string;
+  modifiedDate?: string;
+  pathname: string;
+  locale?: 'en' | 'kn';
+  cta?: {
+    heading?: string;
+    text: string;
+    buttonLabel: string;
+    buttonUrl: string;
+  };
+}
+
+const {
+  title,
+  description,
+  publishDate,
+  modifiedDate,
+  pathname,
+  locale = 'en',
+  cta
+} = Astro.props;
+
+// Build schema structures for the article page
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": title,
+  "description": description,
+  "datePublished": publishDate,
+  ...(modifiedDate ? { "dateModified": modifiedDate } : {}),
+  "author": {
+    "@type": "Person",
+    "@id": "https://www.mechwealth.in/#person",
+    "name": "Kirankumar K"
+  },
+  "publisher": {
+    "@type": "FinancialService",
+    "@id": "https://www.mechwealth.in/#localbusiness"
+  },
+  "inLanguage": locale
+};
+
+const breadcrumbs = breadcrumbList(
+  locale, 
+  locale === 'kn' ? ['ಮುಖಪುಟ', 'ಸಂಪನ್ಮೂಲಗಳು', title] : ['Home', 'Resources', title], 
+  pathname
+);
+
+const schemas = [
+  localBusiness(locale),
+  person(locale),
+  breadcrumbs,
+  articleSchema
+];
+---
+
+<BaseLayout seo={{ title, metaDescription: description, pathname }} schemas={schemas}>
+  <article class="c-article-layout">
+    <!-- Header info: Title, Publish Date, Author -->
+    <header class="c-article-header">
+      <Container>
+        <div class="c-article-header__meta">
+          <time datetime={publishDate}>
+            {new Date(publishDate).toLocaleDateString(locale === 'kn' ? 'kn-IN' : 'en-IN', {
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric'
+            })}
+          </time>
+          <span class="c-article-header__author">
+            {locale === 'kn' ? 'ಬರೆದವರು: ಕಿರಣ್‌ಕುಮಾರ್ ಕೆ' : 'By Kirankumar K'}
+          </span>
+        </div>
+        <Heading level={1} class="c-article-header__title">{title}</Heading>
+      </Container>
+    </header>
+
+    <!-- Article Body (capped at max prose width of 720px) -->
+    <div class="c-article-body">
+      <Container>
+        <div class="c-article-body__prose">
+          <slot />
+        </div>
+
+        <!-- Single end-of-article contextual service CTA -->
+        {cta && (
+          <footer class="c-article-footer">
+            <Card variant="interactive" as="div" class="c-article-cta">
+              <div class="c-article-cta__content">
+                {cta.heading && <Heading level={2} class="c-article-cta__title">{cta.heading}</Heading>}
+                <p class="c-article-cta__text">{cta.text}</p>
+              </div>
+              <div class="c-article-cta__action">
+                <Button variant="primary" href={cta.buttonUrl}>
+                  {cta.buttonLabel}
+                  <span slot="icon">
+                    <Icon name="chevron-right" size={20} />
+                  </span>
+                </Button>
+              </div>
+            </Card>
+          </footer>
+        )}
+      </Container>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .c-article-layout {
+    padding-block: var(--space-8) var(--space-16);
+    background-color: var(--bg-page);
+  }
+
+  .c-article-header {
+    margin-block-end: var(--space-8);
+    border-bottom: 1px solid var(--color-line-300);
+    padding-block-end: var(--space-6);
+  }
+
+  .c-article-header__meta {
+    display: flex;
+    gap: var(--space-4);
+    font-size: var(--text-small);
+    color: var(--text-secondary);
+    margin-block-end: var(--space-2);
+  }
+
+  .c-article-header__title {
+    color: var(--text-heading);
+    margin: 0;
+    font-size: var(--text-display);
+    line-height: var(--line-height-display);
+  }
+
+  .c-article-body__prose {
+    max-width: var(--max-prose);
+    margin: 0 auto;
+    font-size: var(--text-body);
+    line-height: var(--line-height-body);
+    color: var(--text-primary);
+  }
+
+  /* Deep spacing selectors for Markdown/Prose HTML tags inside slot */
+  .c-article-body__prose :global(p) {
+    margin-block-end: var(--space-4);
+  }
+
+  .c-article-body__prose :global(h2) {
+    font-size: var(--text-h2);
+    color: var(--text-heading);
+    margin-block: var(--space-8) var(--space-4);
+  }
+
+  .c-article-body__prose :global(h3) {
+    font-size: var(--text-h3);
+    color: var(--text-heading);
+    margin-block: var(--space-6) var(--space-3);
+  }
+
+  .c-article-body__prose :global(ul),
+  .c-article-body__prose :global(ol) {
+    margin-block-end: var(--space-4);
+    padding-inline-start: var(--space-6);
+  }
+
+  .c-article-body__prose :global(li) {
+    margin-block-end: var(--space-2);
+  }
+
+  .c-article-body__prose :global(a) {
+    color: var(--text-link);
+    text-decoration: underline;
+  }
+
+  .c-article-body__prose :global(a:hover) {
+    color: var(--color-navy-500);
+  }
+
+  .c-article-footer {
+    max-width: var(--max-prose);
+    margin: var(--space-12) auto 0 auto;
+    border-top: 1px solid var(--color-line-300);
+    padding-block-start: var(--space-8);
+  }
+
+  .c-article-cta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    padding: var(--space-6);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--color-line-300);
+    border-radius: var(--radius-lg);
+  }
+
+  .c-article-cta__title {
+    font-size: var(--text-h3);
+    margin-block-end: var(--space-2);
+    color: var(--text-heading);
+  }
+
+  .c-article-cta__text {
+    font-size: var(--text-body);
+    color: var(--text-secondary);
+    margin: 0;
+  }
+
+  @media (min-width: 768px) {
+    .c-article-cta {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-8);
+    }
+
+    .c-article-cta__content {
+      flex: 1;
+    }
+
+    .c-article-cta__action {
+      flex-shrink: 0;
+    }
+  }
+</style>

@@ -1,0 +1,101 @@
+{
+  "page": {
+    "id": "insurance",
+    "lang": "kn",
+    "urlSlug": "/kn/services/life-health-insurance/",
+    "template": "Service",
+    "breadcrumb": ["ಮುಖಪುಟ", "ಸೇವೆಗಳು", "ಜೀವ ಮತ್ತು ಆರೋಗ್ಯ ವಿಮೆ"],
+    "source": "5_Services_Life_Health_Insurance_CORRECTED.docx",
+    "complianceNote": "All invented plan names, premiums, fake competitor comparisons, and non-tie-up insurers have been removed. Quotes are generated one-to-one from official insurer/broker systems. Action item: confirm in writing with ICICI Prudential Life and RenewBuy that the dual engagement (agency + POSP) is permitted before publishing both on this page."
+  },
+  "seo": {
+    "title": "Life & Health Insurance Agent in Vijayapura | MECHWEALTH",
+    "metaDescription": "Get the right life and health insurance with honest local guidance in Vijayapura. Free needs review, claim support, help in Kannada and English.",
+    "targetKeyword": "health insurance agent Vijayapura"
+  },
+  "hero": {
+    "headline": "The Right Insurance for Your Family – Explained in Plain Language",
+    "intro": [
+      "Insurance is a promise: if something goes wrong, your family will not face a money crisis on top of everything else. My job is to help you buy the right cover for your situation – not the most expensive one, and not the one with the biggest advertisement.",
+      "I am an IRDAI-certified insurance professional: a life insurance agent with ICICI Prudential Life Insurance and a Point of Sales Person (POSP) with RenewBuy Insurance Broker, which gives access to health and general insurance plans from multiple insurers. I also stand with you at the most important time – claim time."
+    ]
+  },
+  "sections": [
+    {
+      "id": "two-covers",
+      "type": "table",
+      "heading": "The Two Covers Almost Every Family Needs",
+      "columns": ["Cover", "In simple words", "Who needs it"],
+      "rows": [
+        [
+          "Term life insurance",
+          "Pure protection. If the earning member dies during the policy term, the family receives a large lump sum. Lowest cost for the highest cover.",
+          "Anyone whose family depends on their income"
+        ],
+        [
+          "Health insurance",
+          "Pays hospital bills for illness, surgery, or accidents – so a medical emergency does not eat your savings.",
+          "Every person and family, at every age"
+        ]
+      ],
+      "outro": "Depending on your situation, we may also discuss personal accident cover (income protection if an accident disables you), critical illness cover, savings and retirement-oriented life plans, and motor or travel insurance through the broker platform."
+    },
+    {
+      "id": "how-i-work",
+      "type": "steps",
+      "heading": "How I Work – 4 Honest Steps",
+      "items": [
+        "Free needs review. We discuss your age, family, income, loans, and existing policies. Many people are paying for the wrong policy today – I will tell you honestly.",
+        "How much cover, not just which plan. First we calculate how much protection your family actually needs. Then we look at plans.",
+        "Compare and choose. I show you suitable options from the companies I am authorised to work with, with the premium, benefits, and exclusions explained in plain words – including what is NOT covered.",
+        "Buy, then stay supported. Policy issuance is done through official insurer/broker systems. Afterwards I help with renewals, changes, and most importantly, claims."
+      ]
+    },
+    {
+      "id": "claim-support",
+      "type": "richText",
+      "heading": "Claim Support – The Part Most Agents Skip",
+      "paragraphs": [
+        "A policy is only as good as its claim. I help your family with the documents, forms, and follow-up if a claim ever has to be made. For a family dealing with a hospitalisation or a loss, having a local person to handle the process is the real value of buying through an agent."
+      ]
+    },
+    {
+      "id": "free-review",
+      "type": "richText",
+      "heading": "Get Your Free Insurance Review",
+      "paragraphs": [
+        "Call or WhatsApp 8660765416. Tell me your age, family size, and any existing policies. Within one working day, I will tell you whether you are over-insured, under-insured, or just right – with no obligation to buy anything."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How much life insurance do I need?",
+      "answer": "A common starting point is 10 to 15 times your annual income, plus outstanding loans. We refine this together based on your family's actual needs."
+    },
+    {
+      "question": "I'm young and healthy. Do I really need health insurance?",
+      "answer": "Yes – it is cheapest when you are young and healthy, and waiting periods for pre-existing conditions start counting from the day you buy. Buying early is buying smart."
+    },
+    {
+      "question": "Will you tell me the exact premium?",
+      "answer": "Yes – once I know your age, health details, and cover amount, I generate an official quote from the insurer's system. Premiums on websites are only indicative; the official quote is what matters."
+    },
+    {
+      "question": "What happens at claim time?",
+      "answer": "You or your family call me. I help collect documents, fill forms, submit the claim, and follow up with the insurer until it is settled or a clear answer is given."
+    }
+  ],
+  "disclosures": {
+    "heading": "Important Disclosures",
+    "type": "notice",
+    "text": "I am an individual life insurance agent of ICICI Prudential Life Insurance Co. Ltd. (agent code: [to be added]) and a POSP of RenewBuy (D2C Insurance Broking Pvt. Ltd.) (IRDAI POSP no.: [to be added]). I earn commission from insurers as per IRDAI regulations. Premiums, benefits, and eligibility depend on the insurer's underwriting and the official product brochure – always read the policy document and benefit illustration carefully before buying. Insurance is the subject matter of solicitation. I am not a SEBI-registered Investment Advisor; for market-linked insurance products (ULIPs), the investment risk in the portfolio is borne by the policyholder.",
+    "disclaimerLink": "/legal/disclaimer/"
+  },
+  "cta": {
+    "primary": { "label": "Get Your Free Insurance Review", "action": "tel:8660765416" },
+    "secondary": { "label": "WhatsApp", "action": "https://wa.me/918660765416" },
+    "tertiary": { "label": "Claim support", "action": "#claim-support" },
+    "whatsappPrefill": "Hi, I want a free review of my life and health insurance."
+  }
+}

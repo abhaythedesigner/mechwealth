@@ -1,0 +1,88 @@
+---
+/**
+ * AccordionItem — collapsible region primitive (FAQ accordions, Frontend Arch §5, §16).
+ *
+ * Renders a progressive-enhancement accordion using a custom HTML element.
+ * If JS is disabled, all accordion panels remain expanded (visible) by default,
+ * ensuring accessibility. If JS is active, panels are collapsed and toggle on click/space/enter.
+ *
+ * Props:
+ *   question   string (required) — the trigger header text
+ *   id         string (optional) — unique id for aria relationship
+ *
+ * Slots: default (the collapsed body text/content).
+ *
+ * Accessibility:
+ *   - Follows WAI-ARIA Accordion pattern: h3 heading > button with aria-expanded/controls.
+ *   - Keyboard support: Tab focuses trigger, Enter/Space toggles.
+ *   - Screen reader support: Announces expanded/collapsed states.
+ */
+import '../../styles/components/accordion.css';
+
+interface Props {
+  question: string;
+  id?: string;
+}
+
+const { question, id } = Astro.props;
+const uniqueId = id || question.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+const triggerId = `faq-trigger-${uniqueId}`;
+const panelId = `faq-panel-${uniqueId}`;
+---
+
+<accordion-item class="c-accordion-item">
+  <h3 class="c-accordion__heading">
+    <button
+      class="c-accordion__trigger"
+      type="button"
+      id={triggerId}
+      aria-expanded="true"
+      aria-controls={panelId}
+    >
+      <span>{question}</span>
+      <span class="c-accordion__icon" aria-hidden="true">
+        <!-- Chevron down icon paths -->
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </span>
+    </button>
+  </h3>
+  <div
+    class="c-accordion__panel"
+    id={panelId}
+    role="region"
+    aria-labelledby={triggerId}
+  >
+    <div class="c-accordion__content">
+      <slot />
+    </div>
+  </div>
+</accordion-item>
+
+<script>
+  class AccordionItem extends HTMLElement {
+    connectedCallback() {
+      const button = this.querySelector('button');
+      const panel = this.querySelector('[role="region"]') as HTMLElement;
+      
+      if (!button || !panel) return;
+
+      // Progressive enhancement: collapse on JS load
+      button.setAttribute('aria-expanded', 'false');
+      panel.style.display = 'none';
+
+      button.addEventListener('click', () => {
+        const isExpanded = button.getAttribute('aria-expanded') === 'true';
+        const newExpanded = !isExpanded;
+        
+        button.setAttribute('aria-expanded', String(newExpanded));
+        panel.style.display = newExpanded ? 'block' : 'none';
+      });
+    }
+  }
+
+  if (!customElements.get('accordion-item')) {
+    customElements.define('accordion-item', AccordionItem);
+  }
+</script>

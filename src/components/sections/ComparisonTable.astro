@@ -1,0 +1,70 @@
+---
+/**
+ * ComparisonTable — section component to display structured comparisons (Frontend Arch §5).
+ * Renders a semantic <table> on desktop and collapses to card stacks on mobile (Component Principle 7).
+ *
+ * Props:
+ *   heading   string (optional)
+ *   columns   string[] (required) — header titles
+ *   rows      string[][] (required) — cell data rows
+ *   outro     string (optional) — footer note text
+ */
+import Container from '../primitives/Container.astro';
+import Heading from '../primitives/Heading.astro';
+import '../../styles/components/comparison-table.css';
+
+interface Props {
+  heading?: string;
+  columns: string[];
+  rows: string[][];
+  outro?: string;
+}
+
+const { heading, columns = [], rows = [], outro } = Astro.props;
+---
+
+<section class="c-table-section">
+  <Container>
+    {heading && <Heading level={2} class="c-table-section__heading">{heading}</Heading>}
+
+    <!-- 1. Mobile Cards Stack (collapses comparison table responsibly) -->
+    <div class="c-table-stack" aria-hidden="true">
+      {
+        rows.map((row) => (
+          <div class="c-table-stack__card">
+            {row.map((cell, cellIndex) => (
+              <div class="c-table-stack__row">
+                <span class="c-table-stack__label">{columns[cellIndex]}</span>
+                <span class="c-table-stack__value">{cell}</span>
+              </div>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+
+    <!-- 2. Desktop Semantic Table -->
+    <div class="c-table-wrapper">
+      <table class="c-table">
+        <thead>
+          <tr>
+            {columns.map((col) => <th scope="col">{col}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {
+            rows.map((row) => (
+              <tr>
+                {row.map((cell) => (
+                  <td>{cell}</td>
+                ))}
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    {outro && <p class="c-table-section__outro">{outro}</p>}
+  </Container>
+</section>

@@ -1,0 +1,49 @@
+---
+/**
+ * 404 Page — EN (Phase 8C).
+ * Renders custom page-not-found layout with a clean blueprint-themed grid motif.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/primitives/Container.astro';
+import Heading from '../components/primitives/Heading.astro';
+import Button from '../components/primitives/Button.astro';
+import Icon from '../components/primitives/Icon.astro';
+
+const seo = {
+  title: 'Page Not Found | MECHWEALTH',
+  metaDescription: 'The page you are looking for does not exist. Return to MECHWEALTH homepage.',
+  pathname: '/404/',
+  noindex: true,
+};
+---
+
+<BaseLayout seo={seo}>
+  <section style="padding-block: var(--space-24); text-align: center; background-color: var(--bg-page);">
+    <Container>
+      <div style="max-width: 600px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: var(--space-6);">
+        <!-- 404 Blueprint Grid Motif Box -->
+        <div style="font-family: monospace; font-size: 80px; font-weight: bold; line-height: 1; color: var(--color-navy-500); border: 2px dashed var(--color-line-300); padding: var(--space-4) var(--space-8); border-radius: var(--radius-md); background-color: var(--bg-surface); box-shadow: var(--shadow-1);">
+          404
+        </div>
+        
+        <Heading level={1} style="color: var(--text-heading); margin: 0;">Page Not Found</Heading>
+        
+        <p style="font-size: var(--text-body-lg); color: var(--text-secondary); margin: 0; line-height: var(--line-height-body);">
+          The page you are looking for might have been moved, deleted, or does not exist. Let's get you back on track.
+        </p>
+        
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-4); justify-content: center; margin-block-start: var(--space-2);">
+          <Button variant="primary" href="/">
+            Go to Homepage
+          </Button>
+          <Button variant="secondary" href="/services/">
+            Explore Services
+            <span slot="icon">
+              <Icon name="chevron-right" size={20} />
+            </span>
+          </Button>
+        </div>
+      </div>
+    </Container>
+  </section>
+</BaseLayout>

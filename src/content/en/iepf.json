@@ -1,0 +1,127 @@
+{
+  "page": {
+    "id": "iepf",
+    "lang": "en",
+    "urlSlug": "/services/iepf-claim-assistance/",
+    "template": "Service",
+    "breadcrumb": ["Home", "Services", "IEPF Claims"],
+    "source": "7_Services_IEPF_Claim_CORRECTED.docx",
+    "complianceNote": "Incorrect terminology (“Suffering Investor List”), wrong currency symbols, and over-promised recovery timelines have been corrected. Timelines now match the realistic range. Form name corrected to IEPF-5 (the claimant refund form)."
+  },
+  "seo": {
+    "title": "IEPF Claim Assistance | Recover Unclaimed Shares & Dividends",
+    "metaDescription": "Unclaimed shares or dividends moved to IEPF? Get step-by-step help to search, file Form IEPF-5, and recover your family's money. Free first consultation.",
+    "targetKeyword": "IEPF claim assistance"
+  },
+  "hero": {
+    "headline": "Recover Your Unclaimed Shares and Dividends from IEPF",
+    "intro": [
+      "Thousands of crores of rupees belonging to ordinary investors lie unclaimed with the government's Investor Education and Protection Fund (IEPF). If you or your family invested in companies years ago and stopped receiving dividends, your shares and money may have been moved to IEPF – and you can claim them back.",
+      "I help families – especially those handling a parent's or grandparent's old investments – find out what they are owed and recover it, step by step."
+    ]
+  },
+  "sections": [
+    {
+      "id": "what-is-iepf",
+      "type": "richText",
+      "heading": "What Is IEPF, in Simple Words?",
+      "paragraphs": [
+        "IEPF is a fund created by the Government of India under the Companies Act, 2013. When a company's dividend stays unclaimed for 7 years in a row, the company must transfer that money – and the shares themselves – to IEPF for safekeeping. The money is not lost; it is waiting for the rightful owner (or their legal heir) to claim it."
+      ]
+    },
+    {
+      "id": "what-may-be-waiting",
+      "type": "bulletList",
+      "heading": "Money That May Be Waiting for You",
+      "items": [
+        "Unclaimed dividends – dividend cheques that never reached you or were never deposited",
+        "Shares transferred to IEPF – the shares themselves, which can be worth far more than the dividends",
+        "Matured deposits and debentures that were never redeemed",
+        "Inherited investments – shares of a deceased family member that nobody followed up on"
+      ]
+    },
+    {
+      "id": "check-for-free",
+      "type": "bulletList",
+      "heading": "Step 1: Check for Free (You Can Do This Yourself)",
+      "items": [
+        "Go to the official website iepf.gov.in and use the unclaimed amount search.",
+        "Search using the investor's name (and folio details if you have them).",
+        "Also check old records at home: share certificates, demat statements, dividend warrants, and bank passbook entries from years ago – they tell you which companies to search."
+      ],
+      "outro": "If you find something – or you suspect something but cannot find it – call me. The search is the easy part; the claim paperwork is where most people get stuck."
+    },
+    {
+      "id": "how-claim-works",
+      "type": "table",
+      "heading": "How the Claim Works – and How I Help",
+      "columns": ["Step", "What happens", "My role"],
+      "rows": [
+        [
+          "1. Identify claims",
+          "Confirm which companies, how many shares, how much dividend",
+          "I help you search and verify against your records"
+        ],
+        [
+          "2. Gather documents",
+          "PAN, Aadhaar, bank proof, share proof; for inherited cases, death certificate and legal heir documents",
+          "I give you an exact checklist for your specific case"
+        ],
+        [
+          "3. File Form IEPF-5",
+          "The official online claim form on the MCA/IEPF portal",
+          "I help you fill and file it correctly the first time"
+        ],
+        [
+          "4. Send documents to the company",
+          "Physical documents go to the company's nodal officer for verification",
+          "I review everything before it is sent, by trackable post"
+        ],
+        [
+          "5. Verification and refund",
+          "The company verifies and IEPF Authority approves; shares/money are credited to you",
+          "I track the status and follow up until closure"
+        ]
+      ],
+      "outro": "Honest timeline: straightforward cases may complete in a few months; cases with missing documents or legal-heir complications can take considerably longer – sometimes 6 to 12 months. Anyone promising a fixed fast timeline is not being honest with you."
+    },
+    {
+      "id": "what-it-costs",
+      "type": "richText",
+      "heading": "What This Costs",
+      "paragraphs": [
+        "Filing Form IEPF-5 on the government portal is free. My first consultation is free. For end-to-end assistance (document preparation, filing, and follow-up until closure), I charge a clearly quoted service fee in writing before we start. No percentage-of-recovery surprises, no hidden charges."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is there a deadline to claim?",
+      "answer": "There is currently no expiry on claiming your entitlement from IEPF – families have recovered investments from decades ago. But the longer you wait, the harder documents become to trace, so start now."
+    },
+    {
+      "question": "Can I claim my late parent's shares?",
+      "answer": "Yes. With the death certificate and legal heir/succession documents (or nomination, if one exists), heirs can claim. These cases need more paperwork, and that is exactly what I help with."
+    },
+    {
+      "question": "I don't have the share certificates anymore. Is it hopeless?",
+      "answer": "No. Old demat statements, dividend records, or even bank entries can help establish the holding. In some cases a duplicate-certificate process is needed first. Every case is different – ask me."
+    },
+    {
+      "question": "Is filing really free?",
+      "answer": "Yes – the government charges nothing for filing Form IEPF-5. You only pay for incidentals (notary, courier) and my service fee if you want end-to-end assistance."
+    }
+  ],
+  "disclosures": {
+    "heading": "Important Disclosures",
+    "type": "notice",
+    "text": "IEPF is a Government of India fund under the Companies Act, 2013. I am NOT an IEPF official or government representative. All claims are filed through the official portal and decided by the company and the IEPF Authority – I provide assistance only and cannot guarantee approval or timelines. Unclaimed dividends, when recovered, may be taxable as income; please consult your tax advisor. I am NOT a SEBI-registered Investment Advisor.",
+    "disclaimerLink": "/legal/disclaimer/"
+  },
+  "cta": {
+    "primary": { "label": "Get Free Guidance", "action": "tel:8660765416" },
+    "secondary": { "label": "WhatsApp", "action": "https://wa.me/918660765416" },
+    "tertiary": { "label": "Check for free on iepf.gov.in", "action": "https://www.iepf.gov.in" },
+    "whatsappPrefill": "Hi, I want help with IEPF claims."
+  }
+}

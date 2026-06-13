@@ -1,0 +1,120 @@
+{
+  "page": {
+    "id": "demat",
+    "lang": "en",
+    "urlSlug": "/services/demat-trading-account/",
+    "template": "Service",
+    "breadcrumb": ["Home", "Services", "Demat & Trading Account"],
+    "source": "3_Services_Demat_Trading_CORRECTED.docx"
+  },
+  "seo": {
+    "title": "Open Demat Account in Vijayapura | IIFL AP | MECHWEALTH",
+    "metaDescription": "Open a demat and trading account with IIFL Capital through a local Authorised Person in Vijayapura. Free help with documents, e-KYC, and your first steps.",
+    "targetKeyword": "open demat account Vijayapura"
+  },
+  "hero": {
+    "headline": "Open a Demat & Trading Account – With Personal Help at Every Step",
+    "intro": [
+      "New to the stock market? Start here. A demat account is like a bank account for your shares – it holds them safely in electronic form. A trading account lets you buy and sell those shares on the stock exchange. You need both, and they work together.",
+      "I am an Authorised Person of IIFL Capital Services Ltd, a SEBI-registered stockbroker and member of NSE, BSE, and MCX. That means I can help you open your account, complete your paperwork, and learn how to use the trading app – with a real person (me) to call when you are stuck."
+    ]
+  },
+  "sections": [
+    {
+      "id": "what-you-can-do",
+      "type": "bulletList",
+      "heading": "What You Can Do With This Account",
+      "items": [
+        "Buy and sell shares listed on NSE and BSE",
+        "Invest in mutual funds and ETFs",
+        "Apply for IPOs (new company share offers)",
+        "Hold all your investments safely in one place and track them on your phone"
+      ],
+      "outro": "Futures & Options, commodity, and currency segments can also be activated if you are eligible and understand the higher risk involved."
+    },
+    {
+      "id": "my-support",
+      "type": "table",
+      "heading": "What I Do For You (Free of Charge)",
+      "columns": ["Step", "My support"],
+      "rows": [
+        [
+          "Before opening",
+          "A free chat to understand your goal and explain all charges upfront – no surprises later"
+        ],
+        [
+          "Documentation",
+          "Guidance on the documents needed: PAN, Aadhaar, bank proof, photo, and income proof (income proof is needed only for F&O)"
+        ],
+        [
+          "Account opening",
+          "Online e-KYC with video verification – usually activated within 24 to 48 hours"
+        ],
+        [
+          "Getting started",
+          "Help installing the IIFL app, logging in, and understanding how to place your first order (educational support only)"
+        ],
+        [
+          "Ongoing",
+          "A local contact for password resets, account updates, and any confusion – just call or WhatsApp"
+        ]
+      ]
+    },
+    {
+      "id": "charges",
+      "type": "richText",
+      "heading": "Charges – Simple and Transparent",
+      "paragraphs": [
+        "Brokerage and account charges are set by IIFL Capital Services Ltd as per its official published tariff, which I will share with you before you open the account. I will help you pick the plan that fits how you intend to invest – occasional long-term buying needs a different plan than daily trading. You will see every charge in writing before you sign anything."
+      ]
+    },
+    {
+      "id": "how-to-open",
+      "type": "steps",
+      "heading": "How to Open Your Account – 3 Steps",
+      "items": [
+        "Talk to me. Call or WhatsApp 8660765416. We discuss your goal and the right plan – 15 minutes, free.",
+        "Complete e-KYC online. I send you the official IIFL link; you upload documents and finish a short video verification from home.",
+        "Start investing. Your account is typically active in 24–48 hours. I help you set up the app and understand the basics."
+      ]
+    },
+    {
+      "id": "why-authorised-person",
+      "type": "richText",
+      "heading": "Why Open Through an Authorised Person?",
+      "paragraphs": [
+        "You can open an account directly with any broker. The difference with me is simple: a known, local person who explains things in your language, follows up on your application, and answers your calls afterwards. For first-time investors and senior citizens especially, that support matters."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How long does it take to open the account?",
+      "answer": "Usually 24 to 48 working hours after your e-KYC is complete and documents are in order."
+    },
+    {
+      "question": "What documents do I need?",
+      "answer": "PAN card, Aadhaar card, a bank proof (statement or cancelled cheque), and a photo. Income proof is required only if you want to trade in F&O."
+    },
+    {
+      "question": "Do I pay you anything extra for this help?",
+      "answer": "No. My support is free for you. As an Authorised Person, I receive a share of brokerage from IIFL as per regulations."
+    },
+    {
+      "question": "Can you tell me which shares to buy?",
+      "answer": "No – and please be careful of anyone who promises that. I am not a SEBI-registered advisor. I help you open and operate the account, and I teach chart-reading skills in my separate training courses (education only)."
+    }
+  ],
+  "disclosures": {
+    "heading": "Important Disclosures",
+    "type": "notice",
+    "text": "I am an Authorised Person of IIFL Capital Services Ltd (AP ID: [to be added]), not the broker itself. IIFL Capital Services Ltd is a SEBI-registered broker (SEBI Reg. No.: [insert IIFL's registration number]). I am NOT a SEBI-registered Investment Advisor or Research Analyst, and I do not provide stock recommendations or investment advice. Any guidance I give on using the platform is educational. Investments in securities markets are subject to market risks. Read all related documents carefully before investing. Brokerage and charges are as per IIFL's official tariff.",
+    "disclaimerLink": "/legal/disclaimer/"
+  },
+  "cta": {
+    "primary": { "label": "Open Your Account – Talk to Me", "action": "tel:8660765416" },
+    "secondary": { "label": "WhatsApp", "action": "https://wa.me/918660765416" },
+    "tertiary": { "label": "Documents checklist", "action": "/downloads/demat-checklist.pdf" },
+    "whatsappPrefill": "Hi, I want help with opening a demat and trading account."
+  }
+}

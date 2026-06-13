@@ -1,0 +1,159 @@
+---
+/**
+ * LeadForm — lead capture form section component (IA §6, Frontend Arch §5, §13).
+ * Composes Input, Select, Checkbox, and Button primitives.
+ * Integrates Web3Forms for zero-JS, static-safe submissions.
+ *
+ * Props:
+ *   heading   string (optional)
+ *   intro     string (optional)
+ *   locale    'en' | 'kn' (default 'en')
+ */
+import site from '../../content/shared/site.json';
+import Input from '../primitives/Input.astro';
+import Select from '../primitives/Select.astro';
+import Checkbox from '../primitives/Checkbox.astro';
+import Button from '../primitives/Button.astro';
+import Container from '../primitives/Container.astro';
+import Heading from '../primitives/Heading.astro';
+import '../../styles/components/lead-form.css';
+
+interface Props {
+  heading?: string;
+  intro?: string;
+  locale?: 'en' | 'kn';
+}
+
+const { heading, intro, locale = 'en' } = Astro.props;
+
+// Localized UI strings for Form
+const formStrings = {
+  en: {
+    heading: 'Request a Free Consultation',
+    intro: 'Send me your details, and I will call you back personally within one working day. No sales pressure.',
+    nameLabel: 'Your Name',
+    phoneLabel: 'Phone Number',
+    cityLabel: 'City / Town',
+    serviceLabel: 'What do you need help with?',
+    servicePlaceholder: 'Choose a service...',
+    consentLabel: 'I agree that Kirankumar may contact me about my enquiry. My details won\'t be shared with anyone else.',
+    submitLabel: 'Request a Call Back',
+    options: [
+      { value: 'demat', label: 'Demat & Trading Account' },
+      { value: 'mutual-funds', label: 'Mutual Funds & SIP' },
+      { value: 'insurance', label: 'Life & Health Insurance' },
+      { value: 'iepf-shares', label: 'Old Share Certificates / IEPF Claims' },
+      { value: 'training', label: 'Technical Analysis Training' },
+      { value: 'decide-later', label: 'Not sure — help me decide' },
+    ],
+  },
+  kn: {
+    heading: 'ಉಚಿತ ಸಮಾಲೋಚನೆಗೆ ವಿನಂತಿಸಿ',
+    intro: 'ನಿಮ್ಮ ವಿವರಗಳನ್ನು ಕಳುಹಿಸಿ, ಮತ್ತು ಒಂದು ಕೆಲಸದ ದಿನದೊಳಗೆ ನಾನು ನಿಮಗೆ ವೈಯಕ್ತಿಕವಾಗಿ ಕರೆ ಮಾಡುತ್ತೇನೆ. ಯಾವುದೇ ಮಾರಾಟದ ಒತ್ತಡವಿಲ್ಲ.',
+    nameLabel: 'ನಿಮ್ಮ ಹೆಸರು',
+    phoneLabel: 'ದೂರವಾಣಿ ಸಂಖ್ಯೆ',
+    cityLabel: 'ಊರು / ನಗರ',
+    serviceLabel: 'ನಿಮಗೆ ಯಾವ ಸಹಾಯ ಬೇಕು?',
+    servicePlaceholder: 'ಸೇವೆಯನ್ನು ಆರಿಸಿ...',
+    consentLabel: 'ನನ್ನ ವಿಚಾರಣೆಯ ಬಗ್ಗೆ ಕಿರಣ್‌ಕುಮಾರ್ ನನ್ನನ್ನು ಸಂಪರ್ಕಿಸಲು ನಾನು ಒಪ್ಪುತ್ತೇನೆ. ನನ್ನ ವಿವರಗಳನ್ನು ಬೇರೆಯವರೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಲಾಗುವುದಿಲ್ಲ.',
+    submitLabel: 'ನನ್ನನ್ನು ಸಂಪರ್ಕಿಸಿ',
+    options: [
+      { value: 'demat', label: 'ಡಿಮ್ಯಾಟ್ ಮತ್ತು ಟ್ರೇಡಿಂಗ್ ಖಾತೆ' },
+      { value: 'mutual-funds', label: 'ಮ್ಯೂಚುವಲ್ ಫಂಡ್‌ಗಳು ಮತ್ತು SIP' },
+      { value: 'insurance', label: 'ಲೈಫ್ ಮತ್ತು ಹೆಲ್ತ್ ಇನ್ಶೂರೆನ್ಸ್' },
+      { value: 'iepf-shares', label: 'ಫಿಸಿಕಲ್ ಶೇರುಗಳು / ಐಇಪಿಎಫ್ ಕ್ಲೈಮ್ಸ್' },
+      { value: 'training', label: 'ಟ್ರೇಡಿಂಗ್ ತರಬೇತಿ' },
+      { value: 'decide-later', label: 'ನಾನಿನ್ನೂ ನಿರ್ಧರಿಸಿಲ್ಲ — ಸಹಾಯ ಮಾಡಿ' },
+    ],
+  },
+};
+
+const labels = formStrings[locale];
+
+// Safety fallback for Web3Forms key placeholder
+const web3formsKey = site.credentials.iiflApId.includes('to be added') 
+  ? 'YOUR_ACCESS_KEY_HERE' // Placeholder key
+  : 'YOUR_ACCESS_KEY_HERE';
+
+// Localized redirect URL
+const redirectUrl = locale === 'kn' ? '/kn/thank-you/' : '/thank-you/';
+---
+
+<section class="c-lead-form-section" id="lead-form">
+  <Container>
+    <div class="c-lead-form-section__wrapper">
+      <div class="c-lead-form-section__header">
+        <Heading level={2} class="c-lead-form-section__title">
+          {heading || labels.heading}
+        </Heading>
+        <p class="c-lead-form-section__intro">
+          {intro || labels.intro}
+        </p>
+      </div>
+
+      <!-- Static Web3Forms Form Configuration -->
+      <form class="c-lead-form" action="https://api.web3forms.com/submit" method="POST">
+        <!-- Web3Forms Config Inputs -->
+        <input type="hidden" name="access_key" value={web3formsKey} />
+        <input type="hidden" name="redirect" value={redirectUrl} />
+        <input type="hidden" name="subject" value={`New Contact Form Submission - MECHWEALTH (${locale.toUpperCase()})`} />
+        <input type="hidden" name="from_name" value="MECHWEALTH Lead Capture" />
+        
+        <!-- Spam Prevention Honeypot (Web3Forms Native) -->
+        <input type="checkbox" name="botcheck" class="u-sr-only" style="display: none;" />
+
+        <div class="c-lead-form__fields">
+          <!-- Name Input -->
+          <Input
+            label={labels.nameLabel}
+            name="name"
+            type="text"
+            required
+            autocomplete="name"
+          />
+
+          <!-- Phone Input -->
+          <Input
+            label={labels.phoneLabel}
+            name="phone"
+            type="tel"
+            required
+            autocomplete="tel"
+          />
+
+          <!-- City Input -->
+          <Input
+            label={labels.cityLabel}
+            name="city"
+            type="text"
+            required
+            autocomplete="address-level2"
+          />
+
+          <!-- Service Select Dropdown -->
+          <Select
+            label={labels.serviceLabel}
+            name="service"
+            options={labels.options}
+            placeholder={labels.servicePlaceholder}
+            required
+          />
+
+          <!-- Consent Checkbox (DPDP Posture: UNCHECKED by default, Token Spec §16.5) -->
+          <div class="c-lead-form__consent-row">
+            <Checkbox name="consent" required>
+              {labels.consentLabel}
+            </Checkbox>
+          </div>
+
+          <!-- Submit Button (Amber color, fullTouch target width on mobile) -->
+          <div class="c-lead-form__submit-row">
+            <Button type="submit" variant="primary" fullWidth>
+              {labels.submitLabel}
+            </Button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </Container>
+</section>

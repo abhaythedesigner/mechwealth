@@ -1,0 +1,436 @@
+---
+/**
+ * Resources Hub Page — KN (Phase 7A).
+ * Renders the Kannada Resources landing page containing:
+ * - Articles Section (Featured + Discovery List / Empty State if 0 articles)
+ * - Free Downloads Section (Checklists & Gated Candlestick Guide)
+ * - Calculators Section (Hidden / Coming Soon Phase-2 placeholder)
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Hero from '../../../components/sections/Hero.astro';
+import Heading from '../../../components/primitives/Heading.astro';
+import Card from '../../../components/primitives/Card.astro';
+import Button from '../../../components/primitives/Button.astro';
+import Icon from '../../../components/primitives/Icon.astro';
+import Section from '../../../components/primitives/Section.astro';
+import { getAllArticles } from '../../../lib/content';
+import { localBusiness, breadcrumbList } from '../../../lib/schema';
+
+const articles = await getAllArticles('kn');
+const featuredArticle = articles.length > 0 ? articles[0] : null;
+const regularArticles = articles.length > 1 ? articles.slice(1) : [];
+
+const title = 'ಸಂಪನ್ಮೂಲಗಳು ಮತ್ತು ಹಣಕಾಸು ಸಾಕ್ಷರತೆ ಹಬ್ | MECHWEALTH';
+const description = 'ಮೆಚ್‌ವೆಲ್ತ್‌ನಿಂದ ಉಚಿತ ಹಣಕಾಸು ಮಾರ್ಗದರ್ಶಿಗಳು, ಷೇರುಗಳ ಡಿಮ್ಯಾಟಿರಿಯಲೈಸೇಶನ್ ಪರಿಶೀಲನಾ ಪಟ್ಟಿಗಳು, ಶೈಕ್ಷಣಿಕ ಲೇಖನಗಳು ಮತ್ತು ಸಂಪನ್ಮೂಲಗಳನ್ನು ಪಡೆದುಕೊಳ್ಳಿ.';
+
+const seo = {
+  title,
+  metaDescription: description,
+  pathname: '/kn/resources/'
+};
+
+const schemas = [
+  localBusiness('kn'),
+  breadcrumbList('kn', ['ಮುಖಪುಟ', 'ಸಂಪನ್ಮೂಲಗಳು'], '/kn/resources/')
+];
+
+// Downloads list (Localized)
+const downloads = [
+  {
+    title: 'ಭೌತಿಕ ಷೇರುಗಳ ಡಿಮ್ಯಾಟಿರಿಯಲೈಸೇಶನ್ ಪರಿಶೀಲನಾ ಪಟ್ಟಿ',
+    description: 'ಭೌತಿಕ ಶೇರು ಪ್ರಮಾಣಪತ್ರಗಳನ್ನು ಡಿಮ್ಯಾಟ್ ರೂಪಕ್ಕೆ ಪರಿವರ್ತಿಸಲು ಅಗತ್ಯವಿರುವ ದಾಖಲೆಗಳ ಹಂತ-ಹಂತದ ಪರಿಶೀಲನಾ ಪಟ್ಟಿ.',
+    url: '/downloads/forms/physical-shares-checklist.pdf',
+    isGated: false,
+    type: 'ಪರಿಶೀಲನಾ ಪಟ್ಟಿ (PDF)'
+  },
+  {
+    title: 'ಐಇಪಿಎಫ್ ಕ್ಲೈಮ್ ದಾಖಲೆಗಳ ಪರಿಶೀಲನಾ ಪಟ್ಟಿ',
+    description: 'ಕ್ಲೈಮ್ ಮಾಡದ ಷೇರುಗಳು ಮತ್ತು ಡಿವಿಡೆಂಡ್‌ಗಳನ್ನು ಐಇಪಿಎಫ್‌ನೊಂದಿಗೆ ಕ್ಲೈಮ್ ಮಾಡಲು ಅಗತ್ಯವಿರುವ ದಾಖಲೆಗಳ ಸಂಪೂರ್ಣ ಪಟ್ಟಿ.',
+    url: '/downloads/forms/iepf-claim-checklist.pdf',
+    isGated: false,
+    type: 'ಪರಿಶೀಲನಾ ಪಟ್ಟಿ (PDF)'
+  },
+  {
+    title: 'ಡಿಮ್ಯಾಟ್ ಮತ್ತು ಟ್ರೇಡಿಂಗ್ ಖಾತೆ ತೆರೆಯುವ ಮಾರ್ಗದರ್ಶಿ',
+    description: 'ವೈಯಕ್ತಿಕ ಮತ್ತು ಹೆಚ್‌ಯುಎಫ್ ಹೊಸ ಡಿಮ್ಯಾಟ್ ಖಾತೆ ತೆರೆಯಲು ಅಗತ್ಯವಿರುವ ದಾಖಲೆಗಳು ಮತ್ತು ಅವಶ್ಯಕತೆಗಳು.',
+    url: '/downloads/forms/demat-checklist.pdf',
+    isGated: false,
+    type: 'ಮಾರ್ಗದರ್ಶಿ (PDF)'
+  },
+  {
+    title: 'ಕ್ಯಾಂಡಲ್‌ಸ್ಟಿಕ್ ಮತ್ತು چಾರ್ಟ್ ಪ್ಯಾಟರ್ನ್‌ಗಳ ಮಾರ್ಗದರ್ಶಿ',
+    description: 'ಷೇರು ಮಾರುಕಟ್ಟೆ ಆರಂಭಿಕರಿಗಾಗಿ ಅಗತ್ಯ ಚಾರ್ಟ್ ಪ್ಯಾಟರ್ನ್‌ಗಳು ಮತ್ತು ಕ್ಯಾಂಡಲ್‌ಸ್ಟಿಕ್ ರಚನೆಗಳು (ತರಬೇತಿ ಸಾಫ್ಟ್-ಕ್ಯಾಪ್ಚರ್).',
+    url: '/kn/training/technical-analysis-course/',
+    isGated: true,
+    type: 'ಮಾರ್ಗದರ್ಶಿ (ನೋಂದಣಿ ಅಗತ್ಯ)'
+  }
+];
+---
+
+<BaseLayout seo={seo} schemas={schemas}>
+  <!-- Hero Section -->
+  <Hero
+    headline="ಸಂಪನ್ಮೂಲಗಳು ಮತ್ತು ಶೈಕ್ಷಣಿಕ ಹಬ್"
+    intro={[
+      "ಕುಟುಂಬಗಳಿಗೆ ಸ್ಪಷ್ಟ ಪರಿಶೀಲನಾ ಪಟ್ಟಿಗಳು, ಸರಳ ಭಾಷೆಯ ಮಾರ್ಗದರ್ಶಿಗಳು ಮತ್ತು ತಜ್ಞರ ಒಳನೋಟಗಳೊಂದಿಗೆ ವಿಶ್ವಾಸದ ಹಣಕಾಸು ನಿರ್ಧಾರಗಳನ್ನು ತೆಗೆದುಕೊಳ್ಳಲು ಸಹಾಯ ಮಾಡುವುದು."
+    ]}
+    variant="interior"
+  />
+
+  <!-- Downloads Section -->
+  <Section id="downloads" tone="default">
+    <div class="c-section-header">
+      <span class="c-section-overline u-uppercase-latin">ಉಚಿತ ಪಿಡಿಎಫ್ ಡೌನ್‌ಲೋಡ್‌ಗಳು</span>
+      <Heading level={2} class="c-section-title">ಅಗತ್ಯ ಹಣಕಾಸು ಪರಿಶೀಲನಾ ಪಟ್ಟಿಗಳು ಮತ್ತು ಮಾರ್ಗದರ್ಶಿಗಳು</Heading>
+      <p class="c-section-subtitle">
+        ನಿಮ್ಮ ನಿಯಂತ್ರಕ ಮತ್ತು ಹೂಡಿಕೆ ಅಗತ್ಯಗಳಿಗಾಗಿ ನೇರ ಪಿಡಿಎಫ್ ಪರಿಶೀಲನಾ ಪಟ್ಟಿಗಳನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ. ಪರಿಶೀಲನಾ ಪಟ್ಟಿಗಳಿಗಾಗಿ ಯಾವುದೇ ನೋಂದಣಿ ಅಗತ್ಯವಿಲ್ಲ — ನಿಮ್ಮ ನಂಬಿಕೆಗೆ ನಾವು ಆದ್ಯತೆ ನೀಡುತ್ತೇವೆ.
+      </p>
+    </div>
+
+    <div class="c-downloads-grid">
+      {downloads.map((dl) => (
+        <Card variant="interactive" class="c-download-card">
+          <div class="c-download-card__content">
+            <span class="c-download-card__type">{dl.type}</span>
+            <Heading level={3} class="c-download-card__title">{dl.title}</Heading>
+            <p class="c-download-card__desc">{dl.description}</p>
+          </div>
+          <div class="c-download-card__action">
+            {dl.isGated ? (
+              <Button variant="secondary" href={dl.url}>
+                ಮಾರ್ಗದರ್ಶಿ ಪಡೆದುಕೊಳ್ಳಿ
+                <span slot="icon"><Icon name="chevron-right" size={20} /></span>
+              </Button>
+            ) : (
+              <Button variant="primary" href={dl.url}>
+                ಪಿಡಿಎಫ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ
+                <span slot="icon"><Icon name="download" size={20} /></span>
+              </Button>
+            )}
+          </div>
+        </Card>
+      ))}
+    </div>
+  </Section>
+
+  <!-- Articles Section -->
+  <Section id="articles" tone="band">
+    <div class="c-section-header">
+      <span class="c-section-overline u-uppercase-latin">ಲೇಖನಗಳು ಮತ್ತು ಒಳನೋಟಗಳು</span>
+      <Heading level={2} class="c-section-title">ಹಣಕಾಸು ಸಾಕ್ಷರತೆ ಮತ್ತು ನಿಯಂತ್ರಕ ಮಾರ್ಗದರ್ಶಿಗಳು</Heading>
+    </div>
+
+    {articles.length === 0 ? (
+      <Card variant="default" class="c-articles-empty">
+        <div class="c-articles-empty__icon" aria-hidden="true">
+          <Icon name="document" size={32} />
+        </div>
+        <Heading level={3} class="c-articles-empty__title">ಲೇಖನಗಳು ಶೀಘ್ರದಲ್ಲೇ ಬರಲಿವೆ</Heading>
+        <p class="c-articles-empty__text">
+          ಭೌತಿಕ ಷೇರುಗಳ ಡಿಮ್ಯಾಟಿರಿಯಲೈಸೇಶನ್, ಐಇಪಿಎಫ್ ಕ್ಲೈಮ್ ಪ್ರಕ್ರಿಯೆಗಳು ಮತ್ತು ಹೂಡಿಕೆ ಪರಿಕಲ್ಪನೆಗಳ ಕುರಿತು ಹೊಸ ಲೇಖನಗಳು ಶೀಘ್ರದಲ್ಲೇ ಬರಲಿವೆ. ದಯವಿಟ್ಟು ನಂತರ ಪರಿಶೀಲಿಸಿ!
+        </p>
+      </Card>
+    ) : (
+      <div class="c-articles-layout">
+        <!-- Featured Article -->
+        {featuredArticle && (
+          <div class="c-featured-wrapper">
+            <Card variant="interactive" class="c-featured-card">
+              <a href={`/kn/resources/articles/${featuredArticle.id}/`} class="c-featured-card__link">
+                <div class="c-featured-card__content">
+                  <div class="c-article-meta">
+                    <span class="c-article-tag">{featuredArticle.data.category}</span>
+                    <time datetime={featuredArticle.data.publishDate}>
+                      {new Date(featuredArticle.data.publishDate).toLocaleDateString('kn-IN', {
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric'
+                      })}
+                    </time>
+                    <span class="c-article-reading-time">{featuredArticle.data.readingTime}</span>
+                  </div>
+                  <Heading level={3} class="c-featured-card__title">
+                    {featuredArticle.data.title}
+                  </Heading>
+                  <p class="c-featured-card__desc">
+                    {featuredArticle.data.description}
+                  </p>
+                  <span class="c-read-more-link">
+                    ಸಂಪೂರ್ಣ ಲೇಖನ ಓದಿ <Icon name="chevron-right" size={20} />
+                  </span>
+                </div>
+              </a>
+            </Card>
+          </div>
+        )}
+
+        <!-- Regular Articles Grid -->
+        {regularArticles.length > 0 && (
+          <div class="c-articles-grid">
+            {regularArticles.map((article) => (
+              <Card variant="interactive" class="c-article-card">
+                <a href={`/kn/resources/articles/${article.id}/`} class="c-article-card__link">
+                  <div class="c-article-card__content">
+                    <div class="c-article-meta">
+                      <span class="c-article-tag">{article.data.category}</span>
+                      <time datetime={article.data.publishDate}>
+                        {new Date(article.data.publishDate).toLocaleDateString('kn-IN', {
+                          year: 'numeric',
+                          month: 'long',
+                          day: 'numeric'
+                        })}
+                      </time>
+                    </div>
+                    <Heading level={3} class="c-article-card__title">
+                      {article.data.title}
+                    </Heading>
+                    <p class="c-article-card__desc">
+                      {article.data.description}
+                    </p>
+                    <span class="c-read-more-link">
+                      ಲೇಖನ ಓದಿ <Icon name="chevron-right" size={20} />
+                    </span>
+                  </div>
+                </a>
+              </Card>
+            ))}
+          </div>
+        )}
+      </div>
+    )}
+  </Section>
+</BaseLayout>
+
+<style>
+  .c-section-header {
+    max-width: var(--max-prose);
+    margin-block-end: var(--space-8);
+  }
+
+  .c-section-overline {
+    display: block;
+    font-size: var(--text-small);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-navy-500);
+    text-transform: uppercase;
+    letter-spacing: var(--letter-spacing-label);
+    margin-block-end: var(--space-2);
+  }
+
+  .c-section-title {
+    color: var(--text-heading);
+    margin-block-end: var(--space-2);
+  }
+
+  .c-section-subtitle {
+    font-size: var(--text-body-lg);
+    line-height: var(--line-height-body);
+    color: var(--text-secondary);
+    margin: 0;
+  }
+
+  /* Downloads Section */
+  .c-downloads-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  @media (min-width: 768px) {
+    .c-downloads-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .c-downloads-grid {
+      gap: var(--space-8);
+    }
+  }
+
+  .c-download-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+  }
+
+  .c-download-card__content {
+    margin-block-end: var(--space-6);
+  }
+
+  .c-download-card__type {
+    display: inline-block;
+    font-size: var(--text-caption);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-navy-500);
+    text-transform: uppercase;
+    letter-spacing: var(--letter-spacing-label);
+    margin-block-end: var(--space-2);
+  }
+
+  .c-download-card__title {
+    font-size: var(--text-h3);
+    color: var(--text-heading);
+    margin-block-end: var(--space-2);
+  }
+
+  .c-download-card__desc {
+    font-size: var(--text-body);
+    color: var(--text-secondary);
+    line-height: var(--line-height-body);
+    margin: 0;
+  }
+
+  .c-download-card__action {
+    margin-block-start: auto;
+  }
+
+  /* Articles Section */
+  .c-articles-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: var(--max-prose);
+    margin: var(--space-4) auto 0 auto;
+    padding: var(--space-8) var(--space-6);
+  }
+
+  .c-articles-empty__icon {
+    color: var(--color-navy-500);
+    margin-block-end: var(--space-4);
+  }
+
+  .c-articles-empty__title {
+    font-size: var(--text-h3);
+    color: var(--text-heading);
+    margin-block-end: var(--space-2);
+  }
+
+  .c-articles-empty__text {
+    font-size: var(--text-body);
+    color: var(--text-secondary);
+    line-height: var(--line-height-body);
+    margin: 0;
+  }
+
+  .c-articles-layout {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+
+  .c-featured-card {
+    padding: 0;
+  }
+
+  .c-featured-card__link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    padding: var(--space-6);
+  }
+
+  @media (min-width: 768px) {
+    .c-featured-card__link {
+      padding: var(--space-8);
+    }
+  }
+
+  .c-article-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    align-items: center;
+    font-size: var(--text-small);
+    color: var(--text-secondary);
+    margin-block-end: var(--space-3);
+  }
+
+  .c-article-tag {
+    display: inline-block;
+    background-color: var(--color-navy-100);
+    color: var(--color-navy-700);
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-sm);
+    font-weight: var(--font-weight-medium);
+    font-size: var(--text-caption);
+  }
+
+  .c-article-reading-time {
+    color: var(--text-secondary);
+  }
+
+  .c-articles-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  @media (min-width: 768px) {
+    .c-articles-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .c-articles-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-8);
+    }
+  }
+
+  .c-article-card {
+    padding: 0;
+    height: 100%;
+  }
+
+  .c-article-card__link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    padding: var(--space-6);
+    height: 100%;
+  }
+
+  .c-article-card__content {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .c-article-card__title {
+    font-size: var(--text-h4);
+    color: var(--text-heading);
+    margin-block-end: var(--space-2);
+  }
+
+  .c-article-card__desc {
+    font-size: var(--text-body);
+    color: var(--text-secondary);
+    line-height: var(--line-height-body);
+    margin: 0;
+    flex-grow: 1;
+    margin-block-end: var(--space-4);
+  }
+
+  .c-read-more-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    color: var(--text-link);
+    font-weight: var(--font-weight-medium);
+    font-size: var(--text-small);
+    text-decoration: underline;
+  }
+
+  .c-read-more-link :global(.c-icon) {
+    transition: transform 120ms ease;
+  }
+
+  .c-article-card__link:hover .c-read-more-link :global(.c-icon),
+  .c-featured-card__link:hover .c-read-more-link :global(.c-icon) {
+    transform: translateX(2px);
+  }
+</style>

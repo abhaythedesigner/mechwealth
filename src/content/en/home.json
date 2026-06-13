@@ -1,0 +1,148 @@
+{
+  "page": {
+    "id": "home",
+    "lang": "en",
+    "urlSlug": "/",
+    "template": "Home",
+    "source": "1_Website_Structure_CORRECTED.docx + 2_About_CORRECTED.docx + MECHWEALTH_Information_Architecture_v1.md + approved service documents"
+  },
+  "seo": {
+    "title": "MECHWEALTH | Mutual Funds, Insurance & Demat Help, Vijayapura",
+    "metaDescription": "Insurance, mutual funds, demat services, and stock market education in Vijayapura, Karnataka. Simple guidance from an engineer – no jargon, no pressure.",
+    "targetKeyword": "[to be confirmed — no homepage keyword drafted in source documents]",
+    "_note": "No SEO block was drafted for the homepage in the source documents. Title and description above are assembled strictly from approved hero copy and locked brand decisions; confirm before launch."
+  },
+  "brand": {
+    "name": "MECHWEALTH",
+    "tagline": "Engineering Precision. Wealth Outcomes.",
+    "founder": "Kirankumar K, MTech (Mechanical Engineering), VTU",
+    "location": "Vijayapura, Karnataka – serving clients across India online",
+    "languages": "English + Kannada (both versions at launch; Hindi later)",
+    "phone": "8660765416",
+    "whatsapp": "8660765416",
+    "email": "mechwealth26@gmail.com"
+  },
+  "hero": {
+    "headline": "Engineering Precision. Wealth Outcomes.",
+    "subtext": "I bring an engineer's systematic thinking to your money – insurance, mutual funds, demat services, and stock market education. Simple guidance, no jargon, no pressure."
+  },
+  "sections": [
+    {
+      "id": "service-cards",
+      "type": "serviceCards",
+      "heading": "Services",
+      "cards": [
+        {
+          "title": "Demat & Trading Account",
+          "description": "Open your account with IIFL Capital, with my full support",
+          "url": "/services/demat-trading-account/",
+          "icon": "chart"
+        },
+        {
+          "title": "Mutual Funds",
+          "description": "Invest through an AMFI-registered distributor (ARN-195327)",
+          "url": "/services/mutual-fund-distributor/",
+          "icon": "rupee"
+        },
+        {
+          "title": "Life & Health Insurance",
+          "description": "Protect your family with the right cover",
+          "url": "/services/life-health-insurance/",
+          "icon": "shield"
+        },
+        {
+          "title": "Old Shares & IEPF",
+          "description": "Recover unclaimed shares, dividends, and old paper certificates",
+          "url": "/services/physical-share-dematerialisation/",
+          "relatedUrl": "/services/iepf-claim-assistance/",
+          "icon": "document"
+        },
+        {
+          "title": "Technical Analysis Training",
+          "description": "Learn to read stock charts (paid courses, education only)",
+          "url": "/training/technical-analysis-course/",
+          "icon": "calendar"
+        }
+      ]
+    },
+    {
+      "id": "founder-intro",
+      "type": "richText",
+      "heading": "An Engineer Who Helps You Manage Money",
+      "paragraphs": [
+        "Hello! I am Kirankumar K, founder of MECHWEALTH, based in Vijayapura, Karnataka. I hold an MTech in Mechanical Engineering from VTU, Belagavi. I do not practice engineering today – but I use the engineer's way of thinking every day: study the facts, follow a clear process, and build things that last. I apply that same discipline to help families with insurance, mutual fund investing, demat accounts, and stock market education.",
+        "In simple words: I help you put your money in order, step by step, without confusing jargon and without sales pressure."
+      ],
+      "link": { "label": "About Me", "action": "/about/" },
+      "_source": "2_About_CORRECTED.docx — verbatim approved copy"
+    },
+    {
+      "id": "what-i-will-never-do",
+      "type": "bulletList",
+      "heading": "What I Will Never Do",
+      "items": [
+        "Promise returns or profits – nobody can honestly do that.",
+        "Push a product because it pays a higher commission.",
+        "Give one-size-fits-all answers.",
+        "Pretend education is the same as investment advice."
+      ],
+      "_source": "2_About_CORRECTED.docx — verbatim approved copy"
+    },
+    {
+      "id": "lead-capture",
+      "type": "leadForm",
+      "heading": "Lead Capture",
+      "fields": [
+        { "name": "name", "label": "Name", "type": "text", "required": true },
+        { "name": "phone", "label": "Phone", "type": "tel", "required": true },
+        { "name": "city", "label": "City", "type": "text", "required": true },
+        {
+          "name": "service",
+          "label": "Service Interested In",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Demat & Trading Account",
+            "Mutual Funds",
+            "Life & Health Insurance",
+            "Physical Share Services",
+            "IEPF Claims",
+            "Technical Analysis Training"
+          ]
+        }
+      ],
+      "consent": {
+        "required": true,
+        "checkedByDefault": false,
+        "label": "I agree to be contacted about the services I selected."
+      },
+      "whatsappFab": "Floating WhatsApp button on every page."
+    },
+    {
+      "id": "visitor-flow",
+      "type": "steps",
+      "heading": "How It Works",
+      "items": [
+        "Visitor lands on Home and sees five clear service cards plus Training.",
+        "Clicks a service page, reads simple explanation, fills the short form or taps WhatsApp.",
+        "Kirankumar calls back within 24 hours for a one-to-one discussion.",
+        "Transactions and enrolments are completed through official platforms only."
+      ]
+    }
+  ],
+  "faqs": [],
+  "_faqsNote": "No homepage FAQ exists in the approved source documents. FAQ sections are mandated on service pages only (SEO Foundation §6).",
+  "disclosures": {
+    "heading": "Credentials & Disclosures",
+    "type": "notice",
+    "credentialsStrip": "AMFI ARN-195327 | IIFL Authorised Person ID [to be added] | IRDAI POSP No. [to be added] | ICICI Prudential Life Agent Code [to be added]",
+    "riskLine": "Mutual fund investments are subject to market risks. Read all scheme-related documents carefully before investing.",
+    "solicitationLine": "Insurance is the subject matter of solicitation.",
+    "disclaimerLink": "/legal/disclaimer/"
+  },
+  "cta": {
+    "primary": { "label": "Book Free Consultation", "action": "/contact/#book" },
+    "secondary": { "label": "WhatsApp Me", "action": "https://wa.me/918660765416" },
+    "tertiary": { "label": "Explore services", "action": "#service-cards" }
+  }
+}

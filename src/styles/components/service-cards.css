@@ -1,0 +1,98 @@
+/* c-services-section — ServiceCards component (Token Spec §1–2, §5–10) */
+.c-services-section {
+  padding: var(--space-12) 0;
+  background-color: var(--bg-page);
+  border-bottom: 1px solid var(--color-line-300);
+}
+
+.c-services-section__heading {
+  text-align: center;
+  margin-block-end: var(--space-4);
+}
+
+.c-services-section__intro {
+  text-align: center;
+  max-width: var(--max-prose);
+  margin: 0 auto var(--space-8);
+  font-size: var(--text-body-lg);
+  color: var(--text-secondary);
+}
+
+.c-services-section__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  max-width: var(--max-content);
+  margin: 0 auto;
+}
+
+/* Services Card styling */
+.c-services-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--space-6);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--color-line-300);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-1);
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.c-services-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-2);
+}
+
+.c-services-card__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-block-end: var(--space-4);
+}
+
+.c-services-card__icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-12);
+  height: var(--space-12);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-navy-100);
+  color: var(--color-navy-700);
+  flex-shrink: 0;
+}
+
+.c-services-card__title {
+  margin: 0;
+  font-size: var(--text-h3);
+}
+
+.c-services-card__description {
+  font-size: var(--text-body);
+  line-height: var(--line-height-body);
+  color: var(--text-primary);
+  margin-block-end: var(--space-6);
+}
+
+.c-services-card__footer {
+  margin-block-start: auto; /* Push buttons to card bottom */
+}
+
+/* Grids for tablet and desktop */
+@media (min-width: 768px) {
+  .c-services-section__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .c-services-section {
+    padding: var(--space-16) 0;
+  }
+
+  .c-services-section__grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-8);
+  }
+}

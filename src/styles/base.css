@@ -1,0 +1,304 @@
+/* MECHWEALTH — base.css
+ * Phase 1 (IMPLEMENTATION_PLAN.md) · ITCSS-lite layer 2 (Frontend Arch §18).
+ * Order: fonts → reset → document → typography → links → focus/a11y → forms baseline → motion.
+ * Every value references tokens.css. Min-width media queries only (mobile-first, 360px canvas).
+ * Breakpoints (Token Spec §10): sm 640px · md 768px · lg 1024px · xl 1280px.
+ */
+
+/* ---------------------------------------------------------------------------
+ * 1. Fonts (Token Spec §3) — self-hosted Noto WOFF2 subsets, font-display: swap.
+ * ENABLE when the subset files land in /public/fonts/ (launch checklist: fonts <220 KB/language;
+ * preload Latin 400/700 on EN pages, Kannada pair on KN pages — done in BaseLayout, Phase 2).
+ * Until then the stack falls back to system-ui — no 404 requests are issued for
+ * commented declarations, keeping dev and Lighthouse clean.
+ *
+ * @font-face { font-family: 'Noto Sans'; src: url('/fonts/noto-sans-latin-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2013-2014, U+2018-201A, U+201C-201E, U+2026, U+20B9; }
+ * @font-face { font-family: 'Noto Sans'; src: url('/fonts/noto-sans-latin-500.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2013-2014, U+2018-201A, U+201C-201E, U+2026, U+20B9; }
+ * @font-face { font-family: 'Noto Sans'; src: url('/fonts/noto-sans-latin-700.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2013-2014, U+2018-201A, U+201C-201E, U+2026, U+20B9; }
+ * @font-face { font-family: 'Noto Sans Kannada'; src: url('/fonts/noto-sans-kannada-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; unicode-range: U+0C80-0CFF, U+200C-200D, U+25CC; }
+ * @font-face { font-family: 'Noto Sans Kannada'; src: url('/fonts/noto-sans-kannada-500.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; unicode-range: U+0C80-0CFF, U+200C-200D, U+25CC; }
+ * @font-face { font-family: 'Noto Sans Kannada'; src: url('/fonts/noto-sans-kannada-700.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; unicode-range: U+0C80-0CFF, U+200C-200D, U+25CC; }
+ * ------------------------------------------------------------------------- */
+
+/* ---------------------------------------------------------------------------
+ * 2. Reset
+ * ------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* Smooth in-page anchor jumps (e.g. /contact/#book); disabled under reduced motion below. */
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+picture,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+ul[role='list'],
+ol[role='list'] {
+  list-style: none;
+  padding: 0;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+/* ---------------------------------------------------------------------------
+ * 3. Document
+ * ------------------------------------------------------------------------- */
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-body);
+}
+
+/* Responsive type scale: override the token values at md/lg (Token Spec §5 table).
+ * Components keep using var(--text-*) and inherit the right size per breakpoint. */
+@media (min-width: 768px) {
+  :root {
+    --text-display: 34px;
+    --text-h2: 27px;
+    --text-h3: 21px;
+    --text-h4: 18px;
+    --text-body-lg: 19px;
+    --gutter: 24px;
+    --page-margin: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --text-display: 40px;
+    --text-h2: 31px;
+    --text-h3: 24px;
+    --text-h4: 19px;
+    --text-body: 17px;
+    --text-body-lg: 20px;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * 4. Typography (Token Spec §4–5)
+ * ------------------------------------------------------------------------- */
+h1,
+h2,
+h3 {
+  color: var(--text-heading);
+  font-weight: var(--font-weight-bold);
+}
+
+h1 {
+  font-size: var(--text-display);
+  line-height: var(--line-height-display);
+  letter-spacing: var(--letter-spacing-display);
+}
+
+h2 {
+  font-size: var(--text-h2);
+  line-height: var(--line-height-h2);
+}
+
+h3 {
+  font-size: var(--text-h3);
+  line-height: var(--line-height-h3);
+}
+
+h4 {
+  color: var(--text-heading);
+  font-size: var(--text-h4);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-h4);
+}
+
+small {
+  font-size: var(--text-small);
+  line-height: 1.5;
+}
+
+/* Labels / overlines (Token Spec §4): medium weight, soft ink, tracked.
+ * Uppercase is applied via .u-uppercase-latin only — NEVER force-uppercase Kannada. */
+label,
+caption,
+figcaption {
+  font-weight: var(--font-weight-medium);
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+/* Numbers in fee tables / timelines align in columns (Token Spec §3 font.numeric). */
+td,
+th {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Kannada script adjustments (Token Spec §5, Frontend Arch §9) — scoped via :lang(kn),
+ * no separate stylesheet. Taller script: more leading; +1px optical body compensation;
+ * never negative letter-spacing. */
+:lang(kn) {
+  letter-spacing: normal;
+}
+
+:lang(kn) body,
+body:lang(kn) {
+  font-size: calc(var(--text-body) + 1px);
+}
+
+:lang(kn) h1,
+h1:lang(kn) {
+  line-height: 1.35;
+  letter-spacing: normal;
+}
+
+:lang(kn) h2,
+h2:lang(kn) {
+  line-height: 1.4;
+}
+
+/* ---------------------------------------------------------------------------
+ * 5. Links (Token Spec §2: underlined in body copy — never color-only)
+ * ------------------------------------------------------------------------- */
+a {
+  color: var(--text-link);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+a:hover {
+  color: var(--color-navy-500);
+}
+
+/* ---------------------------------------------------------------------------
+ * 6. Focus & accessibility baseline (Token Spec §14, WCAG 2.1 AA)
+ * ------------------------------------------------------------------------- */
+:focus-visible {
+  outline: var(--state-focus-outline);
+  outline-offset: var(--state-focus-offset);
+  border-radius: var(--radius-sm);
+}
+
+/* Keep the ring visible on inverse (navy) surfaces too — amber.600 passes on navy.900. */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Skip-link: first element in DOM (BaseLayout); hidden until focused. */
+.skip-link {
+  position: absolute;
+  left: var(--space-4);
+  top: var(--space-4);
+  z-index: 100;
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--bg-surface);
+  color: var(--text-link);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-2);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* Minimum touch targets (Token Spec §6): 44×44px on interactive controls.
+ * Inline text links are exempt by WCAG 2.5.5/2.5.8 (inline exception). */
+button,
+input[type='checkbox'] + label,
+select,
+summary {
+  min-height: var(--touch-target-min);
+}
+
+input[type='checkbox'],
+input[type='radio'] {
+  width: var(--space-5);
+  height: var(--space-5);
+}
+
+/* ---------------------------------------------------------------------------
+ * 7. Forms baseline (Token Spec §16.5 — labeled, forgiving; components refine)
+ * ------------------------------------------------------------------------- */
+input:not([type='checkbox']):not([type='radio']),
+select,
+textarea {
+  width: 100%;
+  min-height: var(--touch-target-min);
+  padding: var(--space-2) var(--space-3);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--color-line-300);
+  border-radius: var(--radius-sm);
+}
+
+input:disabled,
+select:disabled,
+textarea:disabled,
+button:disabled {
+  background-color: var(--state-disabled-bg);
+  color: var(--state-disabled-text);
+  cursor: not-allowed;
+}
+
+::placeholder {
+  /* Placeholders are hints only — never labels (Token Spec §14). */
+  color: var(--text-secondary);
+  opacity: 1;
+}
+
+/* ---------------------------------------------------------------------------
+ * 8. Motion (Token Spec §14: opacity/transform only, guarded)
+ * ------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important; /* a11y guard — sanctioned !important exception */
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

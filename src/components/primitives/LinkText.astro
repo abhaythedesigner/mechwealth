@@ -1,0 +1,42 @@
+---
+/**
+ * LinkText — inline link primitive (Token Spec §2, §14).
+ * Used for text links inside copy. Aligns with the rule that links must be
+ * underlined in body copy to prevent reliance on color alone for affordance.
+ *
+ * Props:
+ *   href      string (required)
+ *   external  boolean (optional) — opens in a new tab and appends rel="noopener"
+ *   class     string (optional) — custom CSS classes
+ *
+ * Slots: default (the link text/label).
+ *
+ * Accessibility:
+ *   - Underlined by default (`text-decoration: underline`).
+ *   - External links append " (opens in a new tab)" to the screen reader label
+ *     if not already announced.
+ *   - Focus ring from base.css.
+ */
+import '../../styles/components/link-text.css';
+
+interface Props {
+  href: string;
+  external?: boolean;
+  class?: string;
+  [key: string]: any; // Catch all remaining attributes
+}
+
+const { href, external = false, class: className, ...rest } = Astro.props;
+const rel = external ? 'noopener' : undefined;
+const target = external ? '_blank' : undefined;
+---
+
+<a
+  class={`c-link-text ${className || ''}`}
+  href={href}
+  target={target}
+  rel={rel}
+  {...rest}
+>
+  <slot />{external && <span class="u-sr-only"> (opens in a new tab)</span>}
+</a>

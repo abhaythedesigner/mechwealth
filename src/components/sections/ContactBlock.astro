@@ -1,0 +1,213 @@
+---
+/**
+ * ContactBlock — contact details section component (IA §6, Frontend Arch §5).
+ * Composes Card and Icon primitives.
+ * Loads phone, whatsapp, email, and hours details from site.json with a fallback for placeholders.
+ *
+ * Props:
+ *   heading   string (optional)
+ *   intro     string (optional)
+ *   locale    'en' | 'kn' (default 'en')
+ */
+import site from '../../content/shared/site.json';
+import Card from '../primitives/Card.astro';
+import Icon from '../primitives/Icon.astro';
+import Button from '../primitives/Button.astro';
+import Container from '../primitives/Container.astro';
+import Heading from '../primitives/Heading.astro';
+import '../../styles/components/contact-block.css';
+
+interface ContactCardData {
+  channel: string;
+  bestFor: string;
+  detail: string;
+  ctaLabel: string;
+  action: string;
+}
+
+interface Props {
+  heading?: string;
+  intro?: string;
+  locale?: 'en' | 'kn';
+  cards?: ContactCardData[];
+}
+
+const { heading, intro, locale = 'en', cards } = Astro.props;
+
+// Localized UI strings
+const contactStrings = {
+  en: {
+    heading: 'Contact Me Directly',
+    intro: 'Choose whichever contact channel feels easiest. They all connect to me directly.',
+    phoneTitle: 'Call Me',
+    phoneDesc: 'Best for talking through your query directly.',
+    phoneCta: 'Call Now',
+    waTitle: 'WhatsApp',
+    waDesc: 'Best for quick questions and sending document photos.',
+    waCta: 'Chat on WhatsApp',
+    emailTitle: 'Email',
+    emailDesc: 'Best for detailed messages or sending scans.',
+    emailCta: 'Write to Me',
+    hoursTitle: 'Availability',
+    hoursDesc: 'Typical response time: within 1 working day.',
+  },
+  kn: {
+    heading: 'ನನ್ನನ್ನು ನೇರವಾಗಿ ಸಂಪರ್ಕಿಸಿ',
+    intro: 'ನಿಮಗೆ ಸುಲಭವೆನಿಸುವ ಸಂಪರ್ಕ ಮಾರ್ಗವನ್ನು ಆರಿಸಿ. ಇವೆಲ್ಲವೂ ನನ್ನನ್ನು ನೇರವಾಗಿ ತಲುಪಿಸುತ್ತವೆ.',
+    phoneTitle: 'ಕರೆ ಮಾಡಿ',
+    phoneDesc: 'ನೇರವಾಗಿ ಮಾತನಾಡಲು ಉತ್ತಮ ಆಯ್ಕೆ.',
+    phoneCta: 'ಕರೆ ಮಾಡಿ',
+    waTitle: 'WhatsApp',
+    waDesc: 'ತ್ವರಿತ ಪ್ರಶ್ನೆಗಳಿಗೆ ಮತ್ತು ದಾಖಲೆಗಳ ಫೋಟೋಗಳನ್ನು ಕಳುಹಿಸಲು ಸೂಕ್ತ.',
+    waCta: 'ವಾಟ್ಸಾಪ್ ಚಾಟ್',
+    emailTitle: 'ಇಮೇಲ್',
+    emailDesc: 'ವಿವರವಾದ ಸಂದೇಶಗಳು ಅಥವಾ ಸ್ಕ್ಯಾನ್ ಕಳುಹಿಸಲು ಸೂಕ್ತ.',
+    emailCta: 'ಇಮೇಲ್ ಕಳುಹಿಸಿ',
+    hoursTitle: 'ಲಭ್ಯತೆ ಸಮಯ',
+    hoursDesc: 'ಸಾಮಾನ್ಯ ಪ್ರತಿಕ್ರಿಯೆ ಸಮಯ: 1 ಕೆಲಸದ ದಿನದೊಳಗೆ.',
+  },
+};
+
+const labels = contactStrings[locale];
+
+// Safety fallback for email placeholder (PROJECT_UNDERSTANDING §11.3)
+const cleanEmail = site.email.includes('DECISION REQUIRED')
+  ? 'info@mechwealth.in'
+  : site.email;
+
+const phoneAction = `tel:${site.phone}`;
+const waAction = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
+  locale === 'kn' ? 'ನಮಸ್ಕಾರ ಕಿರಣ್‌ಕುಮಾರ್, ನನಗೆ ಸಹಾಯ ಬೇಕು.' : 'Hi Kirankumar, I would like help.'
+)}`;
+const emailAction = `mailto:${cleanEmail}`;
+---
+
+<section class="c-contact-block-section">
+  <Container>
+    <div class="c-contact-block-section__header">
+      <Heading level={2} class="c-contact-block-section__title">
+        {heading || labels.heading}
+      </Heading>
+      {(intro || labels.intro) && (
+        <p class="c-contact-block-section__intro">
+          {intro || labels.intro}
+        </p>
+      )}
+    </div>
+
+    <div class="c-contact-block-section__grid">
+      {
+        cards && cards.length > 0 ? (
+          cards.map((card) => {
+            const chan = card.channel.toLowerCase();
+            let iconName = 'chat';
+            let btnVariant = 'secondary';
+            if (chan.includes('call') || chan.includes('phone') || chan.includes('ಕರೆ')) {
+              iconName = 'phone';
+            } else if (chan.includes('whatsapp') || chan.includes('ವಾಟ್ಸಾಪ್')) {
+              iconName = 'chat';
+              btnVariant = 'whatsapp';
+            } else if (chan.includes('email') || chan.includes('ಇಮೇಲ್')) {
+              iconName = 'mail';
+            } else if (chan.includes('slot') || chan.includes('time') || chan.includes('ಸಮಯ') || chan.includes('ಬುಕ್')) {
+              iconName = 'clock';
+            }
+
+            return (
+              <Card variant="default" class="c-contact-card">
+                <div class="c-contact-card__icon" aria-hidden="true">
+                  <Icon name={iconName as any} size={24} />
+                </div>
+                <Heading level={3} class="c-contact-card__title">
+                  {card.channel}
+                </Heading>
+                <p class="c-contact-card__desc">{card.bestFor}</p>
+                <p class="c-contact-card__value" style="font-size: var(--text-small); font-weight: normal; margin-block-end: var(--space-4); word-break: break-all;">
+                  {card.detail}
+                </p>
+                <div class="c-contact-card__action">
+                  <Button variant={btnVariant as any} href={card.action} fullWidth>
+                    {card.ctaLabel}
+                  </Button>
+                </div>
+              </Card>
+            );
+          })
+        ) : (
+          <>
+            <!-- 1. Phone Card -->
+            <Card variant="default" class="c-contact-card">
+              <div class="c-contact-card__icon" aria-hidden="true">
+                <Icon name="phone" size={24} />
+              </div>
+              <Heading level={3} class="c-contact-card__title">
+                {labels.phoneTitle}
+              </Heading>
+              <p class="c-contact-card__value">{site.phone}</p>
+              <p class="c-contact-card__desc">{labels.phoneDesc}</p>
+              <div class="c-contact-card__action">
+                <Button variant="secondary" href={phoneAction} fullWidth>
+                  {labels.phoneCta}
+                </Button>
+              </div>
+            </Card>
+
+            <!-- 2. WhatsApp Card -->
+            <Card variant="default" class="c-contact-card">
+              <div class="c-contact-card__icon" aria-hidden="true">
+                <Icon name="chat" size={24} />
+              </div>
+              <Heading level={3} class="c-contact-card__title">
+                {labels.waTitle}
+              </Heading>
+              <p class="c-contact-card__value">WhatsApp Chat</p>
+              <p class="c-contact-card__desc">{labels.waDesc}</p>
+              <div class="c-contact-card__action">
+                <Button variant="whatsapp" href={waAction} fullWidth>
+                  <span slot="icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z" />
+                    </svg>
+                  </span>
+                  {labels.waCta}
+                </Button>
+              </div>
+            </Card>
+
+            <!-- 3. Email Card -->
+            <Card variant="default" class="c-contact-card">
+              <div class="c-contact-card__icon" aria-hidden="true">
+                <Icon name="mail" size={24} />
+              </div>
+              <Heading level={3} class="c-contact-card__title">
+                {labels.emailTitle}
+              </Heading>
+              <p class="c-contact-card__value">{cleanEmail}</p>
+              <p class="c-contact-card__desc">{labels.emailDesc}</p>
+              <div class="c-contact-card__action">
+                <Button variant="secondary" href={emailAction} fullWidth>
+                  {labels.emailCta}
+                </Button>
+              </div>
+            </Card>
+
+            <!-- 4. Hours Card -->
+            <Card variant="default" class="c-contact-card">
+              <div class="c-contact-card__icon" aria-hidden="true">
+                <Icon name="clock" size={24} />
+              </div>
+              <Heading level={3} class="c-contact-card__title">
+                {labels.hoursTitle}
+              </Heading>
+              <p class="c-contact-card__value">Mon–Sat, 10 AM – 5 PM</p>
+              <p class="c-contact-card__desc">{labels.hoursDesc}</p>
+              <div class="c-contact-card__hours-detail">
+                <strong>{site.hours}</strong>
+              </div>
+            </Card>
+          </>
+        )
+      }
+    </div>
+  </Container>
+</section>

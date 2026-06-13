@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -c ' *)",
+      "Bash(python3 -m json.tool home.json)",
+      "Bash(rm -rf src/components/common src/components/sections src/components/ui src/i18n src/layouts/PageLayout.astro src/styles/global.css src/styles/variables.css src/styles/typography.css src/styles/components.css src/styles/utilities.css src/pages/*.astro src/pages/kn src/content/kn/*.json)",
+      "Bash(mkdir -p src/components/primitives src/components/sections src/lib src/styles/components src/content/shared src/content/chatbot src/pages/services src/pages/training src/pages/resources/articles src/pages/legal src/pages/kn/services src/pages/kn/training src/pages/kn/resources/articles src/pages/kn/legal)",
+      "Bash(touch src/content/kn/.gitkeep src/styles/components/.gitkeep)",
+      "Bash(npm install *)",
+      "Bash(npx astro *)",
+      "Bash(awk '{printf \"%6.1f KB  %s\\\\n\", $1/1024, $2}')"
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+---
+/**
+ * Contact Page (Kannada) — T1 high-priority target (IA §17, Frontend Arch §6).
+ * Loads its content dynamically from contact.json and renders via ServiceLayout.
+ */
+import { getPage } from '../../lib/content';
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+
+const content = await getPage('kn', 'contact');
+---
+
+<ServiceLayout content={content} />

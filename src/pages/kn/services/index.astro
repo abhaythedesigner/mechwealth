@@ -1,0 +1,38 @@
+---
+/**
+ * Services Hub Page — KN (Phase 8C).
+ * Reuses the BaseLayout shell and the ServiceCards component.
+ * Sourced from kn/home.json to maintain a single source of truth for the services list.
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ServiceCards from '../../../components/sections/ServiceCards.astro';
+import Container from '../../../components/primitives/Container.astro';
+import Heading from '../../../components/primitives/Heading.astro';
+import { getPage } from '../../../lib/content';
+
+const homeContent = await getPage('kn', 'home');
+const serviceCardsSection = homeContent.sections.find((sec: any) => sec.id === 'service-cards');
+
+const seo = {
+  title: 'ಸೇವೆಗಳು | MECHWEALTH',
+  metaDescription: 'ಮ್ಯೂಚುವಲ್ ಫಂಡ್ ವಿತರಣೆ, IIFL ಡಿಮ್ಯಾಟ್ ಖಾತೆಗಳು, ಜೀವ ಮತ್ತು ಆರೋಗ್ಯ ವಿಮೆ, ಹಳೆಯ ಷೇರುಗಳು ಮತ್ತು ಟೆಕ್ನಿಕಲ್ ಅನಾಲಿಸಿಸ್ ತರಬೇತಿ ಸೇವೆಗಳು.',
+  pathname: '/kn/services/',
+};
+---
+
+<BaseLayout seo={seo}>
+  <div style="padding-block: var(--space-12) var(--space-4); background-color: var(--bg-page);">
+    <Container>
+      <Heading level={1} style="margin-block-end: var(--space-2); color: var(--text-heading);">ನಮ್ಮ ಸೇವೆಗಳು</Heading>
+      <p style="font-size: var(--text-body-lg); color: var(--text-secondary); max-width: var(--max-prose); margin: 0;">
+        ನಿಮ್ಮ ಹಣ ನಿರ್ವಹಿಸಲು ನಾನು ಎಂಜಿನಿಯರ್‌ನ ವ್ಯವಸ್ಥಿತ ಆಲೋಚನಾ ವಿಧಾನವನ್ನು ಅನ್ವಯಿಸುತ್ತೇನೆ. ನನ್ನ ಸಮಾಲೋಚನೆ ಪ್ರಕ್ರಿಯೆಯ ಬಗ್ಗೆ ತಿಳಿಯಲು ಕೆಳಗಿನ ಸೇವೆಯನ್ನು ಆರಿಸಿ.
+      </p>
+    </Container>
+  </div>
+  <ServiceCards 
+    heading="" 
+    intro="" 
+    cards={serviceCardsSection?.cards || []} 
+    locale="kn" 
+  />
+</BaseLayout>

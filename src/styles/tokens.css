@@ -1,0 +1,111 @@
+/* MECHWEALTH — Design tokens
+ * Design Token Specification v1 mapped 1:1 to CSS custom properties (Frontend Arch §18).
+ * This file contains TOKENS ONLY — no selectors, no styling rules. Raw hex anywhere
+ * outside this file is a code-review failure.
+ */
+:root {
+  /* ---- §1 Core color palette ---- */
+  --color-navy-900: #122b36; /* Ink Navy — footer bg, hero overlays */
+  --color-navy-700: #1f4e5f; /* Blueprint Navy — PRIMARY brand */
+  --color-navy-500: #3a7186; /* Slate Blue — secondary UI, hover */
+  --color-navy-100: #dce8ed; /* Blueprint Tint — section bands */
+  --color-amber-600: #b97a1e; /* Deep Amber — borders, focus rings */
+  --color-amber-500: #e8a13d; /* Signal Amber — CTA fill ONLY (never text on light) */
+  --color-amber-100: #fff6e3; /* Sand — disclaimer/notice panel bg */
+  --color-green-600: #2f7a5b; /* Steady Green — success, verified badges */
+  --color-green-wa: #1faf5f; /* WhatsApp Green — WhatsApp buttons ONLY */
+  --color-ink-900: #1c2b33; /* Ink — primary body text */
+  --color-ink-600: #4a5c66; /* Ink Soft — secondary text */
+  --color-line-300: #d8e0e4; /* Hairline — borders, rule-lines */
+  --color-paper-50: #faf8f4; /* Warm Paper — default page bg */
+  --color-surface-0: #ffffff; /* Surface — cards, fields, tables */
+  --color-error-600: #b3261e; /* Error Red — form errors ONLY */
+
+  /* ---- §2 Semantic layer (theme = this mapping; dark mode later = remap only, §15) ---- */
+  --bg-page: var(--color-paper-50);
+  --bg-surface: var(--color-surface-0);
+  --bg-band: var(--color-navy-100);
+  --bg-inverse: var(--color-navy-900);
+  --bg-notice: var(--color-amber-100); /* always with 3px left border --color-amber-600 */
+  --text-primary: var(--color-ink-900);
+  --text-secondary: var(--color-ink-600);
+  --text-heading: var(--color-navy-700);
+  --text-inverse: #f4f7f8;
+  --text-link: var(--color-navy-700); /* always underlined in body copy */
+  --action-primary-bg: var(--color-amber-500);
+  --action-primary-text: var(--color-ink-900);
+  --action-secondary-border: var(--color-navy-700);
+  --action-secondary-text: var(--color-navy-700);
+  --action-whatsapp-bg: var(--color-green-wa); /* white icon + ink label beside (contrast rule §14) */
+  --state-focus-outline: 2px solid var(--color-amber-600); /* + 2px offset, all interactive elements */
+  --state-focus-offset: 2px;
+  --state-success: var(--color-green-600);
+  --state-error: var(--color-error-600);
+  --state-disabled-bg: var(--color-line-300);
+  --state-disabled-text: var(--color-ink-600);
+
+  /* ---- §1 Blueprint motif ---- */
+  --motif-grid-color: rgba(31, 78, 95, 0.06); /* navy.700 @ 6% — hero/section bg only, never behind body text */
+  --motif-grid-size: 24px;
+  --motif-rule-tick: var(--color-amber-500); /* 4px tick at left end of 1px hairline rules */
+
+  /* ---- §3–4 Typography ---- */
+  --font-body: 'Noto Sans', 'Noto Sans Kannada', system-ui, sans-serif; /* Devanagari added in Hindi phase */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --letter-spacing-display: -0.01em; /* Latin only — never negative-track Kannada */
+  --letter-spacing-label: 0.06em;
+  --line-height-display: 1.2; /* :lang(kn) overrides to 1.35 in base.css */
+  --line-height-h2: 1.25; /* :lang(kn) 1.4 */
+  --line-height-h3: 1.3;
+  --line-height-h4: 1.4;
+  --line-height-body: 1.65;
+
+  /* ---- §5 Font scale (mobile values; md/lg overridden in base.css per spec table) ---- */
+  --text-display: 28px; /* 34 @md, 40 @lg */
+  --text-h2: 23px; /* 27 @md, 31 @lg */
+  --text-h3: 19px; /* 21 @md, 24 @lg */
+  --text-h4: 17px; /* 18 @md, 19 @lg */
+  --text-body: 16px; /* 17 @lg; +1px optical compensation in :lang(kn) */
+  --text-body-lg: 18px; /* 19 @md, 20 @lg */
+  --text-small: 14px; /* floor for legal/disclaimer text */
+  --text-caption: 13px; /* absolute floor — nothing below 13px anywhere */
+
+  /* ---- §6 Spacing (4px base) ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --touch-target-min: 44px; /* with ≥8px between adjacent targets */
+
+  /* ---- §7 Radius ---- */
+  --radius-sm: 4px; /* inputs, tags, table cells */
+  --radius-md: 8px; /* cards, panels, disclaimers */
+  --radius-lg: 12px; /* feature cards, modals, chatbot — max on containers */
+  --radius-pill: 999px; /* buttons, FAB, badges */
+
+  /* ---- §8 Shadows (ink-navy derived, never pure black; prefer 1px hairline border) ---- */
+  --shadow-1: 0 1px 2px rgba(18, 43, 54, 0.06);
+  --shadow-2: 0 2px 8px rgba(18, 43, 54, 0.1);
+  --shadow-3: 0 8px 24px rgba(18, 43, 54, 0.16);
+
+  /* ---- §9 Grid ---- */
+  --max-content: 1200px;
+  --max-prose: 720px; /* ≈70ch — critical for readability and Kannada line lengths */
+  --gutter: 16px; /* 24px @md+ */
+  --page-margin: 16px; /* 32px @md, auto-center @lg */
+
+  /* §10 Breakpoints (reference only — media queries can't read custom properties):
+     base 0 (design at 360px) | sm 640px | md 768px | lg 1024px | xl 1280px */
+
+  color-scheme: light; /* §15 — light theme only at launch */
+}

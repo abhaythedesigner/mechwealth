@@ -1,0 +1,82 @@
+/* c-btn — Button primitive (Token Spec §1–2, §7, §16.1) */
+.c-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--touch-target-min);
+  padding: var(--space-3) var(--space-6);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-weight: var(--font-weight-medium);
+  text-decoration: none; /* buttons are not body links — affordance comes from the pill */
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.c-btn--full {
+  display: flex;
+  width: 100%;
+}
+
+/* Primary: amber fill + ink text — ≈6.7:1, AA (Token Spec §14). Amber is fill-only, never text. */
+.c-btn--primary {
+  background-color: var(--action-primary-bg);
+  color: var(--action-primary-text);
+}
+
+.c-btn--primary:hover {
+  background-color: var(--color-amber-600);
+  color: var(--text-inverse);
+}
+
+/* Secondary: navy outline, transparent fill. */
+.c-btn--secondary {
+  background-color: transparent;
+  border-color: var(--action-secondary-border);
+  color: var(--action-secondary-text);
+}
+
+.c-btn--secondary:hover {
+  background-color: var(--color-navy-700);
+  color: var(--text-inverse);
+}
+
+/* WhatsApp: light chip, green border, ink label; green is reserved for the icon coin
+ * (white icon on green = logo exemption; white *text* on green is prohibited). */
+.c-btn--whatsapp {
+  background-color: var(--bg-surface);
+  border-color: var(--action-whatsapp-bg);
+  color: var(--text-primary);
+}
+
+.c-btn--whatsapp:hover {
+  background-color: var(--color-paper-50);
+}
+
+.c-btn--whatsapp .c-btn__icon {
+  background-color: var(--action-whatsapp-bg);
+  color: #ffffff; /* logo exemption surface — the one place white-on-green is allowed */
+}
+
+.c-btn__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-6);
+  height: var(--space-6);
+  border-radius: var(--radius-pill);
+  flex-shrink: 0;
+}
+
+.c-btn__icon :where(svg) {
+  width: var(--space-4);
+  height: var(--space-4);
+}
+
+.c-btn:disabled {
+  background-color: var(--state-disabled-bg);
+  border-color: transparent;
+  color: var(--state-disabled-text);
+  cursor: not-allowed;
+}

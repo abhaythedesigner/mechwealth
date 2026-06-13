@@ -1,0 +1,60 @@
+---
+/**
+ * Input — labeled text field primitive (Token Spec §16.5: short, labeled, forgiving).
+ *
+ * Variants: none — one field style sitewide; `type` covers text/tel/email.
+ *
+ * Props:
+ *   label        string (required) — ALWAYS visible above the field; placeholder-as-label
+ *                is prohibited (Token Spec §14)
+ *   name         string (required) — also used as the field id
+ *   type         'text' | 'tel' | 'email'   (default 'text')
+ *   required     boolean — adds required + visible marker (not color-only)
+ *   autocomplete string — set 'name'/'tel'/'email' etc. (WCAG 1.3.5 identify-input-purpose)
+ *   hint         string — helper text below label
+ *   error        string — inline validation message: error.600 + TEXT, never color alone;
+ *                wires aria-invalid + aria-describedby
+ *   value        string — pre-filled value
+ *
+ * Accessibility: explicit <label for>; hint/error tied via aria-describedby; 44px min
+ * height from base.css; error message is in a live region so client-side validation
+ * (Phase 6) announces without re-focus. Works fully without JS (native validation).
+ */
+import '../../styles/components/field.css';
+
+interface Props {
+  label: string;
+  name: string;
+  type?: 'text' | 'tel' | 'email';
+  required?: boolean;
+  autocomplete?: string;
+  hint?: string;
+  error?: string;
+  value?: string;
+}
+
+const { label, name, type = 'text', required = false, autocomplete, hint, error, value } = Astro.props;
+const hintId = hint ? `${name}-hint` : undefined;
+const errorId = error ? `${name}-error` : undefined;
+const describedBy = [hintId, errorId].filter(Boolean).join(' ') || undefined;
+---
+
+<div class="c-field">
+  <label class="c-field__label" for={name}>
+    {label}
+    {required && <span class="c-field__required" aria-hidden="true">*</span>}
+  </label>
+  {hint && <p class="c-field__hint" id={hintId}>{hint}</p>}
+  <input
+    class="c-field__control"
+    id={name}
+    name={name}
+    type={type}
+    required={required}
+    autocomplete={autocomplete}
+    value={value}
+    aria-invalid={error ? 'true' : undefined}
+    aria-describedby={describedBy}
+  />
+  <p class="c-field__error" id={errorId} aria-live="polite">{error}</p>
+</div>

@@ -1,0 +1,87 @@
+/* c-field — shared form-field pattern: Input, Select, Textarea, Checkbox
+ * (Token Spec §16.5; §14 label/error rules). One style sitewide. */
+.c-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.c-field__label {
+  color: var(--text-primary); /* labels read as content, not as captions */
+  font-weight: var(--font-weight-medium);
+}
+
+.c-field__required {
+  color: var(--state-error);
+  margin-inline-start: var(--space-1);
+  /* aria-hidden: `required` on the control is the programmatic signal */
+}
+
+.c-field__hint {
+  font-size: var(--text-small);
+  color: var(--text-secondary);
+}
+
+.c-field__control {
+  /* base.css provides surface/border/radius/44px; refinements here */
+  border: 1px solid var(--color-line-300);
+}
+
+.c-field__control:hover {
+  border-color: var(--color-navy-500);
+}
+
+.c-field__control[aria-invalid='true'] {
+  border-color: var(--state-error);
+  border-width: 2px;
+}
+
+.c-field__control--select {
+  appearance: none;
+  /* CSS-only decorative chevron — token line color, no image request */
+  background-image: linear-gradient(45deg, transparent 49%, var(--color-ink-600) 51%),
+    linear-gradient(135deg, var(--color-ink-600) 49%, transparent 51%);
+  background-position: calc(100% - var(--space-5)) 55%, calc(100% - var(--space-4)) 55%;
+  background-size: var(--space-1) var(--space-1);
+  background-repeat: no-repeat;
+  padding-inline-end: var(--space-10);
+}
+
+.c-field__control--textarea {
+  resize: vertical;
+  min-height: calc(var(--touch-target-min) * 2);
+}
+
+/* Error message: red + text, never color alone; empty <p> collapses. */
+.c-field__error {
+  font-size: var(--text-small);
+  font-weight: var(--font-weight-medium);
+  color: var(--state-error);
+}
+
+.c-field__error:empty {
+  display: none;
+}
+
+/* Checkbox row: box + label aligned, full row clickable, ≥44px target. */
+.c-field__checkrow {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-height: var(--touch-target-min);
+}
+
+.c-field__checkbox {
+  margin-block-start: var(--space-1);
+  accent-color: var(--color-navy-700);
+  flex-shrink: 0;
+}
+
+.c-field__checklabel {
+  color: var(--text-primary);
+  font-size: var(--text-small);
+  font-weight: var(--font-weight-regular);
+  line-height: 1.5;
+  /* full label is the click target */
+  cursor: pointer;
+}

@@ -1,0 +1,37 @@
+---
+/**
+ * Card — surface container primitive.
+ *
+ * Variants:
+ *   default     — surface bg, hairline border (border preferred over shadow, Token Spec §8)
+ *   raised      — adds shadow.1 at rest
+ *   interactive — raised + hover lift to shadow.2; use when the card wraps exactly one link
+ *
+ * Props:
+ *   as       'div' | 'article' | 'li'   (default 'div') — semantic element
+ *   variant  'default' | 'raised' | 'interactive'
+ *
+ * Slots: default.
+ *
+ * Accessibility: purely presentational — interactivity belongs to the link/button
+ * INSIDE the card, never the card element itself (no tabindex, no click handlers).
+ * The interactive variant only styles hover/focus-within; keyboard users get the
+ * same affordance via :focus-within.
+ *
+ * Usage: one primary action per card max (Token Spec §16.1). Section components
+ * (ServiceCards etc.) compose this; Card knows nothing about content.
+ */
+import '../../styles/components/card.css';
+
+interface Props {
+  as?: 'div' | 'article' | 'li';
+  variant?: 'default' | 'raised' | 'interactive';
+}
+
+const { as: Tag = 'div', variant = 'default' } = Astro.props;
+const classes = ['c-card', variant !== 'default' && `c-card--${variant}`].filter(Boolean).join(' ');
+---
+
+<Tag class={classes}>
+  <slot />
+</Tag>

@@ -1,0 +1,27 @@
+{
+  "_comment": "Single source of truth for NAP, credentials, and site constants (Frontend Arch §3). Consumed by SiteFooter, ContactBlock, and LocalBusiness schema. NAP must match Google Business Profile exactly (IA §15).",
+  "name": "MECHWEALTH",
+  "tagline": "Engineering Precision. Wealth Outcomes.",
+  "founder": "Kirankumar K",
+  "address": {
+    "street": "[full street address — launch blocker #5]",
+    "city": "Vijayapura",
+    "state": "Karnataka",
+    "pin": "[PIN — launch blocker #5]",
+    "country": "IN"
+  },
+  "phone": "8660765416",
+  "whatsapp": "918660765416",
+  "email": "[DECISION REQUIRED: mechwealth26@gmail.com vs info@mechwealth.in — PROJECT_UNDERSTANDING §11.3]",
+  "hours": "Monday–Saturday, 10 AM – 5 PM IST",
+  "credentials": {
+    "amfiArn": "ARN-195327",
+    "iiflApId": "[to be added]",
+    "irdaiPospNo": "[to be added]",
+    "iciciAgentCode": "[to be added]",
+    "iiflSebiRegNo": "[insert IIFL's registration number]"
+  },
+  "credentialsStrip": "AMFI ARN-195327 | IIFL Authorised Person ID [to be added] | IRDAI POSP No. [to be added] | ICICI Prudential Life Agent Code [to be added]",
+  "riskLine": "Mutual fund investments are subject to market risks. Read all scheme-related documents carefully before investing.",
+  "solicitationLine": "Insurance is the subject matter of solicitation."
+}

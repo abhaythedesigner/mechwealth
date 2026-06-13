@@ -1,0 +1,150 @@
+/* c-fab — WhatsAppFAB component (Token Spec §1–2, §7–8, §16.6, IA §6) */
+.c-fab {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 90;
+  display: block;
+}
+
+/* Floating Trigger Button */
+.c-fab__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-navy-700);
+  color: var(--text-inverse);
+  border: 0;
+  cursor: pointer;
+  box-shadow: var(--shadow-3);
+  transition: background-color 150ms ease, transform 150ms ease;
+  min-height: var(--touch-target-min);
+  min-width: var(--touch-target-min);
+}
+
+.c-fab__trigger:hover {
+  background-color: var(--color-navy-500);
+  transform: scale(1.05);
+}
+
+.c-fab__trigger:focus-visible {
+  outline: var(--state-focus-outline);
+  outline-offset: var(--state-focus-offset);
+}
+
+.c-fab__trigger-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 24px;
+  height: 24px;
+}
+
+.icon-fab-closed {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+.icon-fab-opened {
+  display: none;
+  width: 24px;
+  height: 24px;
+}
+
+/* Swap icons on expand */
+.c-fab__trigger[aria-expanded='true'] .icon-fab-closed {
+  display: none;
+}
+
+.c-fab__trigger[aria-expanded='true'] .icon-fab-opened {
+  display: block;
+}
+
+/* Expanded Actions Menu */
+.c-fab__menu {
+  position: absolute;
+  bottom: 68px;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-3);
+  opacity: 0;
+  transform: translateY(10px) scale(0.95);
+  transition: opacity 150ms ease, transform 150ms ease;
+  pointer-events: none;
+}
+
+.c-fab__menu.is-visible {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+/* Action button items */
+.c-fab__action {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--color-line-300);
+  border-radius: var(--radius-pill);
+  padding: var(--space-2) var(--space-4) var(--space-2) var(--space-2);
+  text-decoration: none;
+  box-shadow: var(--shadow-2);
+  cursor: pointer;
+  color: var(--text-primary);
+  transition: transform 120ms ease, box-shadow 120ms ease;
+  white-space: nowrap;
+}
+
+.c-fab__action:hover {
+  transform: translateX(-4px);
+  box-shadow: var(--shadow-3);
+}
+
+.c-fab__action:focus-visible {
+  outline: var(--state-focus-outline);
+  outline-offset: var(--state-focus-offset);
+}
+
+/* Circular Icon Wrappers inside menu actions */
+.c-fab__action-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-pill);
+  flex-shrink: 0;
+}
+
+/* WhatsApp action styling (white icon on green background) */
+.c-fab__action--whatsapp .c-fab__action-icon {
+  background-color: var(--color-green-wa);
+  color: #ffffff; /* logo exemption surface */
+}
+
+/* Chatbot action styling */
+.c-fab__action--chatbot .c-fab__action-icon {
+  background-color: var(--color-navy-100);
+  color: var(--color-navy-700);
+}
+
+.c-fab__action-label {
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  font-weight: var(--font-weight-medium);
+}
+
+@media (max-width: 767px) {
+  .c-fab {
+    bottom: 16px;
+    right: 16px;
+  }
+}

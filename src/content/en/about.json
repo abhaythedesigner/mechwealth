@@ -1,0 +1,115 @@
+{
+  "page": {
+    "id": "about",
+    "lang": "en",
+    "urlSlug": "/about/",
+    "template": "Interior",
+    "breadcrumb": ["Home", "About"],
+    "source": "2_About_CORRECTED.docx"
+  },
+  "seo": {
+    "title": "About Kirankumar K | MECHWEALTH, Vijayapura",
+    "metaDescription": "Meet Kirankumar K – AMFI-registered mutual fund distributor, insurance agent, and stock market trainer in Vijayapura, Karnataka. Honest, simple guidance.",
+    "targetKeyword": "financial services Vijayapura"
+  },
+  "hero": {
+    "headline": "About Me: An Engineer Who Helps You Manage Money",
+    "intro": [
+      "Hello! I am Kirankumar K, founder of MECHWEALTH, based in Vijayapura, Karnataka. I hold an MTech in Mechanical Engineering from VTU, Belagavi. I do not practice engineering today – but I use the engineer's way of thinking every day: study the facts, follow a clear process, and build things that last. I apply that same discipline to help families with insurance, mutual fund investing, demat accounts, and stock market education.",
+      "In simple words: I help you put your money in order, step by step, without confusing jargon and without sales pressure."
+    ]
+  },
+  "sections": [
+    {
+      "id": "registrations",
+      "type": "table",
+      "heading": "What I Am Registered To Do",
+      "intro": "Every service I offer is backed by an official registration. Here is what each one means for you, in plain language:",
+      "columns": ["My Role", "Registration", "What it means for you"],
+      "rows": [
+        [
+          "Mutual Fund Distributor (MFD)",
+          "AMFI ARN-195327",
+          "I can help you choose suitable mutual fund categories and complete your investments. I am paid commission by the fund companies; you pay me nothing extra."
+        ],
+        [
+          "Authorised Person, IIFL Capital Services Ltd",
+          "AP ID: [to be added]",
+          "I help you open and operate a demat and trading account with IIFL, a SEBI-registered broker."
+        ],
+        [
+          "Life Insurance Agent, ICICI Prudential Life",
+          "Agent code: [to be added]",
+          "I can offer ICICI Prudential life insurance policies and support you at claim time."
+        ],
+        [
+          "POSP, RenewBuy Insurance Broker",
+          "IRDAI POSP no.: [to be added]",
+          "I can offer health and general insurance plans from multiple insurers through RenewBuy."
+        ],
+        [
+          "Stock Market Trainer",
+          "MECHWEALTH Trading Academy",
+          "I teach technical analysis as a paid educational course. This is teaching, not stock tips."
+        ]
+      ]
+    },
+    {
+      "id": "approach",
+      "type": "bulletList",
+      "heading": "How an Engineer Approaches Your Money",
+      "items": [
+        "Understand first. I ask about your income, family, goals, and worries before suggesting anything.",
+        "Follow a process. Risk profile, goal mapping, product category, paperwork, review – the same clear steps every time.",
+        "Decide on facts, not emotions. No “hot tips”, no panic, no hype.",
+        "Plan for years, not days. Retirement, children's education, and family protection are long projects – I treat them that way."
+      ]
+    },
+    {
+      "id": "never-do",
+      "type": "bulletList",
+      "heading": "What I Will Never Do",
+      "items": [
+        "Promise returns or profits – nobody can honestly do that.",
+        "Push a product because it pays a higher commission.",
+        "Give one-size-fits-all answers.",
+        "Pretend education is the same as investment advice."
+      ]
+    },
+    {
+      "id": "reach-me",
+      "type": "richText",
+      "heading": "Where and When You Can Reach Me",
+      "paragraphs": [
+        "Office: Vijayapura, Karnataka. Online consultations available across India. Hours: Monday to Saturday, 10 AM to 5 PM IST.",
+        "Phone / WhatsApp: 8660765416 | Email: mechwealth26@gmail.com",
+        "First consultation is free, with no obligation. Tell me your situation; I will tell you honestly what I can and cannot help with."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Do I pay you a fee for mutual fund or insurance help?",
+      "answer": "No. I am paid commission by the fund house or insurer as per regulations. You pay the same as you would anywhere; my guidance and after-sales support come at no extra cost to you."
+    },
+    {
+      "question": "Are you an investment advisor?",
+      "answer": "No. I am a distributor and agent. I help you understand products and complete transactions suitable for your goals. For detailed financial planning, a SEBI-registered Investment Advisor is the right professional."
+    },
+    {
+      "question": "Can you help me if I live outside Vijayapura?",
+      "answer": "Yes. Everything – account opening, mutual fund investing, insurance, and training – can be done online from anywhere in India."
+    }
+  ],
+  "disclosures": {
+    "heading": "Important Disclosures",
+    "type": "notice",
+    "text": "Please note: I am NOT a SEBI-registered Investment Advisor (RIA) or Research Analyst (RA). I am a mutual fund distributor and insurance agent, and I earn commission from product companies as per regulations. All stock market training is for educational purposes only. Mutual fund and market investments are subject to market risks – please read all scheme-related documents carefully. I hold an MTech degree but do not provide engineering services. Full details are on our Disclaimer page.",
+    "disclaimerLink": "/legal/disclaimer/"
+  },
+  "cta": {
+    "primary": { "label": "Contact Me", "action": "/contact/" },
+    "secondary": { "label": "WhatsApp Me", "action": "https://wa.me/918660765416" },
+    "tertiary": { "label": "Explore services", "action": "/services/" }
+  }
+}

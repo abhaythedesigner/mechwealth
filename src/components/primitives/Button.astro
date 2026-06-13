@@ -1,0 +1,65 @@
+---
+/**
+ * Button — the only action primitive (Token Spec §16.1).
+ *
+ * Renders an <a> when `href` is given, otherwise a <button>. Identical visuals either way.
+ *
+ * Variants:
+ *   primary   — Signal Amber fill, ink text, pill. THE one amber action per screen.
+ *   secondary — outline Blueprint Navy, transparent fill.
+ *   whatsapp  — light chip + WhatsApp-green border; icon slot renders white-on-green
+ *               (logo exemption), label stays ink (white-on-green text fails AA, Token Spec §14).
+ *
+ * Props:
+ *   variant   'primary' | 'secondary' | 'whatsapp'   (default 'primary')
+ *   href      string — renders as link (use for tel:, wa.me, mailto:, paths)
+ *   type      'button' | 'submit'                    (default 'button'; <button> only)
+ *   fullWidth boolean — stretch to container (mobile form actions)
+ *   disabled  boolean — <button> only; links are never "disabled", omit them instead
+ *
+ * Slots: default (label — required, never icon-only), icon (optional, decorative SVG).
+ *
+ * Accessibility: 44px min target with pill radius; focus ring from base.css; label is
+ * real text (icon is aria-hidden by convention — meaningful icons need their own label);
+ * external links get rel="noopener" automatically when target="_blank" is passed through.
+ *
+ * Usage rules (enforced by review, not code): never two primary buttons side by side;
+ * whatsapp variant only for wa.me actions (IA §8, Token Spec §2 hard rules).
+ */
+import '../../styles/components/button.css';
+
+interface Props {
+  variant?: 'primary' | 'secondary' | 'whatsapp';
+  href?: string;
+  type?: 'button' | 'submit';
+  fullWidth?: boolean;
+  disabled?: boolean;
+  target?: string;
+}
+
+const { variant = 'primary', href, type = 'button', fullWidth = false, disabled = false, target } = Astro.props;
+const classes = ['c-btn', `c-btn--${variant}`, fullWidth && 'c-btn--full'].filter(Boolean).join(' ');
+const rel = target === '_blank' ? 'noopener' : undefined;
+---
+
+{
+  href ? (
+    <a class={classes} href={href} target={target} rel={rel}>
+      {Astro.slots.has('icon') && (
+        <span class="c-btn__icon" aria-hidden="true">
+          <slot name="icon" />
+        </span>
+      )}
+      <slot />
+    </a>
+  ) : (
+    <button class={classes} type={type} disabled={disabled}>
+      {Astro.slots.has('icon') && (
+        <span class="c-btn__icon" aria-hidden="true">
+          <slot name="icon" />
+        </span>
+      )}
+      <slot />
+    </button>
+  )
+}

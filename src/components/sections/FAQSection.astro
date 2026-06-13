@@ -1,0 +1,48 @@
+---
+/**
+ * FAQSection — FAQ component with accordion items and schema injection (IA §15, Frontend Arch §5).
+ * Composes AccordionItem primitive.
+ * Enforces single-sourcing by generating the FAQPage schema from the same faqs array.
+ *
+ * Props:
+ *   heading   string (optional)
+ *   faqs      { question: string; answer: string }[] (required)
+ */
+import AccordionItem from '../primitives/AccordionItem.astro';
+import Container from '../primitives/Container.astro';
+import Heading from '../primitives/Heading.astro';
+import '../../styles/components/faq-section.css';
+
+interface FAQ {
+  question: string;
+  answer: string;
+}
+
+interface Props {
+  heading?: string;
+  faqs: FAQ[];
+}
+
+const { heading = 'Frequently Asked Questions', faqs = [] } = Astro.props;
+
+// FAQPage JSON-LD schema is injected by ServiceLayout via schema.ts faqPage()
+// to ensure inLanguage is set correctly. No duplicate schema here.
+---
+
+{
+  faqs.length > 0 && (
+    <section class="c-faq-section">
+      <Container>
+        {heading && <Heading level={2} class="c-faq-section__heading">{heading}</Heading>}
+        
+        <div class="c-faq-section__list">
+          {faqs.map((faq) => (
+            <AccordionItem question={faq.question}>
+              {faq.answer}
+            </AccordionItem>
+          ))}
+        </div>
+      </Container>
+    </section>
+  )
+}

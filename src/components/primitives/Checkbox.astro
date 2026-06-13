@@ -1,0 +1,48 @@
+---
+/**
+ * Checkbox — single checkbox with adjacent label (the consent pattern).
+ *
+ * Built for the one consent checkbox per form (Token Spec §16.5): UNCHECKED by
+ * default always (DPDP posture — pre-ticked consent is not consent), plain-language
+ * label, may contain a link (e.g. to the Privacy Policy).
+ *
+ * Props:
+ *   name      string (required) — also the field id
+ *   required  boolean
+ *   error     string — error.600 + text below the row
+ *
+ * Slots: default (the label text — translated, may contain inline links).
+ *
+ * Accessibility: real <input type=checkbox> + <label for> (native keyboard:
+ * space toggles); 20px box with the full label row as a generous click target;
+ * never `checked` by default by design — the prop deliberately does not exist.
+ */
+import '../../styles/components/field.css';
+
+interface Props {
+  name: string;
+  required?: boolean;
+  error?: string;
+}
+
+const { name, required = false, error } = Astro.props;
+const errorId = error ? `${name}-error` : undefined;
+---
+
+<div class="c-field c-field--checkbox">
+  <div class="c-field__checkrow">
+    <input
+      class="c-field__checkbox"
+      type="checkbox"
+      id={name}
+      name={name}
+      required={required}
+      aria-invalid={error ? 'true' : undefined}
+      aria-describedby={errorId}
+    />
+    <label class="c-field__checklabel" for={name}>
+      <slot />
+    </label>
+  </div>
+  <p class="c-field__error" id={errorId} aria-live="polite">{error}</p>
+</div>

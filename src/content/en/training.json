@@ -1,0 +1,153 @@
+{
+  "page": {
+    "id": "training",
+    "lang": "en",
+    "urlSlug": "/training/technical-analysis-course/",
+    "template": "Training",
+    "breadcrumb": ["Home", "Training"],
+    "source": "8_Technical_Analysis_Training_CORRECTED.docx",
+    "complianceNote": "Profit testimonials removed (only learning-experience testimonials with written consent may be added later). Fake strike-through pricing removed – one honest price per course. “Personal portfolio review” and “daily trade reviews” removed from mentorship to keep it clearly educational. Schedule placeholders fixed."
+  },
+  "seo": {
+    "title": "Stock Market Technical Analysis Course | English & Kannada",
+    "metaDescription": "Learn to read stock charts step by step – candlesticks, trends, indicators, and risk management. Live online classes in English and Kannada. Education only.",
+    "targetKeyword": "technical analysis course in Kannada"
+  },
+  "hero": {
+    "headline": "Learn to Read Stock Charts – Step by Step, in Plain Language",
+    "noticeFirst": {
+      "type": "notice",
+      "text": "EDUCATION ONLY – PLEASE READ. I am NOT a SEBI-registered Investment Advisor or Research Analyst. These courses teach chart-reading skills; they do not provide stock tips, buy/sell calls, or investment advice. Trading involves substantial risk of loss – you can lose your capital. No course can guarantee trading profits, and past market patterns do not predict future results. You alone are responsible for your trading decisions."
+    },
+    "intro": [
+      "Most people lose money in trading because they act on tips, rumours, and emotions. Technical analysis is the skill of reading price charts to understand what buyers and sellers are doing – so your decisions are based on a method, not a guess. At MECHWEALTH Trading Academy, I teach this skill the way an engineer would: from first principles, one concept at a time, with practice.",
+      "Classes are live online, in English and Kannada, with recordings provided. No prior knowledge needed for the beginner level."
+    ]
+  },
+  "sections": [
+    {
+      "id": "outcomes",
+      "type": "bulletList",
+      "heading": "What You Will Be Able to Do After the Course",
+      "items": [
+        "Read candlestick charts and recognise common patterns",
+        "Identify trends, support, and resistance levels on any chart",
+        "Use standard indicators (moving averages, RSI, MACD) and understand what they do and do not tell you",
+        "Apply risk management: position sizing, stop-losses, and risk-reward thinking",
+        "Build the discipline to follow a written trading plan instead of emotions"
+      ],
+      "outro": "Notice what is NOT on this list: “make guaranteed profits.” Honest education starts with honest promises."
+    },
+    {
+      "id": "courses-fees",
+      "type": "table",
+      "heading": "Courses & Fees (Transparent, No Fake Discounts)",
+      "columns": ["Course", "Duration & format", "Fee (incl. recordings & certificate)"],
+      "rows": [
+        [
+          "Beginner – Chart Reading Foundations",
+          "4 weeks, live online (Mon/Wed/Fri evenings), ~18 hours, batch of max 30",
+          "₹9,999"
+        ],
+        [
+          "Intermediate – Indicators & Strategies",
+          "6 weeks, live online (Mon/Wed/Fri evenings), ~19 hours, batch of max 25. Prerequisite: beginner level knowledge",
+          "₹16,999"
+        ],
+        [
+          "Advanced – Options Concepts & Risk Management",
+          "8 weeks, live online (Tue/Thu/Sat), ~25 hours, batch of max 20. Prerequisite: intermediate level",
+          "₹27,999"
+        ],
+        [
+          "Weekend Crash Course",
+          "2 days (Sat + Sun, 10 AM–6 PM), ~14 intensive hours",
+          "₹4,999"
+        ],
+        [
+          "One-on-One Mentorship",
+          "3 months, 12 private 1-hour sessions + practice assignments with feedback",
+          "₹49,999"
+        ]
+      ],
+      "outro": "Early-bird and group discounts, when offered, are announced with real dates and apply against these standard fees. Refund policy: full refund if you withdraw before the second class of a batch – details on our Refund Policy page."
+    },
+    {
+      "id": "syllabus",
+      "type": "subSections",
+      "heading": "What Each Level Covers",
+      "subSections": [
+        {
+          "heading": "Beginner",
+          "text": "Stock market basics, how exchanges work, candlestick patterns, support and resistance, trendlines, basic chart patterns, and volume – the complete foundation."
+        },
+        {
+          "heading": "Intermediate",
+          "text": "Moving averages and crossovers, RSI, MACD, Bollinger Bands, Fibonacci retracement, and multi-timeframe analysis – turning concepts into a structured method."
+        },
+        {
+          "heading": "Advanced",
+          "text": "Options fundamentals (calls, puts, option chains), the Greeks explained conceptually, common option strategies, position sizing, trading psychology, and live chart-reading practice sessions (educational demonstrations, not trade recommendations)."
+        }
+      ]
+    },
+    {
+      "id": "trainer",
+      "type": "richText",
+      "heading": "About Your Trainer",
+      "paragraphs": [
+        "Kirankumar K, MTech (Mechanical Engineering), brings an engineer's structured approach to teaching markets. He is an AMFI-registered Mutual Fund Distributor and an Authorised Person with IIFL Capital Services Ltd, which grounds the teaching in real platform experience."
+      ]
+    },
+    {
+      "id": "how-to-join",
+      "type": "steps",
+      "heading": "How to Join",
+      "items": [
+        "Book a free 15-minute call on 8660765416 – I will honestly tell you which level fits you (or whether you should start with free resources first).",
+        "Enrol and pay securely online (UPI, cards, net banking).",
+        "Get access – joining details, materials, and the batch group are shared before your first class."
+      ]
+    },
+    {
+      "id": "free-resources",
+      "type": "bulletList",
+      "heading": "Free Starter Resources",
+      "items": [
+        "Beginner's guide to candlestick patterns (PDF download)",
+        "Free introductory webinar: “What charts can and cannot tell you”",
+        "Blog articles on market basics"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Will this course make me profitable?",
+      "answer": "No honest teacher can promise that, and I won't. The course gives you skills and a method. Profitability depends on practice, discipline, market conditions, and risk management – and losses are always possible."
+    },
+    {
+      "question": "Do you give stock tips in the WhatsApp group?",
+      "answer": "No, never. The group is for doubts and learning discussions only. If anyone asks for tips, they will be pointed back to this rule."
+    },
+    {
+      "question": "I know nothing about the stock market. Can I join?",
+      "answer": "Yes – the beginner course and the weekend crash course assume zero prior knowledge and are taught in simple English and Kannada."
+    },
+    {
+      "question": "Do I need a demat account for the course?",
+      "answer": "Not to learn. If you later decide to open one, I can help with that separately as an IIFL Authorised Person – but it is never a condition of the course."
+    }
+  ],
+  "disclosures": {
+    "heading": "Important Disclosures (Repeated, Because They Matter)",
+    "type": "notice",
+    "text": "All MECHWEALTH Trading Academy programs are for educational purposes only. I am NOT a SEBI-registered Investment Advisor (RIA) or Research Analyst (RA). No stock tips, signals, or buy/sell recommendations are provided in any course, group, or mentorship. Trading and investing in securities involve substantial risk of loss. Completion of a course does not guarantee trading success. Certificates issued are course-completion certificates from MECHWEALTH Trading Academy, not regulatory qualifications. Consult a SEBI-registered professional before making investment decisions.",
+    "disclaimerLink": "/legal/disclaimer/"
+  },
+  "cta": {
+    "primary": { "label": "Book Free 15-min Call", "action": "tel:8660765416" },
+    "secondary": { "label": "Download Free PDF", "action": "/downloads/candlestick-guide-v1.pdf" },
+    "tertiary": { "label": "Course syllabus", "action": "#syllabus" },
+    "whatsappPrefill": "Hi, I want to know more about the technical analysis training."
+  }
+}

@@ -1,0 +1,52 @@
+---
+/**
+ * ProcessSteps — process timeline section component (IA §16.3, Frontend Arch §5).
+ * Composes Container and Heading primitives.
+ * Implements the "amber number chip + rule-line connector" pattern.
+ *
+ * Props:
+ *   heading   string (optional)
+ *   items     string[] (required) — step descriptions
+ */
+import Container from '../primitives/Container.astro';
+import Heading from '../primitives/Heading.astro';
+import '../../styles/components/process-steps.css';
+
+interface Props {
+  heading?: string;
+  items: string[];
+}
+
+const { heading, items = [] } = Astro.props;
+
+// Formatting helper to pad single digits (e.g. 1 -> 01)
+const formatNumber = (num: number) => {
+  return String(num).padStart(2, '0');
+};
+---
+
+<section class="c-process-section">
+  <Container>
+    {heading && <Heading level={2} class="c-process-section__heading">{heading}</Heading>}
+
+    <ol class="c-process-steps" role="list">
+      {
+        items.map((step, index) => (
+          <li class="c-process-steps__item">
+            <!-- Amber Number Chip -->
+            <div class="c-process-steps__badge-container">
+              <span class="c-process-steps__number">
+                {formatNumber(index + 1)}
+              </span>
+            </div>
+            
+            <!-- Step Description Content -->
+            <div class="c-process-steps__content">
+              <p class="c-process-steps__text">{step}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </Container>
+</section>

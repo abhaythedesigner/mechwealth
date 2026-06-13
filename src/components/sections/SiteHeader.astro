@@ -1,0 +1,271 @@
+---
+/**
+ * SiteHeader — site navigation header (IA §10, Frontend Arch §5).
+ * Composes LinkText and Icon primitives.
+ *
+ * Props:
+ *   locale    'en' | 'kn' (default 'en')
+ *   pathname  string (current URL path for active state highlighting)
+ */
+import Icon from '../primitives/Icon.astro';
+import LinkText from '../primitives/LinkText.astro';
+import Button from '../primitives/Button.astro';
+import { translatePath } from '../../lib/i18n';
+import '../../styles/components/site-header.css';
+
+interface Props {
+  locale?: 'en' | 'kn';
+  pathname?: string;
+}
+
+const { locale = 'en', pathname = '/' } = Astro.props;
+
+// Navigation strings
+const navLabels = {
+  en: {
+    home: 'Home',
+    about: 'About',
+    services: 'Services',
+    training: 'Training',
+    resources: 'Resources',
+    contact: 'Contact',
+    demat: 'Demat & Trading',
+    mutualFunds: 'Mutual Funds',
+    insurance: 'Insurance',
+    physicalShares: 'Physical Shares',
+    iepf: 'IEPF Claims',
+    callText: 'Call: 8660765416',
+    skipLink: 'Skip to content',
+  },
+  kn: {
+    home: 'ಮುಖಪುಟ',
+    about: 'ನಮ್ಮ ಬಗ್ಗೆ',
+    services: 'ಸೇವೆಗಳು',
+    training: 'ತರಬೇತಿ',
+    resources: 'ಸಂಪನ್ಮೂಲಗಳು',
+    contact: 'ಸಂಪರ್ಕಿಸಿ',
+    demat: 'ಡಿಮ್ಯಾಟ್ ಮತ್ತು ಟ್ರೇಡಿಂಗ್',
+    mutualFunds: 'ಮ್ಯೂಚುವಲ್ ಫಂಡ್‌ಗಳು',
+    insurance: 'ಇನ್ಶೂರೆನ್ಸ್',
+    physicalShares: 'ಫಿಸಿಕಲ್ ಶೇರುಗಳು',
+    iepf: 'ಐಇಪಿಎಫ್ ಕ್ಲೈಮ್ಸ್',
+    callText: 'ಕರೆ: 8660765416',
+    skipLink: 'ವಿಷಯಕ್ಕೆ ಹೋಗಿ',
+  },
+};
+
+const labels = navLabels[locale];
+
+// Define paths
+const getPath = (path: string) => {
+  if (locale === 'kn') {
+    return path === '/' ? '/kn/' : `/kn${path}`;
+  }
+  return path;
+};
+
+const navItems = [
+  { label: labels.home, href: '/' },
+  { label: labels.about, href: '/about/' },
+  {
+    label: labels.services,
+    href: '/services/',
+    children: [
+      { label: labels.demat, href: '/services/demat-trading-account/' },
+      { label: labels.mutualFunds, href: '/services/mutual-fund-distributor/' },
+      { label: labels.insurance, href: '/services/life-health-insurance/' },
+      { label: labels.physicalShares, href: '/services/physical-share-dematerialisation/' },
+      { label: labels.iepf, href: '/services/iepf-claim-assistance/' },
+    ],
+  },
+  { label: labels.training, href: '/training/technical-analysis-course/' },
+  { label: labels.resources, href: '/resources/' },
+  { label: labels.contact, href: '/contact/' },
+];
+
+// Active state helper
+const isActive = (href: string) => {
+  const current = pathname.replace(/\/$/, '');
+  const target = getPath(href).replace(/\/$/, '');
+  if (target === '' || target === '/kn') {
+    return current === '' || current === '/kn';
+  }
+  return current.startsWith(target);
+};
+
+const alternateLocale = locale === 'en' ? 'kn' : 'en';
+const alternateLabel = locale === 'en' ? 'ಕನ್ನಡ' : 'English';
+const alternatePath = translatePath(pathname, alternateLocale);
+---
+
+<a href="#content" class="skip-link">{labels.skipLink}</a>
+
+<mobile-menu class="c-header-container">
+  <header class="c-header">
+    <!-- Brand Logo -->
+    <a href={getPath('/')} class="c-header__logo" aria-label="MECHWEALTH Home">
+      <span class="c-header__logo-text">MECHWEALTH</span>
+    </a>
+
+    <!-- Hamburger menu trigger (Mobile) -->
+    <button
+      class="c-header__hamburger"
+      type="button"
+      data-action="toggle-menu"
+      aria-expanded="false"
+      aria-controls="primary-nav"
+      aria-label="Toggle menu"
+    >
+      <span class="c-header__hamburger-icon" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 12h16M4 6h16M4 18h16" class="icon-menu-open" />
+          <path d="M18 6 6 18M6 6l12 12" class="icon-menu-close" />
+        </svg>
+      </span>
+    </button>
+
+    <!-- Main Navigation Bar -->
+    <nav class="c-header__nav" id="primary-nav" data-target="mobile-nav">
+      <ul class="c-header__list" role="list">
+        {
+          navItems.map((item) => (
+            <li class={`c-header__item ${item.children ? 'c-header__item--dropdown' : ''}`}>
+              {item.children ? (
+                <>
+                  <button
+                    class={`c-header__link c-header__link--trigger ${isActive(item.href) ? 'is-active' : ''}`}
+                    aria-expanded="false"
+                  >
+                    <span>{item.label}</span>
+                    <Icon name="chevron-down" size={20} />
+                  </button>
+                  <ul class="c-header__dropdown" role="list">
+                    {item.children.map((child) => (
+                      <li class="c-header__dropdown-item">
+                        <a
+                          class={`c-header__dropdown-link ${isActive(child.href) ? 'is-active' : ''}`}
+                          href={getPath(child.href)}
+                        >
+                          {child.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              ) : (
+                <a
+                  class={`c-header__link ${isActive(item.href) ? 'is-active' : ''}`}
+                  href={getPath(item.href)}
+                >
+                  {item.label}
+                </a>
+              )
+            }
+            </li>
+          ))
+        }
+      </ul>
+
+      <!-- Utility Actions -->
+      <div class="c-header__utils">
+        <!-- Language Switcher -->
+        <a class="c-header__lang" href={alternatePath} hreflang={alternateLocale}>
+          {alternateLabel}
+        </a>
+
+        <!-- Direct Phone Action -->
+        <a class="c-header__phone" href="tel:8660765416">
+          <Icon name="phone" size={20} />
+          <span>8660765416</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+</mobile-menu>
+
+<script>
+  class MobileMenu extends HTMLElement {
+    connectedCallback() {
+      const toggle = this.querySelector('[data-action="toggle-menu"]');
+      const nav = this.querySelector('[data-target="mobile-nav"]');
+      const dropdownTriggers = this.querySelectorAll('.c-header__link--trigger');
+
+      if (toggle && nav) {
+        toggle.addEventListener('click', () => {
+          const isExpanded = toggle.getAttribute('aria-expanded') === 'true';
+          const newExpanded = !isExpanded;
+          toggle.setAttribute('aria-expanded', String(newExpanded));
+          nav.classList.toggle('is-open', newExpanded);
+          this.classList.toggle('is-active', newExpanded);
+          document.body.style.overflow = newExpanded ? 'hidden' : '';
+
+          if (newExpanded) {
+            // Set focus to the first link inside the menu on open
+            const firstLink = nav.querySelector('a, button');
+            if (firstLink) (firstLink as HTMLElement).focus();
+          }
+        });
+
+        // Close on ESC key when open
+        this.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+            toggle.setAttribute('aria-expanded', 'false');
+            nav.classList.remove('is-open');
+            this.classList.remove('is-active');
+            document.body.style.overflow = '';
+            (toggle as HTMLElement).focus();
+          }
+        });
+
+        // Keyboard focus trapping inside the mobile menu
+        this.addEventListener('keydown', (e) => {
+          if (e.key === 'Tab' && toggle.getAttribute('aria-expanded') === 'true') {
+            const focusable = Array.from(
+              this.querySelectorAll('a[href], button:not([disabled])')
+            ).filter((el) => {
+              const htmlEl = el as HTMLElement;
+              return htmlEl.offsetWidth > 0 || htmlEl.offsetHeight > 0;
+            }) as HTMLElement[];
+            
+            if (focusable.length === 0) return;
+
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+
+            if (e.shiftKey) {
+              if (document.activeElement === first) {
+                last.focus();
+                e.preventDefault();
+              }
+            } else {
+              if (document.activeElement === last) {
+                first.focus();
+                e.preventDefault();
+              }
+            }
+          }
+        });
+      }
+
+      // Dropdown accordions for mobile/touch
+      dropdownTriggers.forEach((trigger) => {
+        trigger.addEventListener('click', (e) => {
+          // Only trigger click toggle on tablet/mobile screens
+          if (window.innerWidth < 1024) {
+            e.preventDefault();
+            const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
+            trigger.setAttribute('aria-expanded', String(!isExpanded));
+            const dropdown = trigger.nextElementSibling;
+            if (dropdown) {
+              dropdown.classList.toggle('is-open', !isExpanded);
+            }
+          }
+        });
+      });
+    }
+  }
+
+  if (!customElements.get('mobile-menu')) {
+    customElements.define('mobile-menu', MobileMenu);
+  }
+</script>

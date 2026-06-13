@@ -1,0 +1,7 @@
+{
+  "_comment": "UI strings — STUB (Phase 2/3). Nav labels, form labels/errors, button text, footer headings. Components never hardcode language (Frontend Arch §4) — every string comes from here.",
+  "nav": {},
+  "forms": {},
+  "footer": {},
+  "a11y": {}
+}

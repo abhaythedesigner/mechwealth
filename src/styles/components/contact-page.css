@@ -1,0 +1,421 @@
+/* c-commitments — Commitments grid */
+.c-commitments-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  margin-block-start: var(--space-6);
+}
+
+.c-commitment-card {
+  position: relative;
+  overflow: hidden;
+  padding: var(--space-6);
+}
+
+.c-commitment-card__number {
+  font-family: var(--font-body);
+  font-size: var(--text-display);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-navy-100);
+  margin-block-end: var(--space-2);
+}
+
+.c-commitment-card__title {
+  font-size: var(--text-h4);
+  color: var(--text-heading);
+  margin-block-end: var(--space-2);
+}
+
+.c-commitment-card__text {
+  font-size: var(--text-body);
+  color: var(--text-secondary);
+  line-height: var(--line-height-body);
+  margin: 0;
+}
+
+/* c-routing — Routing grid */
+.c-routing-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  margin-block-start: var(--space-6);
+}
+
+.c-routing-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: var(--space-6);
+}
+
+.c-routing-card__situation {
+  font-size: var(--text-body-lg);
+  color: var(--text-heading);
+  margin-block-end: var(--space-2);
+  min-height: 2.5rem;
+}
+
+.c-routing-card__arrow {
+  font-size: var(--text-h3);
+  color: var(--color-amber-500);
+  margin-block-end: var(--space-2);
+}
+
+.c-routing-card__response {
+  font-size: var(--text-body);
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.c-routing-cta {
+  text-align: center;
+  margin-block-start: var(--space-8);
+}
+
+/* c-booking — Calendly slot booking */
+.c-booking-section {
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--color-line-300);
+}
+
+.c-booking-wrapper {
+  max-width: var(--max-prose);
+  margin: 0 auto;
+  padding: var(--space-6);
+  border: 1px solid var(--color-line-300);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-paper-50);
+}
+
+.c-booking-header {
+  text-align: center;
+  margin-block-end: var(--space-6);
+}
+
+.c-booking-title {
+  margin-block-end: var(--space-2);
+}
+
+.c-booking-subheading {
+  font-size: var(--text-body-lg);
+  color: var(--text-secondary);
+  margin-block-end: var(--space-3);
+}
+
+.c-booking-text {
+  font-size: var(--text-body);
+  color: var(--text-secondary);
+  line-height: var(--line-height-body);
+}
+
+.c-calendly-container {
+  display: flex;
+  justify-content: center;
+  margin-block: var(--space-6);
+  min-height: 150px;
+  background-color: var(--bg-surface);
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--color-line-300);
+  padding: var(--space-6);
+}
+
+.c-calendly-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.c-booking-fallbacks {
+  border-top: 1px solid var(--color-line-300);
+  padding-block-start: var(--space-4);
+  text-align: center;
+}
+
+.c-booking-fallbacks__title {
+  font-size: var(--text-small);
+  color: var(--text-secondary);
+  margin-block-end: var(--space-3);
+}
+
+.c-booking-fallbacks__links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.c-booking-fallback-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-link);
+  font-weight: var(--font-weight-medium);
+  text-decoration: underline;
+}
+
+/* c-whatsapp-contact — WhatsApp contact section */
+.c-whatsapp-contact-section {
+  background-color: var(--bg-page);
+  border-bottom: 1px solid var(--color-line-300);
+}
+
+.c-whatsapp-contact-card {
+  max-width: var(--max-prose);
+  margin: 0 auto;
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  text-align: center;
+  border: 2px solid var(--color-green-wa);
+}
+
+.c-whatsapp-contact-card__icon {
+  color: var(--color-green-wa);
+}
+
+.c-whatsapp-contact-card__title {
+  margin-block-end: var(--space-2);
+}
+
+.c-whatsapp-contact-card__subheading {
+  font-size: var(--text-body-lg);
+  color: var(--text-secondary);
+  margin-block-end: var(--space-3);
+}
+
+.c-whatsapp-contact-card__text {
+  font-size: var(--text-body);
+  color: var(--text-secondary);
+  line-height: var(--line-height-body);
+  margin-block-end: var(--space-6);
+}
+
+.c-whatsapp-contact-card__action-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.c-whatsapp-contact-card__number-label {
+  font-size: var(--text-small);
+  color: var(--text-secondary);
+}
+
+/* c-office — Visit / office location block */
+.c-office-layout-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+.c-office-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.c-office-details__title {
+  margin-block-end: var(--space-2);
+}
+
+.c-office-details__subheading {
+  font-size: var(--text-body-lg);
+  color: var(--text-secondary);
+  margin-block-end: var(--space-4);
+}
+
+.c-office-info-item {
+  font-size: var(--text-body);
+  color: var(--text-primary);
+  line-height: var(--line-height-body);
+}
+
+.c-office-info-item strong {
+  display: block;
+  font-size: var(--text-body);
+  color: var(--text-heading);
+  margin-block-end: var(--space-1);
+}
+
+.c-office-info-item address {
+  font-style: normal;
+  color: var(--text-secondary);
+}
+
+.c-office-info-item--highlight {
+  padding: var(--space-4);
+  background-color: var(--color-amber-100);
+  border-inline-start: 3px solid var(--color-amber-600);
+  border-radius: var(--radius-sm);
+  color: var(--color-navy-700);
+}
+
+.c-office-map__wrapper {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-line-300);
+  box-shadow: var(--shadow-2);
+  aspect-ratio: 3/2;
+}
+
+.c-office-map__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 300ms ease;
+}
+
+.c-office-map__wrapper:hover .c-office-map__img {
+  transform: scale(1.03);
+}
+
+.c-office-map__overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(18, 43, 54, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.c-office-map__wrapper:hover .c-office-map__overlay {
+  opacity: 1;
+}
+
+/* c-founder-card — Founder contact card */
+.c-founder-detail-card {
+  padding: var(--space-6);
+}
+
+.c-founder-detail-card__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  align-items: center;
+}
+
+.c-founder-detail-card__visual {
+  display: flex;
+  justify-content: center;
+}
+
+.c-founder-detail-card__avatar-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 140px;
+  height: 140px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-navy-100);
+  color: var(--color-navy-700);
+  border: 2px solid var(--color-navy-700);
+  box-shadow: var(--shadow-2);
+}
+
+.c-founder-detail-card__avatar-initials {
+  font-size: var(--text-h3);
+  font-weight: var(--font-weight-bold);
+  margin-block-start: var(--space-1);
+}
+
+.c-founder-detail-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.c-founder-detail-card__name {
+  color: var(--text-heading);
+  margin: 0;
+}
+
+.c-founder-detail-card__role {
+  font-size: var(--text-body-lg);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-navy-500);
+  margin: 0;
+}
+
+.c-founder-detail-card__credentials {
+  font-size: var(--text-body);
+  color: var(--text-secondary);
+  line-height: var(--line-height-body);
+  margin: 0;
+}
+
+.c-founder-detail-card__quote {
+  font-style: italic;
+  border-inline-start: 3px solid var(--color-amber-500);
+  padding-inline-start: var(--space-3);
+  margin: var(--space-2) 0;
+  color: var(--text-secondary);
+}
+
+.c-founder-detail-card__contacts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-block-start: var(--space-2);
+}
+
+.c-founder-detail-card__contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-link);
+  font-size: var(--text-body);
+  text-decoration: none;
+}
+
+.c-founder-detail-card__contact-link:hover {
+  text-decoration: underline;
+}
+
+.c-founder-detail-card__action {
+  margin-block-start: var(--space-4);
+}
+
+/* Responsive queries */
+@media (min-width: 768px) {
+  .c-commitments-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .c-routing-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .c-office-layout-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-12);
+  }
+
+  .c-founder-detail-card__grid {
+    grid-template-columns: 180px 1fr;
+    gap: var(--space-8);
+  }
+
+  .c-founder-detail-card__avatar-placeholder {
+    width: 160px;
+    height: 160px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .c-routing-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

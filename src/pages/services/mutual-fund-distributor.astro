@@ -1,0 +1,13 @@
+---
+/**
+ * Mutual Fund Distributor Service Page — EN (Phase 5C).
+ * Loads content from src/content/en/mutual-funds.json and renders via ServiceLayout.
+ * Schema: LocalBusiness + BreadcrumbList + Service + FAQPage (IA §15).
+ */
+import { getPage } from '../../lib/content';
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+
+const content = await getPage('en', 'mutual-funds');
+---
+
+<ServiceLayout content={content} />

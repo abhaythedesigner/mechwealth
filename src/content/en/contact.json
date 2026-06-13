@@ -1,0 +1,283 @@
+{
+  "page": {
+    "id": "contact",
+    "lang": "en",
+    "urlSlug": "/contact/",
+    "template": "ServiceLayout variant Contact",
+    "breadcrumb": ["Home", "Contact"],
+    "source": "MECHWEALTH_Contact_Page_Content_Spec_v1.md",
+    "designIntent": "This is not a \"contact page\" — it is a \"meet the person\" page. Every section reinforces: you will talk to one real, qualified human, in your language, without pressure.",
+    "mobileOrderNote": "Mobile order = exactly sections 1→14 (the conversion narrative: human → trust → channels → routing → expectations → process → conversions → proof → reassurance → close).",
+    "openItems": "Real street address + PIN, professional email confirmation, and the three credential numbers ([###]) must be inserted before this page ships."
+  },
+  "seo": {
+    "title": "Contact MECHWEALTH | Talk to Kirankumar K, Vijayapura",
+    "metaDescription": "Call, WhatsApp, or book a free 15-minute consultation with Kirankumar K in Vijayapura. Help in Kannada and English, for clients across India.",
+    "targetKeyword": "financial consultant Vijayapura contact"
+  },
+  "hero": {
+    "headline": "Talk to Me Directly — No Call Centre, No Sales Team",
+    "subheading": "I'm Kirankumar K, the person behind MECHWEALTH. When you call, message, or book a slot, you reach me — an engineer who will listen first and explain in plain words. ಕನ್ನಡದಲ್ಲಿಯೂ ಮಾತನಾಡಬಹುದು. (You can also talk in Kannada.)",
+    "promiseLine": "First consultation is free. No obligation, no pressure — that's a promise, not a tagline.",
+    "visualNote": "Founder photo — seated, warm — beside this text per Photography spec; not a stock handshake.",
+    "cta": {
+      "primary": { "label": "Book a Free 15-Minute Call", "action": "#book", "style": "amber" },
+      "secondary": { "label": "Message Me on WhatsApp", "action": "https://wa.me/918660765416", "style": "whatsapp" }
+    }
+  },
+  "sections": [
+    {
+      "id": "trust-introduction",
+      "type": "commitments",
+      "heading": "Before You Reach Out, Here's What You Should Know",
+      "subheading": "Three honest commitments, so you know exactly what to expect.",
+      "items": [
+        {
+          "title": "You talk to a registered professional.",
+          "text": "AMFI-registered Mutual Fund Distributor (ARN-195327), IIFL Authorised Person, and IRDAI-certified insurance professional. My credentials are at the bottom of every page — check them."
+        },
+        {
+          "title": "You will never be pushed.",
+          "text": "My first job is to understand your situation. If something isn't right for you — including my own services — I'll say so."
+        },
+        {
+          "title": "You can speak your language.",
+          "text": "Kannada, English, or Hindi — explain your situation the way you're comfortable. Money matters are confusing enough without a language barrier."
+        }
+      ],
+      "cta": null,
+      "_ctaNote": "Trust sections don't sell — deliberate restraint."
+    },
+    {
+      "id": "ways-to-contact",
+      "type": "contactCards",
+      "heading": "Choose Whatever Feels Easiest",
+      "subheading": "Four ways to reach me. They all lead to the same person.",
+      "cards": [
+        {
+          "channel": "Call me",
+          "bestFor": "Talking it through directly.",
+          "detail": "8660765416 · Mon–Sat, 10 AM – 5 PM IST. If I'm with a client, I call back the same day.",
+          "ctaLabel": "Call Now",
+          "action": "tel:8660765416"
+        },
+        {
+          "channel": "WhatsApp",
+          "bestFor": "Quick questions, sharing photos of documents (old share certificates, policy papers).",
+          "detail": "Reply usually within a few working hours.",
+          "ctaLabel": "Chat on WhatsApp",
+          "action": "https://wa.me/918660765416"
+        },
+        {
+          "channel": "Book a slot",
+          "bestFor": "A proper, unhurried conversation.",
+          "detail": "Pick a time that suits you; I'll call you. 15 minutes, free.",
+          "ctaLabel": "Pick a Time",
+          "action": "#book"
+        },
+        {
+          "channel": "Email",
+          "bestFor": "Detailed queries or documents.",
+          "detail": "info@mechwealth.in · Reply within 1 working day.",
+          "ctaLabel": "Write to Me",
+          "action": "mailto:info@mechwealth.in"
+        }
+      ]
+    },
+    {
+      "id": "how-i-can-help",
+      "type": "routingList",
+      "heading": "Tell Me What's on Your Mind",
+      "subheading": "Whatever stage you're at — \"I know nothing\" is a perfectly good starting point.",
+      "items": [
+        {
+          "situation": "\"I want to start investing but don't know how.\"",
+          "response": "We'll start from zero: demat account or SIP, explained simply."
+        },
+        {
+          "situation": "\"I want to protect my family.\"",
+          "response": "A free review of your life and health insurance — what you have, what's missing."
+        },
+        {
+          "situation": "\"My family has old share certificates.\"",
+          "response": "I'll help you find out what they're worth and recover them — even decades-old ones."
+        },
+        {
+          "situation": "\"Our dividends or shares went to IEPF.\"",
+          "response": "Step-by-step claim assistance, including for inherited investments."
+        },
+        {
+          "situation": "\"I want to learn trading properly.\"",
+          "response": "Honest education in Kannada and English. No tips, no profit promises — skills."
+        },
+        {
+          "situation": "\"I'm not sure what I need.\"",
+          "response": "That's the most common one. Book the free call and we'll figure it out together."
+        }
+      ],
+      "cta": { "label": "Not sure where you fit? Start with the free call →", "action": "#book" }
+    },
+    {
+      "id": "response-times",
+      "type": "table",
+      "heading": "When You'll Hear Back From Me",
+      "subheading": "I'm one person, not a call centre — so here are honest timelines instead of \"we'll get back to you shortly.\"",
+      "columns": ["You reach out via", "You'll hear back"],
+      "rows": [
+        ["Phone call (missed)", "Same working day"],
+        ["WhatsApp", "Within a few hours, Mon–Sat 10–5"],
+        ["Booked slot", "At your chosen time — I call you"],
+        ["Email / website form", "Within 1 working day"]
+      ],
+      "outro": "Sundays I'm with my family — messages sent on Sunday get answered Monday morning. I think you'll agree that's the right priority.",
+      "cta": null
+    },
+    {
+      "id": "consultation-process",
+      "type": "steps",
+      "heading": "What Happens After You Contact Me",
+      "subheading": "A clear 4-step process. No surprises — that's the engineering way.",
+      "items": [
+        "We talk (15 minutes, free). You tell me your situation in your own words. I listen and ask a few questions.",
+        "I tell you honestly what I can do. Which service fits, what it involves, what it costs (if anything), and what I can't help with.",
+        "You take your time. No follow-up pressure, no daily calls. You decide when you're ready.",
+        "We proceed step by step. Documents, paperwork, and platforms — I guide you through each stage and stay available after."
+      ],
+      "cta": { "label": "Start with Step 1 — Book Your Free Call", "action": "#book" }
+    },
+    {
+      "id": "book",
+      "type": "appointmentBooking",
+      "anchor": "#book",
+      "heading": "Book Your Free 15-Minute Consultation",
+      "subheading": "Pick a date and time that suits you. I'll call you — you don't need any app or video setup.",
+      "text": "Choose a slot below. You'll get a confirmation by SMS and email. If no slot suits you, just call or WhatsApp me instead — the calendar is for convenience, not a gate.",
+      "implementationNote": "Static panel + 'Show available times' button loads Calendly on click; phone + WhatsApp always visible beside it as fallback per Frontend Architecture §10.",
+      "cta": { "label": "Show Available Times", "action": "load-calendly" }
+    },
+    {
+      "id": "whatsapp-first",
+      "type": "whatsappContact",
+      "heading": "Easiest Way? Just WhatsApp Me",
+      "subheading": "Most of my clients start with a simple WhatsApp message — many in Kannada.",
+      "text": "Found old share certificates? Take a photo and send it. Confused by a policy document? Send it across. A photo and one line — 'what is this worth?' or 'is this policy good?' — is a perfectly good first message. I'll reply personally.",
+      "prefilledMessage": "Hi Kirankumar, I found your website. I'd like help with ___.",
+      "cta": {
+        "label": "Open WhatsApp Chat",
+        "action": "https://wa.me/918660765416",
+        "numberBeneath": "8660765416",
+        "note": "Button shows the number 8660765416 beneath it for users who prefer to save the contact first — a senior-friendly touch."
+      }
+    },
+    {
+      "id": "lead-form",
+      "type": "leadForm",
+      "heading": "Or Send Me Your Details — I'll Call You",
+      "subheading": "Four fields, twenty seconds. I'll call you back within one working day.",
+      "fields": [
+        { "name": "name", "label": "Your Name", "type": "text", "required": true },
+        { "name": "phone", "label": "Phone Number", "type": "tel", "required": true },
+        { "name": "city", "label": "City", "type": "text", "required": true },
+        {
+          "name": "service",
+          "label": "What do you need help with?",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Demat & Trading Account",
+            "Mutual Funds & SIP",
+            "Life or Health Insurance",
+            "Old Share Certificates",
+            "IEPF Claim",
+            "Trading Course",
+            "Not sure — help me decide"
+          ]
+        },
+        { "name": "message", "label": "Anything you'd like to add?", "type": "textarea", "required": false }
+      ],
+      "consent": {
+        "required": true,
+        "checkedByDefault": false,
+        "label": "I agree that Kirankumar may contact me about my enquiry. My details won't be shared with anyone else."
+      },
+      "postSubmitMessage": "Got it — thank you. I'll call you within one working day. If it's urgent, WhatsApp me at 8660765416.",
+      "cta": { "label": "Request a Call Back", "action": "submit" }
+    },
+    {
+      "id": "office-information",
+      "type": "officeInfo",
+      "heading": "Visit Me in Vijayapura — or Work With Me From Anywhere",
+      "subheading": "Local office, all-India service.",
+      "office": "MECHWEALTH, [full street address], Vijayapura, Karnataka [PIN].",
+      "hours": "Monday–Saturday, 10 AM – 5 PM IST.",
+      "walkIns": "Walk-ins welcome, but a quick call first means I can keep time reserved for you.",
+      "remote": "Not in Vijayapura? No problem — clients across India work with me entirely over phone, WhatsApp, and online platforms. Account opening, investments, insurance, IEPF claims, and training all work fully online.",
+      "implementationNote": "Embedded map is a static image linking to Google Maps — no map JS on load, per performance budget. NAP must match Google Business Profile exactly.",
+      "cta": { "label": "Get Directions", "action": "google-maps-link", "note": "Opens Google Maps" }
+    },
+    {
+      "id": "founder-card",
+      "type": "founderContactCard",
+      "heading": "Kirankumar K",
+      "headingLevel": "H3, inside card",
+      "roleLine": "Founder, MECHWEALTH · MTech (Mechanical Engineering) · Vijayapura, Karnataka",
+      "credentials": "AMFI-Registered Mutual Fund Distributor (ARN-195327) · Authorised Person, IIFL Capital Services Ltd · IRDAI-Certified Insurance Professional. Languages: Kannada · English · Hindi.",
+      "personalLine": "I left engineering, but I never left the engineer's method: understand first, plan carefully, build to last. That's how I treat your money.",
+      "phone": "8660765416",
+      "email": "info@mechwealth.in",
+      "cta": {
+        "label": "Save My Contact",
+        "action": "/downloads/kirankumar-k.vcf",
+        "note": "Downloads a .vcf vCard — small, thoughtful, senior-friendly; implementation: static file in /downloads/."
+      }
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is the first consultation really free?",
+      "answer": "Yes — genuinely free, with no obligation. Fifteen minutes for you to explain your situation and for me to tell you honestly whether and how I can help."
+    },
+    {
+      "question": "Will you pressure me to buy something?",
+      "answer": "No. I'll give you clear information and my honest view, then leave the decision with you. No daily follow-up calls, no countdown offers."
+    },
+    {
+      "question": "Can we talk in Kannada?",
+      "answer": "ಖಂಡಿತ! (Of course!) Kannada, English, or Hindi — whichever is comfortable. This entire website is also available in Kannada."
+    },
+    {
+      "question": "I'm outside Karnataka. Can you still help me?",
+      "answer": "Yes. Everything works online and over the phone for clients anywhere in India. Only office walk-ins are Vijayapura-specific."
+    },
+    {
+      "question": "Is my information safe if I fill the form?",
+      "answer": "Yes. Your details come only to me, are used only to respond to your enquiry, and are never sold or shared. See the Privacy Policy for full details."
+    },
+    {
+      "question": "Can I just ask a small question without becoming a client?",
+      "answer": "Absolutely — WhatsApp me. Helping someone understand their situation costs nothing, and that's how most client relationships start anyway."
+    }
+  ],
+  "faqsHeading": "Common Questions Before Reaching Out",
+  "_faqsNote": "These remove hesitations specific to contacting (not service FAQs — those live on service pages). Feeds FAQPage schema.",
+  "disclosures": {
+    "heading": "Please Read — The Honest Fine Print",
+    "type": "notice",
+    "style": "amber.100",
+    "text": "I am a Mutual Fund Distributor (AMFI ARN-195327), an Authorised Person of IIFL Capital Services Ltd (AP ID: [###]), a life insurance agent of ICICI Prudential Life (code: [###]), and a POSP of RenewBuy (IRDAI POSP no.: [###]). I am not a SEBI-registered Investment Advisor — I do not provide investment advice or stock tips, including over WhatsApp or in free consultations. I earn commission from product companies as per regulations. Mutual fund and securities investments are subject to market risks; read all related documents carefully. Insurance is the subject matter of solicitation. Training programs are educational only.",
+    "ctaTertiary": { "label": "Read the full Disclaimer →", "action": "/legal/disclaimer/" }
+  },
+  "finalCta": {
+    "heading": "Whenever You're Ready, I'm Easy to Reach",
+    "subheading": "One phone number. One person. No pressure.",
+    "text": "You don't need to have it all figured out before contacting me — most people don't. Bring your question, your confusion, or that old folder of certificates from the cupboard. We'll take it from there, one clear step at a time.",
+    "primary": { "label": "Book a Free 15-Minute Call", "action": "#book", "style": "amber" },
+    "secondary": { "label": "WhatsApp Me Now", "action": "https://wa.me/918660765416", "style": "whatsapp" },
+    "tertiary": { "label": "Or simply call 8660765416 — Mon–Sat, 10 AM to 5 PM", "action": "tel:8660765416" }
+  },
+  "cta": {
+    "primary": { "label": "Book a Free 15-Minute Call", "action": "#book" },
+    "secondary": { "label": "Message Me on WhatsApp", "action": "https://wa.me/918660765416" },
+    "tertiary": { "label": "Or simply call 8660765416 — Mon–Sat, 10 AM to 5 PM", "action": "tel:8660765416" }
+  }
+}

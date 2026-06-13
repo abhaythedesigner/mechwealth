@@ -1,0 +1,150 @@
+---
+/**
+ * WhatsAppFAB — global floating action button component (IA §6, §11, Frontend Arch §5, §6).
+ * Composes Icon and Button primitives.
+ * Anchors bottom-right, pill-shaped, and expands on tap to show:
+ *   1. WhatsApp Business chat direct link
+ *   2. Assistant/Chatbot widget trigger
+ *
+ * Props:
+ *   locale         'en' | 'kn' (default 'en')
+ *   whatsappPrefill string (optional) — pre-filled message text
+ */
+import site from '../../content/shared/site.json';
+import Icon from '../primitives/Icon.astro';
+import '../../styles/components/whatsapp-fab.css';
+
+interface Props {
+  locale?: 'en' | 'kn';
+  whatsappPrefill?: string;
+}
+
+const { locale = 'en', whatsappPrefill } = Astro.props;
+
+// Localized strings
+const fabStrings = {
+  en: {
+    triggerLabel: 'Contact options',
+    whatsappLabel: 'WhatsApp Chat',
+    chatbotLabel: 'Interactive Helper',
+    defaultPrefill: 'Hi Kirankumar, I found your website and want to ask a question.',
+  },
+  kn: {
+    triggerLabel: 'ಸಂಪರ್ಕ ಆಯ್ಕೆಗಳು',
+    whatsappLabel: 'ವಾಟ್ಸಾಪ್ ಚಾಟ್',
+    chatbotLabel: 'ಸಹಾಯ ಕೇಂದ್ರ',
+    defaultPrefill: 'ನಮಸ್ಕಾರ ಕಿರಣ್‌ಕುಮಾರ್, ನಾನು ನಿಮ್ಮ ವೆಬ್‌ಸೈಟ್ ನೋಡಿದೆ ಮತ್ತು ಒಂದು ಪ್ರಶ್ನೆ ಕೇಳಬೇಕಿದೆ.',
+  },
+};
+
+const labels = fabStrings[locale];
+
+const prefillText = whatsappPrefill || labels.defaultPrefill;
+const whatsappUrl = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(prefillText)}`;
+---
+
+<whatsapp-fab class="c-fab">
+  <!-- Expanded Menu -->
+  <div id="fab-menu" class="c-fab__menu" hidden>
+    <!-- WhatsApp Action -->
+    <a
+      href={whatsappUrl}
+      class="c-fab__action c-fab__action--whatsapp"
+      target="_blank"
+      rel="noopener"
+      data-action="whatsapp-click"
+    >
+      <span class="c-fab__action-icon" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z" />
+        </svg>
+      </span>
+      <span class="c-fab__action-label">{labels.whatsappLabel}</span>
+    </a>
+
+    <!-- Chatbot Action -->
+    <button
+      type="button"
+      class="c-fab__action c-fab__action--chatbot"
+      data-action="trigger-chatbot"
+    >
+      <span class="c-fab__action-icon" aria-hidden="true">
+        <Icon name="chat" size={20} />
+      </span>
+      <span class="c-fab__action-label">{labels.chatbotLabel}</span>
+    </button>
+  </div>
+
+  <!-- Main Floating Trigger Button -->
+  <button
+    type="button"
+    class="c-fab__trigger"
+    data-action="toggle-fab"
+    aria-expanded="false"
+    aria-controls="fab-menu"
+    aria-label={labels.triggerLabel}
+  >
+    <!-- Combined Chat / Phone icon indicator -->
+    <span class="c-fab__trigger-icon" aria-hidden="true">
+      <svg class="icon-fab-closed" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z" />
+      </svg>
+      <svg class="icon-fab-opened" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 6 6 18M6 6l12 12" />
+      </svg>
+    </span>
+  </button>
+</whatsapp-fab>
+
+<script>
+  class WhatsAppFAB extends HTMLElement {
+    connectedCallback() {
+      const trigger = this.querySelector('[data-action="toggle-fab"]');
+      const menu = this.querySelector('#fab-menu') as HTMLElement;
+      const chatbotBtn = this.querySelector('[data-action="trigger-chatbot"]');
+
+      if (!trigger || !menu) return;
+
+      // Toggle FAB menu expanded state
+      trigger.addEventListener('click', () => {
+        const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
+        const newExpanded = !isExpanded;
+        
+        trigger.setAttribute('aria-expanded', String(newExpanded));
+        if (newExpanded) {
+          menu.removeAttribute('hidden');
+          menu.classList.add('is-visible');
+        } else {
+          menu.setAttribute('hidden', '');
+          menu.classList.remove('is-visible');
+        }
+      });
+
+      // Dispatch event to open Chatbot Widget
+      if (chatbotBtn) {
+        chatbotBtn.addEventListener('click', () => {
+          // Close FAB menu
+          trigger.setAttribute('aria-expanded', 'false');
+          menu.setAttribute('hidden', '');
+          menu.classList.remove('is-visible');
+
+          // Dispatch window-level event
+          window.dispatchEvent(new CustomEvent('open-chatbot'));
+        });
+      }
+
+      // Close menu if user clicks outside this component
+      document.addEventListener('click', (e) => {
+        if (!this.contains(e.target as Node)) {
+          trigger.setAttribute('aria-expanded', 'false');
+          menu.setAttribute('hidden', '');
+          menu.classList.remove('is-visible');
+        }
+      });
+    }
+  }
+
+  if (!customElements.get('whatsapp-fab')) {
+    customElements.define('whatsapp-fab', WhatsAppFAB);
+  }
+</script>

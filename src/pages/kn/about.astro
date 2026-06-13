@@ -1,0 +1,13 @@
+---
+/**
+ * About Page — KN (Phase 9B).
+ * Loads content from src/content/kn/about.json and renders via ServiceLayout.
+ * Schema: LocalBusiness + Person (IA §15).
+ */
+import { getPage } from '../../lib/content';
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+
+const content = await getPage('kn', 'about');
+---
+
+<ServiceLayout content={content} />
